@@ -95,16 +95,18 @@ export default function Home() {
                 />
               </motion.div>
 
-              {/* Floating concert card */}
+              {/* Floating partners card — mirrors the $8 monthly gift card */}
               <motion.div
                 {...float}
-                className="absolute top-10 right-0 lg:-right-6 w-20 h-20 bg-white rounded-2xl shadow-[0_8px_24px_rgba(41,65,82,0.18)] border border-black/[0.04] overflow-hidden -rotate-6"
+                className="absolute top-10 right-0 lg:-right-6 bg-white rounded-2xl p-3 pr-4 shadow-[0_8px_24px_rgba(41,65,82,0.12)] border border-black/[0.04] -rotate-6 flex items-center gap-3"
               >
-                <img
-                  src="/event-images/worship.png"
-                  alt="Worship concert"
-                  className="w-full h-full object-cover"
-                />
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E8F0FF] to-[#FFE8E8] flex items-center justify-center text-[#294152]">
+                  <HeartHandshake className="w-5 h-5" strokeWidth={2.2} />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-primary leading-tight">Pooled Together</div>
+                  <div className="text-[10px] text-muted-foreground leading-tight">Growing Daily</div>
+                </div>
               </motion.div>
 
               {/* Floating monthly gift card */}
