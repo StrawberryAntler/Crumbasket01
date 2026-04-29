@@ -11,8 +11,7 @@ const events = [
     venue: "Cornerstone Chapel",
     startsAt: new Date("2026-06-12T19:00:00-05:00"),
     endsAt: new Date("2026-06-12T21:30:00-05:00"),
-    imageUrl:
-      "https://images.unsplash.com/photo-1519834022362-8b7b1b1cdf25?auto=format&fit=crop&w=1600&q=80",
+    imageUrl: "/event-images/worship.png",
     ticketUrl: null,
     artist: "Cornerstone Worship Collective",
     category: "Worship Night",
@@ -26,8 +25,7 @@ const events = [
     venue: "The Harvest Table",
     startsAt: new Date("2026-07-19T08:30:00-05:00"),
     endsAt: new Date("2026-07-19T10:30:00-05:00"),
-    imageUrl:
-      "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1600&q=80",
+    imageUrl: "/event-images/breakfast.png",
     ticketUrl: null,
     artist: "Foundation Team",
     category: "Fellowship",
@@ -41,8 +39,7 @@ const events = [
     venue: "The Hearthside Listening Room",
     startsAt: new Date("2026-09-05T19:30:00-04:00"),
     endsAt: new Date("2026-09-05T21:30:00-04:00"),
-    imageUrl:
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80",
+    imageUrl: "/event-images/acoustic.png",
     ticketUrl: "https://example.com/tickets/acoustic-benefit",
     artist: "Anna Reilly",
     category: "Benefit Concert",
@@ -56,8 +53,7 @@ const events = [
     venue: "Second Harvest Warehouse",
     startsAt: new Date("2026-04-18T09:00:00-04:00"),
     endsAt: new Date("2026-04-18T13:00:00-04:00"),
-    imageUrl:
-      "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1600&q=80",
+    imageUrl: "/event-images/service.png",
     ticketUrl: null,
     artist: "Foundation Volunteers",
     category: "Service Day",

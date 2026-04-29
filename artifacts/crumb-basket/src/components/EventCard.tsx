@@ -1,27 +1,46 @@
 import { Event } from "@workspace/api-client-react";
 import { format, parseISO } from "date-fns";
 import { Link } from "wouter";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface EventCardProps {
   event: Event;
 }
 
 export function EventCard({ event }: EventCardProps) {
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgError, setImgError] = useState(false);
+  const fallback = "/event-images/worship.png";
+  const src = imgError ? fallback : (event.imageUrl || fallback);
+
   return (
     <Link href={`/events/${event.id}`}>
-      <div className="flex items-center gap-4 p-2 rounded-2xl hover:bg-white/50 transition-colors cursor-pointer group">
-        <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-white border shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+      <div className="flex items-center gap-4 p-2 rounded-2xl hover:bg-white/60 transition-all duration-300 cursor-pointer group hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
+        <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-[#F5E8FF] to-[#FFE8E8] border border-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          {!imgLoaded && (
+            <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#F5E8FF] to-[#FFE8E8]" />
+          )}
           <img
-            src={event.imageUrl || "/opengraph.jpg"}
-            alt={event.title}
-            className="w-full h-full object-cover"
+            src={src}
+            alt=""
+            loading="lazy"
+            onLoad={() => setImgLoaded(true)}
+            onError={() => {
+              setImgError(true);
+              setImgLoaded(true);
+            }}
+            className={cn(
+              "w-full h-full object-cover transition-all duration-500 group-hover:scale-105",
+              imgLoaded ? "opacity-100" : "opacity-0"
+            )}
           />
         </div>
-        <div className="flex flex-col min-w-0">
+        <div className="flex flex-col min-w-0 flex-1">
           <span className="text-xs font-semibold text-muted-foreground mb-0.5">
-            {format(parseISO(event.startsAt), "EEEE, h:mm a")}
+            {format(parseISO(event.startsAt), "EEE, MMM d • h:mm a")}
           </span>
-          <h3 className="font-bold text-[15px] text-primary truncate leading-snug">
+          <h3 className="font-bold text-[15px] text-primary truncate leading-snug group-hover:text-[#A855F7] transition-colors duration-200">
             {event.title}
           </h3>
           <span className="text-sm text-muted-foreground truncate mt-0.5">

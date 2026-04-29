@@ -123,7 +123,7 @@ export default function Partner() {
                     <div className="pt-2">
                       <Button 
                         type="submit" 
-                        className="w-full h-[48px] rounded-[14px] text-[16px] font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-none transition-opacity"
+                        className="w-full h-[48px] rounded-[14px] text-[16px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none transition-all duration-200 active:scale-[0.98]"
                         disabled={createSubscription.isPending}
                       >
                         {createSubscription.isPending ? (
