@@ -7,7 +7,7 @@ import { useGetImpactStats, useListEvents } from "@workspace/api-client-react";
 import { EventCard } from "@/components/EventCard";
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
-import { Sparkles, Calendar, Globe, HeartHandshake, Users } from "lucide-react";
+import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import gatherImg from "@/assets/generated/gather-hero.png";
@@ -94,12 +94,16 @@ export default function Home() {
                 />
               </motion.div>
 
-              {/* Floating sparkle card */}
+              {/* Floating concert card */}
               <motion.div
                 {...float}
-                className="absolute top-10 right-0 lg:-right-6 w-16 h-16 bg-white rounded-2xl shadow-[0_8px_24px_rgba(168,85,247,0.12)] border border-black/[0.04] flex items-center justify-center -rotate-6"
+                className="absolute top-10 right-0 lg:-right-6 w-20 h-20 bg-white rounded-2xl shadow-[0_8px_24px_rgba(41,65,82,0.18)] border border-black/[0.04] overflow-hidden -rotate-6"
               >
-                <Sparkles className="w-6 h-6 text-[#294152]" />
+                <img
+                  src="/event-images/worship.png"
+                  alt="Worship concert"
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
 
               {/* Floating monthly gift card */}
