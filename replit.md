@@ -21,6 +21,16 @@ A Christian non-profit website built around John 6:12 — gathering small monthl
 - `/partner` — $8/month partnership form. Calls `/api/subscribe`. Returns Stripe Checkout URL when configured; returns a friendly 503 message when Stripe keys are missing (current state).
 - `/contact` — Contact form. Persists to `contact_messages` table.
 
+## Animation conventions
+
+To keep scroll feel consistent across all pages, use the shared primitives in `artifacts/crumb-basket/src/components/`:
+
+- **`Section`** — wrap every top-level `<section>` on every page in `<Section>`. Gives a uniform fade-up entrance when the section enters the viewport (700ms, ease-out, single-trigger). Accepts `delay`, `y`, `amount`, plus normal `className`/`id`. Honors `prefers-reduced-motion`.
+- **`Reveal`** — wrap headings, cards, list items, or any inline child for the same fade-up. Use `delay={i * 0.06}` inside `.map()` for stagger.
+- **`Typewriter`** — character-by-character text that triggers when scrolled into view (used on the John 6:12 quote on Home).
+
+Rule of thumb: when adding a new section anywhere, use `<Section>` not bare `<section>`. When adding lists/grids, wrap items with `<Reveal delay={i * 0.06}>` for stagger.
+
 ## Brand
 
 Brand palette derived from the Crumb Basket logo:

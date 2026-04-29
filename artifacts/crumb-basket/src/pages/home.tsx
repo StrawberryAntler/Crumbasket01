@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { useGetImpactStats, useListEvents } from "@workspace/api-client-react";
 import { EventCard } from "@/components/EventCard";
 import { Reveal } from "@/components/Reveal";
+import { Section } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
 import { Typewriter } from "@/components/Typewriter";
 import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
@@ -172,7 +173,7 @@ export default function Home() {
       )}
 
       {/* Featured Events */}
-      <section className="py-24">
+      <Section className="py-24">
         <Container className="max-w-[800px]">
           <Reveal>
             <div className="flex items-end justify-between mb-8">
@@ -200,10 +201,10 @@ export default function Home() {
             )}
           </div>
         </Container>
-      </section>
+      </Section>
 
       {/* How it works */}
-      <section className="py-24 bg-white/40">
+      <Section className="py-24 bg-white/40">
         <Container className="max-w-[1000px]">
           <Reveal>
             <h2 className="text-[32px] font-extrabold tracking-tight text-primary text-center mb-16">
@@ -249,10 +250,10 @@ export default function Home() {
             ))}
           </div>
         </Container>
-      </section>
+      </Section>
 
       {/* Scripture quote */}
-      <section className="py-24 text-center px-6">
+      <Section className="py-24 text-center px-6">
         <div className="max-w-2xl mx-auto">
           <p className="text-[24px] font-medium tracking-tight text-primary leading-snug mb-4 min-h-[2.6em]">
             <Typewriter
@@ -265,7 +266,7 @@ export default function Home() {
             <p className="text-muted-foreground text-[15px] font-medium">— John 6:12</p>
           </Reveal>
         </div>
-      </section>
+      </Section>
     </PageLayout>
   );
 }

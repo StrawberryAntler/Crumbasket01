@@ -6,6 +6,7 @@ import { useGetEvent, getGetEventQueryKey } from "@workspace/api-client-react";
 import { useParams } from "wouter";
 import { format, parseISO } from "date-fns";
 import { MapPin, CalendarClock, User } from "lucide-react";
+import { Section } from "@/components/Section";
 
 export default function EventDetail() {
   const params = useParams();
@@ -51,7 +52,7 @@ export default function EventDetail() {
         description={event.description.substring(0, 150) + "..."}
       />
 
-      <section className="py-12 md:py-20 px-6">
+      <Section className="py-12 md:py-20 px-6">
         <Container className="max-w-[700px]">
           
           <div className="bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
@@ -131,7 +132,7 @@ export default function EventDetail() {
           </div>
 
         </Container>
-      </section>
+      </Section>
     </PageLayout>
   );
 }

@@ -6,6 +6,8 @@ import { useListEvents } from "@workspace/api-client-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Music, Coffee, Users, Globe, BookOpen } from "lucide-react";
+import { Section } from "@/components/Section";
+import { Reveal } from "@/components/Reveal";
 
 export default function Events() {
   const { data: events, isLoading } = useListEvents();
@@ -21,7 +23,7 @@ export default function Events() {
         description="Explore upcoming gatherings to worship, give, and serve together."
       />
 
-      <section className="pt-20 pb-12 px-6">
+      <Section className="pt-20 pb-12 px-6">
         <Container className="max-w-[800px]">
           <h1 className="text-[32px] sm:text-[40px] font-extrabold tracking-tight text-primary mb-3">Discover Events</h1>
           <p className="text-[17px] text-muted-foreground max-w-2xl mb-12">
@@ -75,8 +77,10 @@ export default function Events() {
             </div>
           ) : filteredEvents.length > 0 ? (
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 mb-16">
-              {filteredEvents.map(event => (
-                <EventCard key={event.id} event={event} />
+              {filteredEvents.map((event, i) => (
+                <Reveal key={event.id} delay={i * 0.06}>
+                  <EventCard event={event} />
+                </Reveal>
               ))}
             </div>
           ) : (
@@ -85,16 +89,24 @@ export default function Events() {
             </div>
           )}
 
-          <h2 className="text-[20px] font-bold text-primary tracking-tight mb-6">Browse by Category</h2>
+          <Reveal>
+            <h2 className="text-[20px] font-bold text-primary tracking-tight mb-6">Browse by Category</h2>
+          </Reveal>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <CategoryCard name="Worship" count="12" icon={<Music className="w-5 h-5 text-[#F472B6]" />} bg="bg-[#FFE8E8]" />
-            <CategoryCard name="Community" count="8" icon={<Users className="w-5 h-5 text-[#294152]" />} bg="bg-[#E8EEF2]" />
-            <CategoryCard name="Vision" count="5" icon={<Globe className="w-5 h-5 text-[#60A5FA]" />} bg="bg-[#E8F0FF]" />
-            <CategoryCard name="Meals" count="14" icon={<Coffee className="w-5 h-5 text-[#FBBF24]" />} bg="bg-[#FEF3C7]" />
-            <CategoryCard name="Study" count="6" icon={<BookOpen className="w-5 h-5 text-[#34D399]" />} bg="bg-[#D1FAE5]" />
+            {[
+              { name: "Worship", count: "12", icon: <Music className="w-5 h-5 text-[#F472B6]" />, bg: "bg-[#FFE8E8]" },
+              { name: "Community", count: "8", icon: <Users className="w-5 h-5 text-[#294152]" />, bg: "bg-[#E8EEF2]" },
+              { name: "Vision", count: "5", icon: <Globe className="w-5 h-5 text-[#60A5FA]" />, bg: "bg-[#E8F0FF]" },
+              { name: "Meals", count: "14", icon: <Coffee className="w-5 h-5 text-[#FBBF24]" />, bg: "bg-[#FEF3C7]" },
+              { name: "Study", count: "6", icon: <BookOpen className="w-5 h-5 text-[#34D399]" />, bg: "bg-[#D1FAE5]" },
+            ].map((c, i) => (
+              <Reveal key={c.name} delay={i * 0.06}>
+                <CategoryCard name={c.name} count={c.count} icon={c.icon} bg={c.bg} />
+              </Reveal>
+            ))}
           </div>
         </Container>
-      </section>
+      </Section>
     </PageLayout>
   );
 }

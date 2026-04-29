@@ -12,6 +12,8 @@ import { useCreateSubscription } from "@workspace/api-client-react";
 import { Loader2, Sparkles, Check } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
+import { Section } from "@/components/Section";
+import { Reveal } from "@/components/Reveal";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -50,7 +52,7 @@ export default function Partner() {
         description="Partner with us for just $8 a month."
       />
 
-      <section className="pt-20 pb-24 px-6">
+      <Section className="pt-20 pb-24 px-6">
         <Container className="max-w-[1000px]">
           <div className="text-center mb-16">
             <h1 className="text-[40px] md:text-[56px] font-black tracking-[-0.03em] text-primary leading-tight mb-4">
@@ -64,7 +66,7 @@ export default function Partner() {
           <div className="flex flex-col md:flex-row gap-12 items-start justify-center">
             
             {/* Form Card */}
-            <div className="w-full max-w-[440px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
+            <Reveal className="w-full max-w-[440px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
               {stripeError ? (
                 <div className="text-center py-6">
                   <div className="w-12 h-12 bg-[#E8EEF2] text-[#294152] rounded-full flex items-center justify-center mx-auto mb-4">
@@ -139,54 +141,47 @@ export default function Partner() {
                   </form>
                 </Form>
               )}
-            </div>
+            </Reveal>
 
             {/* Benefits */}
             <div className="w-full max-w-[360px] pt-4">
-              <h3 className="text-[20px] font-bold text-primary mb-6">What your $8 does</h3>
-              
+              <Reveal>
+                <h3 className="text-[20px] font-bold text-primary mb-6">What your $8 does</h3>
+              </Reveal>
+
               <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-[15px] font-bold text-primary mb-1">Direct Ministry Support</h4>
-                    <p className="text-[14px] text-muted-foreground leading-relaxed">
-                      Your gift is pooled with others to fund substantial grants for church planting, community outreach, and Gospel initiatives.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-[15px] font-bold text-primary mb-1">Event Funding</h4>
-                    <p className="text-[14px] text-muted-foreground leading-relaxed">
-                      We host worship nights and community gatherings designed to connect believers and cast vision for the kingdom.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="text-[15px] font-bold text-primary mb-1">Sustainable Growth</h4>
-                    <p className="text-[14px] text-muted-foreground leading-relaxed">
-                      Recurring giving allows us to plan consistently and say "yes" to strategic opportunities when they arise.
-                    </p>
-                  </div>
-                </div>
+                {[
+                  {
+                    title: "Direct Ministry Support",
+                    body: "Your gift is pooled with others to fund substantial grants for church planting, community outreach, and Gospel initiatives.",
+                  },
+                  {
+                    title: "Event Funding",
+                    body: "We host worship nights and community gatherings designed to connect believers and cast vision for the kingdom.",
+                  },
+                  {
+                    title: "Sustainable Growth",
+                    body: 'Recurring giving allows us to plan consistently and say "yes" to strategic opportunities when they arise.',
+                  },
+                ].map((b, i) => (
+                  <Reveal key={b.title} delay={0.1 + i * 0.08}>
+                    <div className="flex gap-4">
+                      <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3.5 h-3.5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="text-[15px] font-bold text-primary mb-1">{b.title}</h4>
+                        <p className="text-[14px] text-muted-foreground leading-relaxed">{b.body}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
               </div>
             </div>
 
           </div>
         </Container>
-      </section>
+      </Section>
     </PageLayout>
   );
 }

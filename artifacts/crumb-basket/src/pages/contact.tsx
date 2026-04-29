@@ -11,6 +11,8 @@ import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useSubmitContact } from "@workspace/api-client-react";
 import { Loader2, Mail } from "lucide-react";
+import { Section } from "@/components/Section";
+import { Reveal } from "@/components/Reveal";
 import { useState } from "react";
 
 const formSchema = z.object({
@@ -49,7 +51,7 @@ export default function Contact() {
         description="Get in touch with The Crumb Basket Foundation."
       />
 
-      <section className="pt-20 pb-24 px-6">
+      <Section className="pt-20 pb-24 px-6">
         <Container className="max-w-[1000px]">
           <div className="text-center mb-16">
             <h1 className="text-[40px] md:text-[56px] font-black tracking-[-0.03em] text-primary leading-tight mb-4">
@@ -63,7 +65,7 @@ export default function Contact() {
           <div className="flex flex-col md:flex-row gap-12 items-start justify-center">
             
             {/* Info */}
-            <div className="w-full max-w-[360px] pt-4">
+            <Reveal className="w-full max-w-[360px] pt-4">
               <h3 className="text-[20px] font-bold text-primary mb-4">Contact Info</h3>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-8">
                 Whether you have questions about our mission, want to learn more about how your gifts are used, or are interested in volunteering, reach out anytime.
@@ -80,10 +82,10 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Form Card */}
-            <div className="w-full max-w-[480px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
+            <Reveal delay={0.1} className="w-full max-w-[480px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
               {success ? (
                 <div className="text-center py-10">
                   <h3 className="text-[24px] font-bold text-primary mb-3">Message Sent</h3>
@@ -174,11 +176,11 @@ export default function Contact() {
                   </form>
                 </Form>
               )}
-            </div>
+            </Reveal>
 
           </div>
         </Container>
-      </section>
+      </Section>
     </PageLayout>
   );
 }
