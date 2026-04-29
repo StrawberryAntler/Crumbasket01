@@ -3,10 +3,9 @@ import { Container } from "@/components/Container";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { useGetEvent, getGetEventQueryKey } from "@workspace/api-client-react";
-import { useParams, Link } from "wouter";
+import { useParams } from "wouter";
 import { format, parseISO } from "date-fns";
-import { ArrowLeft, Calendar, MapPin, Ticket, User, Info } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { MapPin, CalendarClock, User } from "lucide-react";
 
 export default function EventDetail() {
   const params = useParams();
@@ -19,12 +18,12 @@ export default function EventDetail() {
   if (isLoading) {
     return (
       <PageLayout>
-        <Container className="py-24">
-          <div className="animate-pulse space-y-8">
-            <div className="h-8 bg-muted rounded w-24"></div>
-            <div className="aspect-[21/9] bg-muted rounded-3xl w-full"></div>
-            <div className="h-12 bg-muted rounded w-1/2"></div>
-            <div className="h-4 bg-muted rounded w-full"></div>
+        <Container className="max-w-[700px] py-20">
+          <div className="animate-pulse space-y-6">
+            <div className="aspect-[2/1] bg-black/5 rounded-[24px] w-full"></div>
+            <div className="h-10 bg-black/5 rounded w-2/3"></div>
+            <div className="h-4 bg-black/5 rounded w-full"></div>
+            <div className="h-4 bg-black/5 rounded w-full"></div>
           </div>
         </Container>
       </PageLayout>
@@ -34,11 +33,9 @@ export default function EventDetail() {
   if (error || !event) {
     return (
       <PageLayout>
-        <Container className="py-32 text-center">
-          <h2 className="text-2xl font-bold mb-4">Event not found</h2>
-          <Button asChild>
-            <Link href="/events">Back to Events</Link>
-          </Button>
+        <Container className="max-w-[700px] py-32 text-center">
+          <h2 className="text-[24px] font-bold mb-2">Event not found</h2>
+          <p className="text-muted-foreground">The event you are looking for does not exist.</p>
         </Container>
       </PageLayout>
     );
@@ -50,118 +47,89 @@ export default function EventDetail() {
     <PageLayout>
       <Seo 
         path={`/events/${event.id}`}
-        title={`${event.title} | The Crumb Basket Foundation`}
+        title={`${event.title} | The Crumb Basket`}
         description={event.description.substring(0, 150) + "..."}
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "Event",
-          "name": event.title,
-          "startDate": event.startsAt,
-          "endDate": event.endsAt,
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "location": {
-            "@type": "Place",
-            "name": event.venue,
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": event.location
-            }
-          },
-          "image": [event.imageUrl || "https://thecrumbbasket.org/opengraph.jpg"],
-          "description": event.description
-        }}
       />
 
-      <section className="py-8 border-b">
-        <Container>
-          <Link href="/events" className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to events
-          </Link>
-        </Container>
-      </section>
-
-      <section className="py-12 md:py-20 bg-background">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-8 flex gap-3">
-              <Badge variant="secondary" className="bg-primary/5 text-primary border-primary/10 text-sm px-3 py-1">
-                {event.category}
-              </Badge>
-              {isPast && (
-                <Badge variant="outline" className="text-sm px-3 py-1">
-                  Past Event
-                </Badge>
-              )}
-            </div>
-
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary mb-8 leading-tight">
-              {event.title}
-            </h1>
-
-            <div className="aspect-[16/9] overflow-hidden rounded-[2rem] mb-12 shadow-lg bg-muted">
+      <section className="py-12 md:py-20 px-6">
+        <Container className="max-w-[700px]">
+          
+          <div className="bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
+            <div className="aspect-[2/1] overflow-hidden bg-black/5">
               <img 
                 src={event.imageUrl || "/opengraph.jpg"} 
                 alt={event.title} 
                 className="w-full h-full object-cover"
               />
             </div>
+            
+            <div className="p-8 md:p-10">
+              <div className="mb-6">
+                <div className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                  {format(parseISO(event.startsAt), "EEEE, MMM d")}
+                </div>
+                <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-primary leading-tight">
+                  {event.title}
+                </h1>
+              </div>
 
-            <div className="grid md:grid-cols-3 gap-12">
-              <div className="md:col-span-2 prose prose-lg prose-headings:font-serif prose-headings:text-primary prose-a:text-secondary max-w-none text-muted-foreground">
+              <div className="flex flex-col sm:flex-row gap-6 border-y border-border py-6 mb-8">
+                <div className="flex-1 flex gap-3">
+                  <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center shrink-0">
+                    <CalendarClock className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-[15px] font-bold text-primary">
+                      {format(parseISO(event.startsAt), "h:mm a")} - {format(parseISO(event.endsAt), "h:mm a")}
+                    </div>
+                    <div className="text-[13px] text-muted-foreground">
+                      {format(parseISO(event.startsAt), "MMMM d, yyyy")}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex-1 flex gap-3">
+                  <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-[15px] font-bold text-primary line-clamp-1">{event.venue}</div>
+                    <div className="text-[13px] text-muted-foreground line-clamp-1">{event.location}</div>
+                  </div>
+                </div>
+              </div>
+
+              {event.artist && (
+                <div className="flex gap-3 mb-8 bg-black/5 p-4 rounded-[16px]">
+                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+                    <User className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-[13px] text-muted-foreground">Featuring</div>
+                    <div className="text-[15px] font-bold text-primary">{event.artist}</div>
+                  </div>
+                </div>
+              )}
+
+              <div className="prose prose-p:text-[17px] prose-p:leading-relaxed prose-p:text-muted-foreground max-w-none mb-10">
                 <p className="whitespace-pre-wrap">{event.description}</p>
               </div>
 
-              <div className="space-y-8">
-                <div className="bg-muted/30 rounded-2xl p-6 border space-y-6">
-                  <div className="flex gap-4">
-                    <Calendar className="h-6 w-6 text-secondary shrink-0" />
-                    <div>
-                      <h3 className="font-semibold text-primary mb-1">Date & Time</h3>
-                      <p className="text-muted-foreground text-sm">
-                        {format(parseISO(event.startsAt), "EEEE, MMMM d, yyyy")}
-                        <br/>
-                        {format(parseISO(event.startsAt), "h:mm a")} - {format(parseISO(event.endsAt), "h:mm a")}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <MapPin className="h-6 w-6 text-secondary shrink-0" />
-                    <div>
-                      <h3 className="font-semibold text-primary mb-1">Location</h3>
-                      <p className="text-muted-foreground text-sm">
-                        <span className="block font-medium">{event.venue}</span>
-                        {event.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  {event.artist && (
-                    <div className="flex gap-4">
-                      <User className="h-6 w-6 text-secondary shrink-0" />
-                      <div>
-                        <h3 className="font-semibold text-primary mb-1">Featuring</h3>
-                        <p className="text-muted-foreground text-sm">{event.artist}</p>
-                      </div>
-                    </div>
-                  )}
-                  
-                  {!isPast && event.ticketUrl && (
-                    <div className="pt-4 border-t">
-                      <Button asChild className="w-full rounded-full h-12 shadow-md hover:scale-[1.02] transition-transform">
-                        <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer">
-                          <Ticket className="mr-2 h-5 w-5" />
-                          Get Tickets
-                        </a>
-                      </Button>
-                    </div>
-                  )}
+              {!isPast && event.ticketUrl && (
+                <Button asChild className="w-full rounded-[14px] h-[52px] text-[16px] font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-none">
+                  <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer">
+                    Register for Event
+                  </a>
+                </Button>
+              )}
+              {isPast && (
+                <div className="w-full rounded-[14px] h-[52px] flex items-center justify-center text-[16px] font-semibold bg-black/5 text-muted-foreground">
+                  This event has passed
                 </div>
-              </div>
+              )}
             </div>
           </div>
+
         </Container>
       </section>
     </PageLayout>

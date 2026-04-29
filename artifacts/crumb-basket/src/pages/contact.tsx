@@ -1,6 +1,5 @@
 import { PageLayout } from "@/components/PageLayout";
 import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,9 +10,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useSubmitContact } from "@workspace/api-client-react";
-import { Mail, Send, Loader2, MessageSquareHeart } from "lucide-react";
+import { Loader2, Mail } from "lucide-react";
 import { useState } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -28,12 +26,7 @@ export default function Contact() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
+    defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
@@ -53,157 +46,136 @@ export default function Contact() {
       <Seo 
         path="/contact"
         title="Contact | The Crumb Basket Foundation"
-        description="Get in touch with The Crumb Basket Foundation. We'd love to hear from you."
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          "name": "Contact The Crumb Basket Foundation",
-          "description": "Contact form for inquiries and partnership opportunities.",
-          "url": "https://thecrumbbasket.org/contact"
-        }}
+        description="Get in touch with The Crumb Basket Foundation."
       />
 
-      <section className="pt-24 pb-32 bg-background">
-        <Container>
-          <div className="grid md:grid-cols-5 gap-16">
-            
-            <div className="md:col-span-2 flex flex-col gap-8">
-              <SectionHeading 
-                eyebrow="Get in touch"
-                title="Let's connect."
-              />
-              
-              <div className="prose prose-lg text-muted-foreground">
-                <p>
-                  Whether you have questions about our mission, want to learn more about how your gifts are used, or are interested in volunteering, we'd love to hear from you.
-                </p>
-                <p className="mt-4 font-serif text-primary italic border-l-2 border-secondary/30 pl-4 py-1">
-                  "Gather the pieces that are left over. Let nothing be wasted." <br/>
-                  <span className="text-sm font-sans not-italic text-muted-foreground mt-1 block">— John 6:12</span>
-                </p>
-              </div>
+      <section className="pt-20 pb-24 px-6">
+        <Container className="max-w-[1000px]">
+          <div className="text-center mb-16">
+            <h1 className="text-[40px] md:text-[56px] font-black tracking-[-0.03em] text-primary leading-tight mb-4">
+              Get in touch.
+            </h1>
+            <p className="text-[17px] text-muted-foreground max-w-xl mx-auto">
+              Questions about partnering? Want to volunteer? We'd love to hear from you.
+            </p>
+          </div>
 
-              <div className="flex items-center gap-4 mt-4 bg-muted/30 p-4 rounded-2xl border">
-                <div className="w-12 h-12 bg-background rounded-full flex items-center justify-center shrink-0 border shadow-sm">
-                  <Mail className="w-5 h-5 text-secondary" />
+          <div className="flex flex-col md:flex-row gap-12 items-start justify-center">
+            
+            {/* Info */}
+            <div className="w-full max-w-[360px] pt-4">
+              <h3 className="text-[20px] font-bold text-primary mb-4">Contact Info</h3>
+              <p className="text-[15px] text-muted-foreground leading-relaxed mb-8">
+                Whether you have questions about our mission, want to learn more about how your gifts are used, or are interested in volunteering, reach out anytime.
+              </p>
+              
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-primary">Email us directly</p>
-                  <a href="mailto:hello@thecrumbbasket.org" className="text-muted-foreground hover:text-secondary transition-colors">
+                  <p className="text-[12px] font-bold text-muted-foreground uppercase tracking-wider">Email Us</p>
+                  <a href="mailto:hello@thecrumbbasket.org" className="text-[15px] font-bold text-primary hover:opacity-80 transition-opacity">
                     hello@thecrumbbasket.org
                   </a>
                 </div>
               </div>
             </div>
 
-            <div className="md:col-span-3">
-              <div className="bg-card rounded-3xl p-8 md:p-10 shadow-lg border">
-                {success ? (
-                  <div className="text-center py-12 flex flex-col items-center">
-                    <div className="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
-                      <MessageSquareHeart className="w-10 h-10 text-secondary" />
+            {/* Form Card */}
+            <div className="w-full max-w-[480px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
+              {success ? (
+                <div className="text-center py-10">
+                  <h3 className="text-[24px] font-bold text-primary mb-3">Message Sent</h3>
+                  <p className="text-[15px] text-muted-foreground mb-8">
+                    Thank you for reaching out. We've received your message and will get back to you shortly.
+                  </p>
+                  <Button onClick={() => setSuccess(false)} className="rounded-[14px] px-6 h-[44px] text-[15px] font-semibold bg-black/5 text-primary hover:bg-black/10 shadow-none">
+                    Send another
+                  </Button>
+                </div>
+              ) : (
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                    <div className="grid grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <Label className="text-[13px] font-bold text-primary">Name</Label>
+                            <FormControl>
+                              <Input className="h-[44px] bg-white border-border rounded-[12px] px-4 focus-visible:ring-1 focus-visible:ring-primary shadow-none text-[15px]" {...field} />
+                            </FormControl>
+                            <FormMessage className="text-xs" />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <Label className="text-[13px] font-bold text-primary">Email</Label>
+                            <FormControl>
+                              <Input type="email" className="h-[44px] bg-white border-border rounded-[12px] px-4 focus-visible:ring-1 focus-visible:ring-primary shadow-none text-[15px]" {...field} />
+                            </FormControl>
+                            <FormMessage className="text-xs" />
+                          </FormItem>
+                        )}
+                      />
                     </div>
-                    <h3 className="text-3xl font-serif font-bold text-primary mb-4">Message Sent</h3>
-                    <p className="text-muted-foreground text-lg mb-8 max-w-md">
-                      Thank you for reaching out. We've received your message and will get back to you shortly.
-                    </p>
-                    <Button onClick={() => setSuccess(false)} variant="outline" className="rounded-full px-8">
-                      Send another message
-                    </Button>
-                  </div>
-                ) : (
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                      <div className="grid sm:grid-cols-2 gap-6">
-                        <FormField
-                          control={form.control}
-                          name="name"
-                          render={({ field }) => (
-                            <FormItem>
-                              <Label className="text-primary font-medium">Name</Label>
-                              <FormControl>
-                                <Input placeholder="Jane Doe" className="bg-background border-muted-foreground/20 h-12" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="email"
-                          render={({ field }) => (
-                            <FormItem>
-                              <Label className="text-primary font-medium">Email</Label>
-                              <FormControl>
-                                <Input placeholder="jane@example.com" type="email" className="bg-background border-muted-foreground/20 h-12" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
 
-                      <FormField
-                        control={form.control}
-                        name="subject"
-                        render={({ field }) => (
-                          <FormItem>
-                            <Label className="text-primary font-medium">Subject</Label>
-                            <FormControl>
-                              <Input placeholder="How can we help?" className="bg-background border-muted-foreground/20 h-12" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="message"
-                        render={({ field }) => (
-                          <FormItem>
-                            <Label className="text-primary font-medium">Message</Label>
-                            <FormControl>
-                              <Textarea 
-                                placeholder="Your message here..." 
-                                className="min-h-[150px] resize-none bg-background border-muted-foreground/20 p-4" 
-                                {...field} 
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      {submitContact.isError && (
-                        <Alert variant="destructive">
-                          <AlertTitle>Error</AlertTitle>
-                          <AlertDescription>
-                            There was a problem sending your message. Please try again.
-                          </AlertDescription>
-                        </Alert>
+                    <FormField
+                      control={form.control}
+                      name="subject"
+                      render={({ field }) => (
+                        <FormItem>
+                          <Label className="text-[13px] font-bold text-primary">Subject</Label>
+                          <FormControl>
+                            <Input className="h-[44px] bg-white border-border rounded-[12px] px-4 focus-visible:ring-1 focus-visible:ring-primary shadow-none text-[15px]" {...field} />
+                          </FormControl>
+                          <FormMessage className="text-xs" />
+                        </FormItem>
                       )}
+                    />
 
+                    <FormField
+                      control={form.control}
+                      name="message"
+                      render={({ field }) => (
+                        <FormItem>
+                          <Label className="text-[13px] font-bold text-primary">Message</Label>
+                          <FormControl>
+                            <Textarea 
+                              className="min-h-[120px] resize-none bg-white border-border rounded-[12px] p-4 focus-visible:ring-1 focus-visible:ring-primary shadow-none text-[15px]" 
+                              {...field} 
+                            />
+                          </FormControl>
+                          <FormMessage className="text-xs" />
+                        </FormItem>
+                      )}
+                    />
+
+                    {submitContact.isError && (
+                      <div className="text-red-500 text-sm font-medium">Failed to send message.</div>
+                    )}
+
+                    <div className="pt-2">
                       <Button 
                         type="submit" 
-                        className="w-full h-14 rounded-full text-lg shadow-md hover:shadow-lg transition-all"
+                        className="w-full h-[48px] rounded-[14px] text-[16px] font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-none transition-opacity"
                         disabled={submitContact.isPending}
                       >
-                        {submitContact.isPending ? (
-                          <>
-                            <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Sending...
-                          </>
-                        ) : (
-                          <>
-                            Send Message <Send className="ml-2 h-5 w-5" />
-                          </>
-                        )}
+                        {submitContact.isPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : null}
+                        Send Message
                       </Button>
-                    </form>
-                  </Form>
-                )}
-              </div>
+                    </div>
+                  </form>
+                </Form>
+              )}
             </div>
+
           </div>
         </Container>
       </section>

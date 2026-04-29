@@ -1,6 +1,5 @@
 import { PageLayout } from "@/components/PageLayout";
 import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,9 +9,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useCreateSubscription } from "@workspace/api-client-react";
-import { HeartHandshake, CheckCircle2, ArrowRight, Loader2, AlertCircle } from "lucide-react";
+import { Loader2, Sparkles, Check } from "lucide-react";
 import { useState } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Link } from "wouter";
 
 const formSchema = z.object({
@@ -26,10 +24,7 @@ export default function Partner() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-    },
+    defaultValues: { name: "", email: "" },
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
@@ -38,14 +33,10 @@ export default function Partner() {
       { data: values },
       {
         onSuccess: (data) => {
-          if (data.checkoutUrl) {
-            window.location.href = data.checkoutUrl;
-          }
+          if (data.checkoutUrl) window.location.href = data.checkoutUrl;
         },
         onError: (error) => {
-          if (error?.status === 503) {
-            setStripeError(true);
-          }
+          if (error?.status === 503) setStripeError(true);
         },
       }
     );
@@ -56,64 +47,55 @@ export default function Partner() {
       <Seo 
         path="/partner"
         title="Become a Partner | The Crumb Basket Foundation"
-        description="Partner with us for just $8 a month. Less than a drive-thru lunch can fund extraordinary Gospel ministry."
+        description="Partner with us for just $8 a month."
       />
 
-      <section className="pt-24 pb-20 bg-background overflow-hidden relative">
-        {/* Background blobs */}
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-secondary/5 rounded-l-full blur-3xl -z-10 translate-x-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-primary/5 rounded-r-full blur-3xl -z-10 -translate-x-1/2"></div>
-        
-        <Container>
-          <div className="max-w-3xl mx-auto text-center">
-            <SectionHeading 
-              eyebrow="Partnership"
-              title="Less than a drive-thru lunch."
-              subtitle="For $8 a month, you can join a community committed to gathering the pieces so nothing is lost. 100% of the gathered funds go directly to Gospel-centered projects."
-              centered
-              className="mb-16"
-            />
+      <section className="pt-20 pb-24 px-6">
+        <Container className="max-w-[1000px]">
+          <div className="text-center mb-16">
+            <h1 className="text-[40px] md:text-[56px] font-black tracking-[-0.03em] text-primary leading-tight mb-4">
+              Partner with us.
+            </h1>
+            <p className="text-[17px] text-muted-foreground max-w-xl mx-auto">
+              Join a community committed to gathering the pieces so nothing is lost. 100% of the gathered funds go directly to Gospel-centered projects.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-16 max-w-5xl mx-auto items-start">
-            {/* The Form */}
-            <div className="bg-card rounded-3xl p-8 md:p-10 shadow-xl border relative">
-              <div className="absolute -top-6 -right-6 w-24 h-24 bg-secondary/20 rounded-full blur-xl -z-10"></div>
-              
-              <div className="mb-8">
-                <h3 className="text-2xl font-serif font-bold text-primary mb-2">Join the Basket</h3>
-                <p className="text-muted-foreground text-sm">Set up your secure $8/mo recurring gift.</p>
-              </div>
-
+          <div className="flex flex-col md:flex-row gap-12 items-start justify-center">
+            
+            {/* Form Card */}
+            <div className="w-full max-w-[440px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
               {stripeError ? (
-                <div className="bg-muted/50 rounded-2xl p-8 text-center border border-dashed border-muted-foreground/30">
-                  <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <HeartHandshake className="w-8 h-8" />
+                <div className="text-center py-6">
+                  <div className="w-12 h-12 bg-[#F5E8FF] text-[#C084FC] rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Sparkles className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-primary mb-3">We're getting ready!</h3>
-                  <p className="text-muted-foreground mb-6">
-                    Our secure giving platform is currently being set up. We are so grateful for your willingness to partner with us.
+                  <h3 className="text-[20px] font-bold text-primary mb-2">We're getting ready!</h3>
+                  <p className="text-[15px] text-muted-foreground mb-6">
+                    Our secure giving platform is currently being set up. Please check back soon.
                   </p>
-                  <p className="text-sm text-muted-foreground/80 mb-6">
-                    Please check back soon, or send us a message so we can let you know when it's ready.
-                  </p>
-                  <Button variant="outline" className="rounded-full" asChild>
+                  <Button asChild className="rounded-[14px] px-6 h-[44px] text-[15px] font-semibold bg-black/5 text-primary hover:bg-black/10 shadow-none w-full">
                     <Link href="/contact">Contact Us</Link>
                   </Button>
                 </div>
               ) : (
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                    <div className="text-center mb-6">
+                      <div className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Monthly Gift</div>
+                      <div className="text-[48px] font-black text-primary leading-none">$8</div>
+                    </div>
+
                     <FormField
                       control={form.control}
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <Label className="text-primary font-medium">Full Name</Label>
+                          <Label className="text-[13px] font-bold text-primary">Full Name</Label>
                           <FormControl>
-                            <Input placeholder="Jane Doe" className="h-12 bg-background border-muted-foreground/20" {...field} />
+                            <Input placeholder="Jane Doe" className="h-[44px] bg-white border-border rounded-[12px] px-4 focus-visible:ring-1 focus-visible:ring-primary shadow-none text-[15px]" {...field} />
                           </FormControl>
-                          <FormMessage />
+                          <FormMessage className="text-xs" />
                         </FormItem>
                       )}
                     />
@@ -123,46 +105,35 @@ export default function Partner() {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <Label className="text-primary font-medium">Email Address</Label>
+                          <Label className="text-[13px] font-bold text-primary">Email Address</Label>
                           <FormControl>
-                            <Input placeholder="jane@example.com" type="email" className="h-12 bg-background border-muted-foreground/20" {...field} />
+                            <Input placeholder="jane@example.com" type="email" className="h-[44px] bg-white border-border rounded-[12px] px-4 focus-visible:ring-1 focus-visible:ring-primary shadow-none text-[15px]" {...field} />
                           </FormControl>
-                          <FormMessage />
+                          <FormMessage className="text-xs" />
                         </FormItem>
                       )}
                     />
 
                     {createSubscription.isError && !stripeError && (
-                      <Alert variant="destructive">
-                        <AlertCircle className="h-4 w-4" />
-                        <AlertTitle>Error</AlertTitle>
-                        <AlertDescription>
-                          Something went wrong starting your subscription. Please try again.
-                        </AlertDescription>
-                      </Alert>
+                      <div className="text-red-500 text-sm font-medium text-center">
+                        Something went wrong. Please try again.
+                      </div>
                     )}
 
-                    <div className="pt-4">
+                    <div className="pt-2">
                       <Button 
                         type="submit" 
-                        className="w-full h-14 rounded-full text-lg shadow-md hover:shadow-lg transition-all relative overflow-hidden group"
+                        className="w-full h-[48px] rounded-[14px] text-[16px] font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-none transition-opacity"
                         disabled={createSubscription.isPending}
                       >
-                        <span className="relative z-10 flex items-center">
-                          {createSubscription.isPending ? (
-                            <>
-                              <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Processing...
-                            </>
-                          ) : (
-                            <>
-                              Give $8 Monthly <HeartHandshake className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                            </>
-                          )}
-                        </span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary-foreground/10 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                        {createSubscription.isPending ? (
+                          <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Processing...</>
+                        ) : (
+                          "Continue to Payment"
+                        )}
                       </Button>
-                      <p className="text-center text-xs text-muted-foreground mt-4 flex items-center justify-center gap-1">
-                        Secure payment processing via Stripe. You can cancel anytime.
+                      <p className="text-center text-[12px] text-muted-foreground mt-4 font-medium">
+                        Secure payment via Stripe. Cancel anytime.
                       </p>
                     </div>
                   </form>
@@ -170,48 +141,49 @@ export default function Partner() {
               )}
             </div>
 
-            {/* The Value Prop */}
-            <div className="flex flex-col gap-8 md:pt-10">
-              <h3 className="text-2xl font-serif font-bold text-primary">What your $8 does</h3>
+            {/* Benefits */}
+            <div className="w-full max-w-[360px] pt-4">
+              <h3 className="text-[20px] font-bold text-primary mb-6">What your $8 does</h3>
               
               <div className="space-y-6">
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-6 h-6 text-secondary" />
+                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3.5 h-3.5 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-primary mb-1">Direct Ministry Support</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <h4 className="text-[15px] font-bold text-primary mb-1">Direct Ministry Support</h4>
+                    <p className="text-[14px] text-muted-foreground leading-relaxed">
                       Your gift is pooled with others to fund substantial grants for church planting, community outreach, and Gospel initiatives.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-6 h-6 text-secondary" />
+                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3.5 h-3.5 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-primary mb-1">Event Funding</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <h4 className="text-[15px] font-bold text-primary mb-1">Event Funding</h4>
+                    <p className="text-[14px] text-muted-foreground leading-relaxed">
                       We host worship nights and community gatherings designed to connect believers and cast vision for the kingdom.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-6 h-6 text-secondary" />
+                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3.5 h-3.5 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-primary mb-1">Sustainable Growth</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <h4 className="text-[15px] font-bold text-primary mb-1">Sustainable Growth</h4>
+                    <p className="text-[14px] text-muted-foreground leading-relaxed">
                       Recurring giving allows us to plan consistently and say "yes" to strategic opportunities when they arise.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
+
           </div>
         </Container>
       </section>
