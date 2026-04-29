@@ -11,7 +11,6 @@ import { Sparkles, Calendar, Globe, HeartHandshake, Users } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import gatherImg from "@/assets/generated/gather-hero.png";
-import logoLight from "@assets/Main_PNG_1777498328915.png";
 
 export default function Home() {
   const { data: stats } = useGetImpactStats();
@@ -51,11 +50,6 @@ export default function Home() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="flex-1 flex flex-col items-start gap-6 max-w-xl"
             >
-              <div className="flex items-center gap-2 mb-2">
-                <img src={logoLight} alt="Crumb Basket" className="h-6 w-auto" />
-                <span className="text-sm font-bold text-primary tracking-tight">The Crumb Basket</span>
-              </div>
-
               <h1 className="text-[56px] sm:text-[64px] lg:text-[72px] font-black tracking-[-0.03em] leading-[1.05] text-primary">
                 Gather the crumbs.<br />
                 <span className="text-[#294152]">
