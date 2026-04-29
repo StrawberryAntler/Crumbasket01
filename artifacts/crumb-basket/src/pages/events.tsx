@@ -63,7 +63,7 @@ export default function Events() {
           </div>
 
           {isLoading ? (
-            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 min-w-0">
               {[1, 2, 3, 4].map(i => (
                 <div key={i} className="flex gap-4 p-2">
                   <div className="w-20 h-20 rounded-xl bg-black/5 animate-pulse shrink-0"></div>
@@ -76,9 +76,9 @@ export default function Events() {
               ))}
             </div>
           ) : filteredEvents.length > 0 ? (
-            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 mb-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 mb-16 min-w-0">
               {filteredEvents.map((event, i) => (
-                <Reveal key={event.id} delay={i * 0.06}>
+                <Reveal key={event.id} delay={i * 0.06} className="min-w-0">
                   <EventCard event={event} />
                 </Reveal>
               ))}

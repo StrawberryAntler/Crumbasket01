@@ -188,10 +188,10 @@ export default function Home() {
             </div>
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 min-w-0">
             {upcomingEvents.length > 0 ? (
               upcomingEvents.map((event, i) => (
-                <Reveal key={event.id} delay={i * 0.06}>
+                <Reveal key={event.id} delay={i * 0.06} className="min-w-0">
                   <EventCard event={event} />
                 </Reveal>
               ))
