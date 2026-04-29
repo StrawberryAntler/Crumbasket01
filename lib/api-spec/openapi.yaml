@@ -3,13 +3,21 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: The Crumb Basket Foundation API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: events
+    description: Events listings
+  - name: contact
+    description: Contact form
+  - name: subscriptions
+    description: Monthly giving subscriptions (Stripe)
+  - name: stats
+    description: Foundation impact stats
 paths:
   /healthz:
     get:
@@ -24,6 +32,119 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /events:
+    get:
+      operationId: listEvents
+      tags: [events]
+      summary: List events
+      description: Returns all upcoming and past events for the foundation
+      responses:
+        "200":
+          description: List of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+
+  /events/{id}:
+    get:
+      operationId: getEvent
+      tags: [events]
+      summary: Get a single event by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Event details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          description: Event not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit a contact form message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactRequest"
+      responses:
+        "201":
+          description: Message submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /subscribe:
+    post:
+      operationId: createSubscription
+      tags: [subscriptions]
+      summary: Start a monthly $8 subscription
+      description: Creates a Stripe Checkout session for a recurring monthly donation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionRequest"
+      responses:
+        "200":
+          description: Checkout session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Stripe not yet configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /stats:
+    get:
+      operationId: getImpactStats
+      tags: [stats]
+      summary: Foundation impact stats
+      description: Aggregated statistics shown on the home page (partners, crumbs gathered, ministries supported)
+      responses:
+        "200":
+          description: Impact stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImpactStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +155,125 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        location:
+          type: string
+        venue:
+          type: string
+        startsAt:
+          type: string
+          format: date-time
+        endsAt:
+          type: string
+          format: date-time
+        imageUrl:
+          type: string
+        ticketUrl:
+          type: ["string", "null"]
+        artist:
+          type: string
+        category:
+          type: string
+        status:
+          type: string
+          description: upcoming | past
+      required:
+        - id
+        - title
+        - slug
+        - description
+        - location
+        - venue
+        - startsAt
+        - endsAt
+        - imageUrl
+        - artist
+        - category
+        - status
+
+    ContactRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+      required:
+        - name
+        - email
+        - subject
+        - message
+
+    ContactResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        success:
+          type: boolean
+      required:
+        - id
+        - success
+
+    SubscriptionRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        name:
+          type: string
+      required:
+        - email
+        - name
+
+    SubscriptionResponse:
+      type: object
+      properties:
+        checkoutUrl:
+          type: ["string", "null"]
+        sessionId:
+          type: ["string", "null"]
+        message:
+          type: string
+      required:
+        - message
+
+    ImpactStats:
+      type: object
+      properties:
+        partners:
+          type: integer
+        crumbsGathered:
+          type: integer
+          description: Total dollars gathered (in whole dollars)
+        ministriesSupported:
+          type: integer
+        eventsHosted:
+          type: integer
+      required:
+        - partners
+        - crumbsGathered
+        - ministriesSupported
+        - eventsHosted

@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Xq1XRqa33b9gL0r_iBmfv"
+uri = "file://artifacts/crumb-basket/src/assets/generated/gather-hero.png"
+type = "image"
+title = "Hands gathering grain basket"
+
+[[generated]]
+id = "q4mSsz1ONQ_I9OW_wcYw8"
+uri = "file://artifacts/crumb-basket/src/assets/generated/event-worship.png"
+type = "image"
+title = "Worship night gathering"
+
+[[generated]]
+id = "K58UNgSl5eFyW-U9NBS9S"
+uri = "file://artifacts/crumb-basket/src/assets/generated/event-community.png"
+type = "image"
+title = "Community meal serving"
+
+[[generated]]
+id = "nJcTDaHCxV-EU6ZWFDbeQ"
+uri = "file://artifacts/crumb-basket/src/assets/generated/event-coffee.png"
+type = "image"
+title = "Coffee and connection"

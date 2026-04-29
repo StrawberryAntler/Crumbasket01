@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thecrumbbasket.org/sitemap.xml

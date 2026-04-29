@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "The Crumb Basket Foundation"
+version = "1.0.0"
+id = "artifacts/crumb-basket"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22284
+
+[services.development]
+run = "pnpm --filter @workspace/crumb-basket run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/crumb-basket", "run", "build" ]
+publicDir = "artifacts/crumb-basket/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22284"
+BASE_PATH = "/"

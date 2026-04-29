@@ -1,27 +1,74 @@
-# Workspace
+# The Crumb Basket Foundation
 
-## Overview
+A Christian non-profit website built around John 6:12 — gathering small monthly $8 donations and pooling them to fund Gospel ministry projects.
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+## Architecture
 
-## Stack
+- **Monorepo:** pnpm workspace (see `pnpm-workspace.yaml`).
+- **Frontend artifact:** `artifacts/crumb-basket` — React + Vite + wouter + TanStack Query + Tailwind + shadcn. Served at `/`.
+- **API artifact:** `artifacts/api-server` — Express 5 + Drizzle ORM + Postgres. Served at `/api`.
+- **Shared libs:**
+  - `lib/api-spec` — OpenAPI 3.1 contract; orval generates the next two libs.
+  - `lib/api-client-react` — generated React Query hooks.
+  - `lib/api-zod` — generated Zod schemas (used by API server for request validation).
+  - `lib/db` — Drizzle schema + Postgres pool.
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+## Pages
 
-## Key Commands
+- `/` — Home: hero, impact stats, "How it works", featured upcoming events, partner CTA.
+- `/events` — Events list with Upcoming / Past filter.
+- `/events/:id` — Event detail.
+- `/partner` — $8/month partnership form. Calls `/api/subscribe`. Returns Stripe Checkout URL when configured; returns a friendly 503 message when Stripe keys are missing (current state).
+- `/contact` — Contact form. Persists to `contact_messages` table.
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
+## Brand
 
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+Brand palette derived from the Crumb Basket logo:
+- Deep navy/slate `#1F3A57` (primary)
+- Warm wheat gold `#D8A24A` (secondary)
+- Soft pale blue `#C9D8E2` (accent)
+- Cream/off-white `#FAF7F1` (page background)
+
+Typography: Fraunces (serif headings) + Inter (body) via Google Fonts.
+
+Logo assets live in `attached_assets/` and are imported via the `@assets/` Vite alias.
+
+## Database
+
+Three tables (defined in `lib/db/src/schema/`):
+- `events` — public events list (seeded via `pnpm --filter @workspace/scripts run seed-crumb-basket`).
+- `contact_messages` — contact form submissions.
+- `subscribers` — captured before Stripe checkout; `status` field tracks lifecycle.
+
+Push schema changes with: `pnpm --filter @workspace/db run push`.
+
+## Stripe
+
+Stripe is **not yet configured** — the user has not provided keys.
+
+The `/api/subscribe` route:
+1. Always persists the prospective subscriber row first.
+2. If `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` are missing, returns 503 with a friendly message.
+3. If both are present, creates a Stripe Checkout session in `subscription` mode and returns its URL. Success/cancel URLs are derived from `PUBLIC_APP_URL` or the first entry of `REPLIT_DOMAINS` — never from request headers.
+
+To finish Stripe setup later: add `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` (a $8/month recurring price) as secrets, then restart the API workflow.
+
+## SEO
+
+- Each page renders a `<Seo>` component that imperatively sets document title, meta description, OG/Twitter tags, canonical link, and JSON-LD structured data (Organization on home, Event on event detail, ContactPage on contact).
+- `public/robots.txt` and `public/sitemap.xml` are static.
+- `index.html` provides default metadata, lang, favicon, and OG image.
+
+## Codegen workflow
+
+After editing `lib/api-spec/openapi.yaml`:
+```
+pnpm --filter @workspace/api-spec run codegen
+```
+This regenerates hooks in `lib/api-client-react/src/generated/` and Zod schemas in `lib/api-zod/src/generated/`.
+
+## Common commands
+
+- Typecheck everything: `pnpm run typecheck`
+- Seed events: `pnpm --filter @workspace/scripts run seed-crumb-basket`
+- Push DB schema: `pnpm --filter @workspace/db run push`
