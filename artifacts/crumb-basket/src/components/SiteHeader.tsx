@@ -34,7 +34,7 @@ export function SiteHeader() {
           />
           <span className="font-semibold text-sm tracking-tight text-primary">Crumb Basket</span>
           <Sparkles
-            className="w-3 h-3 text-[#C084FC] ml-0.5 animate-[pulse_2.5s_ease-in-out_infinite]"
+            className="w-3 h-3 text-[#294152] ml-0.5 animate-[pulse_2.5s_ease-in-out_infinite]"
             aria-hidden="true"
           />
         </Link>

@@ -88,7 +88,7 @@ export default function Events() {
           <h2 className="text-[20px] font-bold text-primary tracking-tight mb-6">Browse by Category</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             <CategoryCard name="Worship" count="12" icon={<Music className="w-5 h-5 text-[#F472B6]" />} bg="bg-[#FFE8E8]" />
-            <CategoryCard name="Community" count="8" icon={<Users className="w-5 h-5 text-[#C084FC]" />} bg="bg-[#F5E8FF]" />
+            <CategoryCard name="Community" count="8" icon={<Users className="w-5 h-5 text-[#294152]" />} bg="bg-[#E8EEF2]" />
             <CategoryCard name="Vision" count="5" icon={<Globe className="w-5 h-5 text-[#60A5FA]" />} bg="bg-[#E8F0FF]" />
             <CategoryCard name="Meals" count="14" icon={<Coffee className="w-5 h-5 text-[#FBBF24]" />} bg="bg-[#FEF3C7]" />
             <CategoryCard name="Study" count="6" icon={<BookOpen className="w-5 h-5 text-[#34D399]" />} bg="bg-[#D1FAE5]" />

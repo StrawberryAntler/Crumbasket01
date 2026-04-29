@@ -67,7 +67,7 @@ export default function Partner() {
             <div className="w-full max-w-[440px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
               {stripeError ? (
                 <div className="text-center py-6">
-                  <div className="w-12 h-12 bg-[#F5E8FF] text-[#C084FC] rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-12 h-12 bg-[#E8EEF2] text-[#294152] rounded-full flex items-center justify-center mx-auto mb-4">
                     <Sparkles className="w-6 h-6" />
                   </div>
                   <h3 className="text-[20px] font-bold text-primary mb-2">We're getting ready!</h3>

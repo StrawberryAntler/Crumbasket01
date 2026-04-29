@@ -62,7 +62,7 @@
 
   body {
     @apply font-sans antialiased text-foreground;
-    background-image: linear-gradient(135deg, #FFF5EE 0%, #FFE8E8 25%, #F5E8FF 60%, #E8F0FF 100%);
+    background-image: linear-gradient(135deg, #FFF5EE 0%, #FFE8E8 25%, #E8EEF2 60%, #E8F0FF 100%);
     background-attachment: fixed;
     background-color: #FFF5EE; /* Fallback */
     min-height: 100vh;

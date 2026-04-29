@@ -58,7 +58,7 @@ export default function Home() {
 
               <h1 className="text-[56px] sm:text-[64px] lg:text-[72px] font-black tracking-[-0.03em] leading-[1.05] text-primary">
                 Gather the crumbs.<br />
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#F472B6] via-[#C084FC] to-[#A855F7]">
+                <span className="text-[#294152]">
                   Feed the work.
                 </span>
               </h1>
@@ -105,7 +105,7 @@ export default function Home() {
                 {...float}
                 className="absolute top-10 right-0 lg:-right-6 w-16 h-16 bg-white rounded-2xl shadow-[0_8px_24px_rgba(168,85,247,0.12)] border border-black/[0.04] flex items-center justify-center -rotate-6"
               >
-                <Sparkles className="w-6 h-6 text-[#C084FC]" />
+                <Sparkles className="w-6 h-6 text-[#294152]" />
               </motion.div>
 
               {/* Floating monthly gift card */}
@@ -113,7 +113,7 @@ export default function Home() {
                 {...floatSlow}
                 className="absolute bottom-12 left-0 lg:-left-10 bg-white rounded-2xl p-3 pr-4 shadow-[0_8px_24px_rgba(244,114,182,0.12)] border border-black/[0.04] rotate-3 flex items-center gap-3"
               >
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFE8E8] to-[#F5E8FF] flex items-center justify-center text-[#A855F7] font-bold text-sm">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFE8E8] to-[#E8EEF2] flex items-center justify-center text-[#294152] font-bold text-sm">
                   $8
                 </div>
                 <div>
@@ -221,8 +221,8 @@ export default function Home() {
                 num: "2",
                 title: "Pool",
                 copy: "We combine these gifts into our central fund, treating every dollar with reverence and careful stewardship.",
-                bg: "bg-[#F5E8FF]",
-                color: "text-[#C084FC]",
+                bg: "bg-[#E8EEF2]",
+                color: "text-[#294152]",
               },
               {
                 num: "3",
