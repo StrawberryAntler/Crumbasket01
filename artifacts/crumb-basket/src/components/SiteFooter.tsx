@@ -1,6 +1,5 @@
 import { Link } from "wouter";
 import { Instagram, Twitter, Mail } from "lucide-react";
-import logoDark from "@assets/Outlook-easrp0ok_1777498328916.png";
 
 export function SiteFooter() {
   return (
@@ -9,9 +8,8 @@ export function SiteFooter() {
         
         <div className="flex items-center gap-3 shrink-0">
           <Link href="/" className="hover:opacity-80 transition-opacity">
-            <img src={logoDark} alt="The Crumb Basket" className="h-5 w-auto" />
+            <span className="text-xs text-muted-foreground font-medium">The Crumb Basket</span>
           </Link>
-          <span className="text-xs text-muted-foreground font-medium">The Crumb Basket</span>
         </div>
 
         <nav className="flex flex-wrap items-center justify-center gap-6">
