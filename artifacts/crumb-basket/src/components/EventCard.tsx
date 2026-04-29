@@ -16,7 +16,7 @@ export function EventCard({ event }: EventCardProps) {
 
   return (
     <Link href={`/events/${event.id}`}>
-      <div className="flex items-center gap-4 p-2 rounded-2xl hover:bg-white/60 transition-all duration-300 cursor-pointer group hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
+      <div className="flex items-center gap-4 p-3 rounded-2xl border border-black/[0.08] bg-white/40 hover:bg-white/80 hover:border-black/[0.12] transition-all duration-300 cursor-pointer group hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
         <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-[#E8EEF2] to-[#FFE8E8] border border-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
           {!imgLoaded && (
             <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#E8EEF2] to-[#FFE8E8]" />
