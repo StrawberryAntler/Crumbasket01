@@ -120,47 +120,49 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Impact Stats */}
-      <Reveal>
-        <section className="py-12 border-y border-black/[0.05] bg-white/40 backdrop-blur-sm">
-          <Container className="max-w-[1000px]">
-            <div className="flex flex-wrap justify-center gap-12 sm:gap-24">
-              <div className="flex flex-col items-center gap-1">
-                <span className="text-3xl font-bold tracking-tight text-primary">
-                  <CountUp to={stats?.partners ?? 0} />
-                </span>
-                <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5" /> Partners
-                </span>
+      {/* Impact Stats — hidden */}
+      {false && (
+        <Reveal>
+          <section className="py-12 border-y border-black/[0.05] bg-white/40 backdrop-blur-sm">
+            <Container className="max-w-[1000px]">
+              <div className="flex flex-wrap justify-center gap-12 sm:gap-24">
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-3xl font-bold tracking-tight text-primary">
+                    <CountUp to={stats?.partners ?? 0} />
+                  </span>
+                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                    <Users className="w-3.5 h-3.5" /> Partners
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-3xl font-bold tracking-tight text-primary">
+                    <CountUp to={stats?.crumbsGathered ?? 0} prefix="$" />
+                  </span>
+                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                    <HeartHandshake className="w-3.5 h-3.5" /> Gathered
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-3xl font-bold tracking-tight text-primary">
+                    <CountUp to={stats?.ministriesSupported ?? 0} />
+                  </span>
+                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5" /> Ministries
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-3xl font-bold tracking-tight text-primary">
+                    <CountUp to={stats?.eventsHosted ?? 0} />
+                  </span>
+                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5" /> Events
+                  </span>
+                </div>
               </div>
-              <div className="flex flex-col items-center gap-1">
-                <span className="text-3xl font-bold tracking-tight text-primary">
-                  <CountUp to={stats?.crumbsGathered ?? 0} prefix="$" />
-                </span>
-                <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                  <HeartHandshake className="w-3.5 h-3.5" /> Gathered
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-1">
-                <span className="text-3xl font-bold tracking-tight text-primary">
-                  <CountUp to={stats?.ministriesSupported ?? 0} />
-                </span>
-                <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                  <Globe className="w-3.5 h-3.5" /> Ministries
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-1">
-                <span className="text-3xl font-bold tracking-tight text-primary">
-                  <CountUp to={stats?.eventsHosted ?? 0} />
-                </span>
-                <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5" /> Events
-                </span>
-              </div>
-            </div>
-          </Container>
-        </section>
-      </Reveal>
+            </Container>
+          </section>
+        </Reveal>
+      )}
 
       {/* Featured Events */}
       <section className="py-24">
