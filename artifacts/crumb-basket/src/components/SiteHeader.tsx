@@ -1,8 +1,6 @@
 import { Link, useLocation } from "wouter";
-import logoLight from "@assets/Main_PNG_1777498328915.png";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
-import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function SiteHeader() {
@@ -26,17 +24,8 @@ export function SiteHeader() {
       )}
     >
       <div className="flex items-center gap-2">
-        <Link href="/" className="flex items-center gap-2 group transition-opacity">
-          <img
-            src={logoLight}
-            alt="The Crumb Basket Foundation"
-            className="h-6 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-          />
+        <Link href="/" className="group transition-opacity">
           <span className="font-semibold text-sm tracking-tight text-primary">Crumb Basket</span>
-          <Sparkles
-            className="w-3 h-3 text-[#294152] ml-0.5 animate-[pulse_2.5s_ease-in-out_infinite]"
-            aria-hidden="true"
-          />
         </Link>
       </div>
 
