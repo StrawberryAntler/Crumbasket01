@@ -3,9 +3,9 @@ import { Container } from "@/components/Container";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { useGetEvent, getGetEventQueryKey } from "@workspace/api-client-react";
-import { useParams } from "wouter";
+import { Link, useParams } from "wouter";
 import { format, parseISO } from "date-fns";
-import { MapPin, CalendarClock, User } from "lucide-react";
+import { ArrowLeft, MapPin, CalendarClock, User } from "lucide-react";
 import { Section } from "@/components/Section";
 
 export default function EventDetail() {
@@ -54,7 +54,15 @@ export default function EventDetail() {
 
       <Section className="py-12 md:py-20 px-6">
         <Container className="max-w-[700px]">
-          
+
+          <Link
+            href="/events"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-muted-foreground hover:text-primary transition-colors mb-6 group"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            Back to events
+          </Link>
+
           <div className="bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
             <div className="aspect-[2/1] overflow-hidden bg-black/5">
               <img 
