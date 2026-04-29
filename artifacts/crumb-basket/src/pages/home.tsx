@@ -7,6 +7,7 @@ import { useGetImpactStats, useListEvents } from "@workspace/api-client-react";
 import { EventCard } from "@/components/EventCard";
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
+import { Typewriter } from "@/components/Typewriter";
 import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -249,16 +250,20 @@ export default function Home() {
       </section>
 
       {/* Scripture quote */}
-      <Reveal>
-        <section className="py-24 text-center px-6">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-[24px] font-medium tracking-tight text-primary leading-snug mb-4">
-              "Gather the pieces that are left over. Let nothing be wasted."
-            </p>
+      <section className="py-24 text-center px-6">
+        <div className="max-w-2xl mx-auto">
+          <p className="text-[24px] font-medium tracking-tight text-primary leading-snug mb-4 min-h-[2.6em]">
+            <Typewriter
+              text={'"Gather the pieces that are left over. Let nothing be wasted."'}
+              speed={42}
+              startDelay={200}
+            />
+          </p>
+          <Reveal delay={0.2}>
             <p className="text-muted-foreground text-[15px] font-medium">— John 6:12</p>
-          </div>
-        </section>
-      </Reveal>
+          </Reveal>
+        </div>
+      </section>
     </PageLayout>
   );
 }
