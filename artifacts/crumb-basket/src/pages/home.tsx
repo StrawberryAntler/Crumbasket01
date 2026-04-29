@@ -10,7 +10,8 @@ import { Section } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
 import { Typewriter } from "@/components/Typewriter";
 import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, useInView } from "framer-motion";
+import { useRef } from "react";
 
 import gatherImg from "@/assets/generated/gather-hero.png";
 
@@ -204,53 +205,7 @@ export default function Home() {
       </Section>
 
       {/* How it works */}
-      <Section className="py-24 bg-white/40">
-        <Container className="max-w-[1000px]">
-          <Reveal>
-            <h2 className="text-[32px] font-extrabold tracking-tight text-primary text-center mb-16">
-              How $8 makes an impact
-            </h2>
-          </Reveal>
-
-          <div className="grid md:grid-cols-3 gap-12 text-center">
-            {[
-              {
-                num: "1",
-                title: "Gather",
-                copy: "Partners commit to a recurring gift of just $8 per month. A small crumb individually, but powerful together.",
-                bg: "bg-[#FFE8E8]",
-                color: "text-[#F472B6]",
-              },
-              {
-                num: "2",
-                title: "Pool",
-                copy: "We combine these gifts into our central fund, treating every dollar with reverence and careful stewardship.",
-                bg: "bg-[#E8EEF2]",
-                color: "text-[#294152]",
-              },
-              {
-                num: "3",
-                title: "Give",
-                copy: "The pooled funds are deployed as substantial grants to Gospel-centered ministries and projects.",
-                bg: "bg-[#E8F0FF]",
-                color: "text-[#60A5FA]",
-              },
-            ].map((step, i) => (
-              <Reveal key={step.num} delay={i * 0.1}>
-                <div className="flex flex-col items-center group">
-                  <div
-                    className={`w-12 h-12 rounded-[14px] ${step.bg} flex items-center justify-center text-xl font-bold ${step.color} mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
-                  >
-                    {step.num}
-                  </div>
-                  <h3 className="text-[19px] font-bold text-primary mb-2">{step.title}</h3>
-                  <p className="text-[15px] text-muted-foreground">{step.copy}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
+      <ImpactSection />
 
       {/* Scripture quote */}
       <Section className="py-24 text-center px-6">
@@ -268,5 +223,201 @@ export default function Home() {
         </div>
       </Section>
     </PageLayout>
+  );
+}
+
+const IMPACT_STEPS = [
+  {
+    num: "1",
+    title: "Gather",
+    copy: "Partners commit to a recurring gift of just $8 per month. A small crumb individually, but powerful together.",
+    bg: "bg-[#FFE8E8]",
+    color: "text-[#F472B6]",
+    ring: "ring-[#F472B6]/20",
+    glow: "shadow-[0_8px_32px_-8px_rgba(244,114,182,0.4)]",
+  },
+  {
+    num: "2",
+    title: "Pool",
+    copy: "We combine these gifts into our central fund, treating every dollar with reverence and careful stewardship.",
+    bg: "bg-[#E8EEF2]",
+    color: "text-[#294152]",
+    ring: "ring-[#294152]/20",
+    glow: "shadow-[0_8px_32px_-8px_rgba(41,65,82,0.35)]",
+  },
+  {
+    num: "3",
+    title: "Give",
+    copy: "The pooled funds are deployed as substantial grants to Gospel-centered ministries and projects.",
+    bg: "bg-[#E8F0FF]",
+    color: "text-[#60A5FA]",
+    ring: "ring-[#60A5FA]/20",
+    glow: "shadow-[0_8px_32px_-8px_rgba(96,165,250,0.4)]",
+  },
+];
+
+function ImpactSection() {
+  const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
+  const lineInView = useInView(lineRef, { once: true, amount: 0.6 });
+
+  return (
+    <section ref={sectionRef} className="py-28 bg-white/40 relative">
+      <Container className="max-w-[1000px] relative">
+        <Reveal>
+          <h2 className="text-[32px] font-extrabold tracking-tight text-primary text-center mb-4">
+            How $8 makes an impact
+          </h2>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <p className="text-[15px] text-muted-foreground text-center max-w-md mx-auto mb-20">
+            From a single crumb to a shared loaf — three simple steps.
+          </p>
+        </Reveal>
+
+        <div ref={lineRef} className="relative">
+          {/* Animated connector line (md+ only) */}
+          <div
+            className="hidden md:block absolute top-[24px] left-[16.66%] right-[16.66%] h-px pointer-events-none"
+            aria-hidden="true"
+          >
+            <svg
+              className="absolute inset-0 w-full h-full overflow-visible"
+              preserveAspectRatio="none"
+              viewBox="0 0 100 1"
+            >
+              <motion.line
+                x1="0"
+                y1="0.5"
+                x2="100"
+                y2="0.5"
+                stroke="#294152"
+                strokeOpacity="0.18"
+                strokeWidth="0.6"
+                strokeDasharray="1.2 1.2"
+                vectorEffect="non-scaling-stroke"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: reduce || lineInView ? 1 : 0 }}
+                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+              />
+            </svg>
+
+            {/* Traveling glow dot */}
+            {!reduce && (
+              <motion.div
+                className="absolute top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#294152] shadow-[0_0_12px_rgba(41,65,82,0.6)]"
+                initial={{ left: "0%", opacity: 0 }}
+                animate={
+                  lineInView
+                    ? { left: ["0%", "100%"], opacity: [0, 1, 1, 0] }
+                    : { left: "0%", opacity: 0 }
+                }
+                transition={{
+                  duration: 2.4,
+                  ease: "easeInOut",
+                  delay: 1,
+                  repeat: Infinity,
+                  repeatDelay: 1.4,
+                  times: [0, 0.1, 0.9, 1],
+                }}
+              />
+            )}
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-12 md:gap-8 text-center relative">
+            {IMPACT_STEPS.map((step, i) => (
+              <ImpactStep key={step.num} step={step} index={i} reduce={!!reduce} />
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function ImpactStep({
+  step,
+  index,
+  reduce,
+}: {
+  step: (typeof IMPACT_STEPS)[number];
+  index: number;
+  reduce: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Scroll-linked fade in AND fade out
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 95%", "end 5%"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [0, 1, 1, 0]);
+  const y = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [40, 0, 0, -24]);
+  const scale = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [0.94, 1, 1, 0.97]);
+
+  if (reduce) {
+    return (
+      <div className="flex flex-col items-center group">
+        <div
+          className={`relative w-12 h-12 rounded-[14px] ${step.bg} flex items-center justify-center text-xl font-bold ${step.color} mb-5 ring-1 ${step.ring}`}
+        >
+          {step.num}
+        </div>
+        <h3 className="text-[19px] font-bold text-primary mb-2">{step.title}</h3>
+        <p className="text-[15px] text-muted-foreground leading-relaxed">{step.copy}</p>
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ opacity, y, scale }}
+      className="flex flex-col items-center group"
+    >
+      <motion.div
+        initial={{ scale: 0.4, opacity: 0, rotate: -12 }}
+        whileInView={{ scale: 1, opacity: 1, rotate: 0 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{
+          type: "spring",
+          stiffness: 260,
+          damping: 18,
+          delay: 0.15 + index * 0.12,
+        }}
+        whileHover={{ scale: 1.12, rotate: 4 }}
+        className="relative mb-5 isolate"
+      >
+        {/* Soft pulsing halo */}
+        <motion.div
+          className={`absolute inset-0 -z-10 rounded-[14px] ${step.bg}`}
+          animate={{ scale: [1, 1.45, 1], opacity: [0.5, 0, 0.5] }}
+          transition={{
+            duration: 3.2,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: index * 0.6,
+          }}
+          aria-hidden="true"
+        />
+        {/* Continuous gentle bob */}
+        <motion.div
+          animate={{ y: [0, -4, 0] }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: index * 0.4,
+          }}
+          className={`relative w-12 h-12 rounded-[14px] ${step.bg} ${step.glow} flex items-center justify-center text-xl font-bold ${step.color} ring-1 ${step.ring}`}
+        >
+          {step.num}
+        </motion.div>
+      </motion.div>
+
+      <h3 className="text-[19px] font-bold text-primary mb-2">{step.title}</h3>
+      <p className="text-[15px] text-muted-foreground leading-relaxed">{step.copy}</p>
+    </motion.div>
   );
 }
