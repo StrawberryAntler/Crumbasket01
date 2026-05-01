@@ -8,7 +8,6 @@ import { EventCard } from "@/components/EventCard";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
-import { Typewriter } from "@/components/Typewriter";
 import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -208,21 +207,106 @@ export default function Home() {
       <ImpactSection />
 
       {/* Scripture quote */}
-      <Section className="py-24 text-center px-6">
-        <div className="max-w-2xl mx-auto">
-          <p className="text-[24px] font-medium tracking-tight text-primary leading-snug mb-4 min-h-[2.6em]">
-            <Typewriter
-              text={'"Gather the pieces that are left over. Let nothing be wasted."'}
-              speed={42}
-              startDelay={200}
-            />
-          </p>
-          <Reveal delay={0.2}>
-            <p className="text-muted-foreground text-[15px] font-medium">— John 6:12</p>
-          </Reveal>
-        </div>
-      </Section>
+      <ScriptureQuote />
     </PageLayout>
+  );
+}
+
+function ScriptureQuote() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+
+  const quote = "Gather the pieces that are left over. Let nothing be wasted.";
+  const words = quote.split(" ");
+
+  return (
+    <Section className="py-32 px-6">
+      <div
+        ref={ref}
+        className="relative max-w-2xl mx-auto min-h-[260px] flex flex-col items-center justify-center text-center"
+      >
+        {/* Decorative oversized quote mark */}
+        <motion.span
+          aria-hidden="true"
+          initial={reduce ? { opacity: 0.06 } : { opacity: 0, scale: 0.6, y: 12 }}
+          animate={
+            reduce
+              ? { opacity: 0.06 }
+              : inView
+                ? { opacity: 0.08, scale: 1, y: 0 }
+                : { opacity: 0, scale: 0.6, y: 12 }
+          }
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none select-none absolute -top-4 left-1/2 -translate-x-1/2 text-[160px] leading-none font-serif text-[#294152]"
+        >
+          “
+        </motion.span>
+
+        {/* Word-by-word stagger reveal */}
+        <p className="relative text-[24px] font-medium tracking-tight text-primary leading-snug mb-6">
+          {words.map((word, i) => (
+            <motion.span
+              key={i}
+              initial={
+                reduce
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: 14, filter: "blur(6px)" }
+              }
+              animate={
+                reduce
+                  ? { opacity: 1 }
+                  : inView
+                    ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                    : { opacity: 0, y: 14, filter: "blur(6px)" }
+              }
+              transition={{
+                duration: 0.7,
+                delay: 0.25 + i * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block whitespace-pre"
+            >
+              {word}
+              {i < words.length - 1 ? " " : ""}
+            </motion.span>
+          ))}
+        </p>
+
+        {/* Animated divider */}
+        <motion.div
+          aria-hidden="true"
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={
+            reduce || inView
+              ? { scaleX: 1, opacity: 1 }
+              : { scaleX: 0, opacity: 0 }
+          }
+          transition={{
+            duration: 0.9,
+            delay: 0.25 + words.length * 0.06 + 0.1,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="h-px w-12 bg-[#294152]/30 origin-center mb-4"
+        />
+
+        {/* Attribution */}
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={
+            reduce || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }
+          }
+          transition={{
+            duration: 0.6,
+            delay: 0.25 + words.length * 0.06 + 0.3,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="text-muted-foreground text-[15px] font-medium tracking-wide"
+        >
+          John 6:12
+        </motion.p>
+      </div>
+    </Section>
   );
 }
 
