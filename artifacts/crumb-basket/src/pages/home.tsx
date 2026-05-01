@@ -8,7 +8,7 @@ import { EventCard } from "@/components/EventCard";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
-import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
+import { Calendar, Globe, HeartHandshake, Users, Layers, Gift } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -346,31 +346,34 @@ function ScriptureQuote() {
 
 const IMPACT_STEPS = [
   {
-    num: "1",
+    num: "01",
     title: "Gather",
     copy: "Partners commit to a recurring gift of just $8 per month. A small crumb individually, but powerful together.",
-    bg: "bg-[#FFE8E8]",
-    color: "text-[#F472B6]",
-    ring: "ring-[#F472B6]/20",
-    glow: "shadow-[0_8px_32px_-8px_rgba(244,114,182,0.4)]",
+    Icon: HeartHandshake,
+    accentBg: "bg-[#FFE8E8]",
+    accentText: "text-[#F472B6]",
+    haloBg: "bg-[#F472B6]",
+    glow: "shadow-[0_8px_32px_-8px_rgba(244,114,182,0.35)]",
   },
   {
-    num: "2",
+    num: "02",
     title: "Pool",
     copy: "We combine these gifts into our central fund, treating every dollar with reverence and careful stewardship.",
-    bg: "bg-[#E8EEF2]",
-    color: "text-[#294152]",
-    ring: "ring-[#294152]/20",
-    glow: "shadow-[0_8px_32px_-8px_rgba(41,65,82,0.35)]",
+    Icon: Layers,
+    accentBg: "bg-[#E8EEF2]",
+    accentText: "text-[#294152]",
+    haloBg: "bg-[#294152]",
+    glow: "shadow-[0_8px_32px_-8px_rgba(41,65,82,0.28)]",
   },
   {
-    num: "3",
+    num: "03",
     title: "Give",
     copy: "The pooled funds are deployed as substantial grants to Gospel-centered ministries and projects.",
-    bg: "bg-[#E8F0FF]",
-    color: "text-[#60A5FA]",
-    ring: "ring-[#60A5FA]/20",
-    glow: "shadow-[0_8px_32px_-8px_rgba(96,165,250,0.4)]",
+    Icon: Gift,
+    accentBg: "bg-[#E8F0FF]",
+    accentText: "text-[#60A5FA]",
+    haloBg: "bg-[#60A5FA]",
+    glow: "shadow-[0_8px_32px_-8px_rgba(96,165,250,0.35)]",
   },
 ];
 
@@ -397,7 +400,7 @@ function ImpactSection() {
         <div ref={lineRef} className="relative">
           {/* Animated connector line (md+ only) */}
           <div
-            className="hidden md:block absolute top-[24px] left-[16.66%] right-[16.66%] h-px pointer-events-none"
+            className="hidden md:block absolute top-[56px] left-[16.66%] right-[16.66%] h-px pointer-events-none"
             aria-hidden="true"
           >
             <svg
@@ -464,8 +467,6 @@ function ImpactStep({
   reduce: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-
-  // Scroll-linked fade in AND fade out
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 95%", "end 5%"],
@@ -473,17 +474,52 @@ function ImpactStep({
   const opacity = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [0, 1, 1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [40, 0, 0, -24]);
   const scale = useTransform(scrollYProgress, [0, 0.22, 0.78, 1], [0.94, 1, 1, 0.97]);
+  const { Icon } = step;
+
+  const cardContent = (
+    <>
+      {/* Icon badge */}
+      <motion.div
+        initial={reduce ? { opacity: 1, scale: 1 } : { scale: 0.5, opacity: 0, rotate: -10 }}
+        whileInView={{ scale: 1, opacity: 1, rotate: 0 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ type: "spring", stiffness: 240, damping: 20, delay: 0.12 + index * 0.1 }}
+        className="relative mb-6 isolate"
+      >
+        {/* Pulsing halo */}
+        {!reduce && (
+          <motion.div
+            className={`absolute inset-[-6px] -z-10 rounded-2xl ${step.haloBg}/20`}
+            animate={{ scale: [1, 1.35, 1], opacity: [0.6, 0, 0.6] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: index * 0.7 }}
+            aria-hidden="true"
+          />
+        )}
+        <div
+          className={`w-14 h-14 rounded-2xl ${step.accentBg} ${step.glow} flex items-center justify-center`}
+        >
+          <Icon className={`w-6 h-6 ${step.accentText}`} strokeWidth={1.8} />
+        </div>
+      </motion.div>
+
+      {/* Step label */}
+      <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-muted-foreground/60 mb-2">
+        Step {step.num}
+      </span>
+
+      <h3 className="text-[20px] font-bold tracking-tight text-primary mb-3 leading-snug">
+        {step.title}
+      </h3>
+      <p className="text-[14px] text-muted-foreground leading-relaxed">
+        {step.copy}
+      </p>
+    </>
+  );
 
   if (reduce) {
     return (
-      <div className="flex flex-col items-center group">
-        <div
-          className={`relative w-12 h-12 rounded-[14px] ${step.bg} flex items-center justify-center text-xl font-bold ${step.color} mb-5 ring-1 ${step.ring}`}
-        >
-          {step.num}
-        </div>
-        <h3 className="text-[19px] font-bold text-primary mb-2">{step.title}</h3>
-        <p className="text-[15px] text-muted-foreground leading-relaxed">{step.copy}</p>
+      <div className="flex flex-col items-center text-center p-7 bg-white/60 border border-black/[0.08] rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+        {cardContent}
       </div>
     );
   }
@@ -492,50 +528,11 @@ function ImpactStep({
     <motion.div
       ref={ref}
       style={{ opacity, y, scale }}
-      className="flex flex-col items-center group"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col items-center text-center p-7 bg-white/60 border border-black/[0.08] rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)] hover:border-black/[0.12] transition-[box-shadow,border-color] duration-300 group"
     >
-      <motion.div
-        initial={{ scale: 0.4, opacity: 0, rotate: -12 }}
-        whileInView={{ scale: 1, opacity: 1, rotate: 0 }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{
-          type: "spring",
-          stiffness: 260,
-          damping: 18,
-          delay: 0.15 + index * 0.12,
-        }}
-        whileHover={{ scale: 1.12, rotate: 4 }}
-        className="relative mb-5 isolate"
-      >
-        {/* Soft pulsing halo */}
-        <motion.div
-          className={`absolute inset-0 -z-10 rounded-[14px] ${step.bg}`}
-          animate={{ scale: [1, 1.45, 1], opacity: [0.5, 0, 0.5] }}
-          transition={{
-            duration: 3.2,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: index * 0.6,
-          }}
-          aria-hidden="true"
-        />
-        {/* Continuous gentle bob */}
-        <motion.div
-          animate={{ y: [0, -4, 0] }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: index * 0.4,
-          }}
-          className={`relative w-12 h-12 rounded-[14px] ${step.bg} ${step.glow} flex items-center justify-center text-xl font-bold ${step.color} ring-1 ${step.ring}`}
-        >
-          {step.num}
-        </motion.div>
-      </motion.div>
-
-      <h3 className="text-[19px] font-bold text-primary mb-2">{step.title}</h3>
-      <p className="text-[15px] text-muted-foreground leading-relaxed">{step.copy}</p>
+      {cardContent}
     </motion.div>
   );
 }
