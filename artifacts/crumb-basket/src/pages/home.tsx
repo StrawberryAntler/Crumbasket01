@@ -230,29 +230,32 @@ function ScriptureQuote() {
         className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-105"
       />
 
-      {/* Overlay stack */}
-      {/* 1. Brand-tinted base fill */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[#1a2d3d]/80" />
-      {/* 2. Radial vignette — darkens edges, opens centre */}
+      {/* Overlay: vertical gradient — transparent at edges, brand tint at centre */}
       <div
         aria-hidden="true"
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 70% at 50% 50%, transparent 0%, rgba(0,0,0,0.38) 100%)",
+            "linear-gradient(to bottom, rgba(26,45,61,0.10) 0%, rgba(26,45,61,0.62) 28%, rgba(26,45,61,0.62) 72%, rgba(26,45,61,0.10) 100%)",
         }}
       />
-      {/* 3. Top feather */}
+      {/* Top feather — blends into section above */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-36 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, #F7F8F9 0%, transparent 100%)" }}
+        className="absolute inset-x-0 top-0 h-52 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(to bottom, #F7F8F9 0%, rgba(247,248,249,0.7) 40%, transparent 100%)",
+        }}
       />
-      {/* 4. Bottom feather */}
+      {/* Bottom feather — blends into section below */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-36 pointer-events-none"
-        style={{ background: "linear-gradient(to top, #F7F8F9 0%, transparent 100%)" }}
+        className="absolute inset-x-0 bottom-0 h-52 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(to top, #F7F8F9 0%, rgba(247,248,249,0.7) 40%, transparent 100%)",
+        }}
       />
 
       {/* Content */}
