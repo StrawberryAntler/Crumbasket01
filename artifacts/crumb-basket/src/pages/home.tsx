@@ -221,30 +221,64 @@ function ScriptureQuote() {
   const words = quote.split(" ");
 
   return (
-    <Section className="py-32 px-6">
+    <Section className="relative overflow-hidden py-40 px-6">
+      {/* Background image */}
+      <img
+        src="/quote-bg.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-105"
+      />
+
+      {/* Overlay stack */}
+      {/* 1. Brand-tinted base fill */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[#1a2d3d]/80" />
+      {/* 2. Radial vignette — darkens edges, opens centre */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 70% at 50% 50%, transparent 0%, rgba(0,0,0,0.38) 100%)",
+        }}
+      />
+      {/* 3. Top feather */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-36 pointer-events-none"
+        style={{ background: "linear-gradient(to bottom, #F7F8F9 0%, transparent 100%)" }}
+      />
+      {/* 4. Bottom feather */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-36 pointer-events-none"
+        style={{ background: "linear-gradient(to top, #F7F8F9 0%, transparent 100%)" }}
+      />
+
+      {/* Content */}
       <div
         ref={ref}
-        className="relative max-w-2xl mx-auto min-h-[260px] flex flex-col items-center justify-center text-center"
+        className="relative z-10 max-w-2xl mx-auto min-h-[260px] flex flex-col items-center justify-center text-center"
       >
         {/* Decorative oversized quote mark */}
         <motion.span
           aria-hidden="true"
-          initial={reduce ? { opacity: 0.06 } : { opacity: 0, scale: 0.6, y: 12 }}
+          initial={reduce ? { opacity: 0.12 } : { opacity: 0, scale: 0.6, y: 12 }}
           animate={
             reduce
-              ? { opacity: 0.06 }
+              ? { opacity: 0.12 }
               : inView
-                ? { opacity: 0.08, scale: 1, y: 0 }
+                ? { opacity: 0.16, scale: 1, y: 0 }
                 : { opacity: 0, scale: 0.6, y: 12 }
           }
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none select-none absolute -top-4 left-1/2 -translate-x-1/2 text-[160px] leading-none font-serif text-[#294152]"
+          className="pointer-events-none select-none absolute -top-6 left-1/2 -translate-x-1/2 text-[180px] leading-none font-serif text-white"
         >
           “
         </motion.span>
 
         {/* Word-by-word stagger reveal */}
-        <p className="relative text-[24px] font-medium tracking-tight text-primary leading-snug mb-6">
+        <p className="relative text-[26px] font-medium tracking-tight text-white leading-snug mb-6 drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]">
           {words.map((word, i) => (
             <motion.span
               key={i}
@@ -287,7 +321,7 @@ function ScriptureQuote() {
             delay: 0.25 + words.length * 0.06 + 0.1,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="h-px w-12 bg-[#294152]/30 origin-center mb-4"
+          className="h-px w-12 bg-white/40 origin-center mb-4"
         />
 
         {/* Attribution */}
@@ -301,7 +335,7 @@ function ScriptureQuote() {
             delay: 0.25 + words.length * 0.06 + 0.3,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="text-muted-foreground text-[15px] font-medium tracking-wide"
+          className="text-white/60 text-[15px] font-medium tracking-widest uppercase"
         >
           John 6:12
         </motion.p>
