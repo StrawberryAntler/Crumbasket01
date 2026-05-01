@@ -230,31 +230,24 @@ function ScriptureQuote() {
         className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-105"
       />
 
-      {/* Overlay: vertical gradient — transparent at edges, brand tint at centre */}
+      {/* Single unified overlay: page colour at ends → subtle tint at centre */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
-          background:
-            "linear-gradient(to bottom, rgba(26,45,61,0.10) 0%, rgba(26,45,61,0.62) 28%, rgba(26,45,61,0.62) 72%, rgba(26,45,61,0.10) 100%)",
-        }}
-      />
-      {/* Top feather — blends into section above */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-52 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to bottom, #F7F8F9 0%, rgba(247,248,249,0.7) 40%, transparent 100%)",
-        }}
-      />
-      {/* Bottom feather — blends into section below */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-52 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to top, #F7F8F9 0%, rgba(247,248,249,0.7) 40%, transparent 100%)",
+          background: [
+            "linear-gradient(to bottom,",
+            "  #F7F8F9                   0%,",
+            "  rgba(247,248,249,0.92)   10%,",
+            "  rgba(247,248,249,0.55)   22%,",
+            "  rgba(26,45,61,0.48)      36%,",
+            "  rgba(26,45,61,0.52)      50%,",
+            "  rgba(26,45,61,0.48)      64%,",
+            "  rgba(247,248,249,0.55)   78%,",
+            "  rgba(247,248,249,0.92)   90%,",
+            "  #F7F8F9                 100%",
+            ")",
+          ].join(" "),
         }}
       />
 
@@ -382,12 +375,9 @@ const IMPACT_STEPS = [
 
 function ImpactSection() {
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-  const lineInView = useInView(lineRef, { once: true, amount: 0.6 });
 
   return (
-    <section ref={sectionRef} className="py-28 bg-white/40 relative">
+    <section className="py-28 bg-white/40 relative">
       <Container className="max-w-[1000px] relative">
         <Reveal>
           <h2 className="text-[32px] font-extrabold tracking-tight text-primary text-center mb-4">
@@ -400,60 +390,10 @@ function ImpactSection() {
           </p>
         </Reveal>
 
-        <div ref={lineRef} className="relative">
-          {/* Animated connector line (md+ only) */}
-          <div
-            className="hidden md:block absolute top-[56px] left-[16.66%] right-[16.66%] h-px pointer-events-none"
-            aria-hidden="true"
-          >
-            <svg
-              className="absolute inset-0 w-full h-full overflow-visible"
-              preserveAspectRatio="none"
-              viewBox="0 0 100 1"
-            >
-              <motion.line
-                x1="0"
-                y1="0.5"
-                x2="100"
-                y2="0.5"
-                stroke="#294152"
-                strokeOpacity="0.18"
-                strokeWidth="0.6"
-                strokeDasharray="1.2 1.2"
-                vectorEffect="non-scaling-stroke"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: reduce || lineInView ? 1 : 0 }}
-                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-              />
-            </svg>
-
-            {/* Traveling glow dot */}
-            {!reduce && (
-              <motion.div
-                className="absolute top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#294152] shadow-[0_0_12px_rgba(41,65,82,0.6)]"
-                initial={{ left: "0%", opacity: 0 }}
-                animate={
-                  lineInView
-                    ? { left: ["0%", "100%"], opacity: [0, 1, 1, 0] }
-                    : { left: "0%", opacity: 0 }
-                }
-                transition={{
-                  duration: 2.4,
-                  ease: "easeInOut",
-                  delay: 1,
-                  repeat: Infinity,
-                  repeatDelay: 1.4,
-                  times: [0, 0.1, 0.9, 1],
-                }}
-              />
-            )}
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-12 md:gap-8 text-center relative">
-            {IMPACT_STEPS.map((step, i) => (
-              <ImpactStep key={step.num} step={step} index={i} reduce={!!reduce} />
-            ))}
-          </div>
+        <div className="grid md:grid-cols-3 gap-12 md:gap-8 text-center">
+          {IMPACT_STEPS.map((step, i) => (
+            <ImpactStep key={step.num} step={step} index={i} reduce={!!reduce} />
+          ))}
         </div>
       </Container>
     </section>
