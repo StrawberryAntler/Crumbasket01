@@ -7,7 +7,8 @@ export function SiteFooter() {
       <div className="max-w-6xl mx-auto border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
         
         <div className="flex items-center gap-3 shrink-0">
-          <Link href="/" className="hover:opacity-80 transition-opacity">
+          <Link href="/" className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
+            <img src="/logo.png" alt="Crumb Basket Foundation" className="w-8 h-8 rounded-lg" />
             <span className="text-xs text-muted-foreground font-medium">The Crumb Basket</span>
           </Link>
         </div>
