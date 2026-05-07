@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Instagram, Youtube, Facebook, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -23,33 +23,6 @@ export function SiteFooter() {
         </nav>
 
         <div className="flex items-center gap-4 shrink-0">
-          <a
-            href="https://facebook.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Facebook"
-          >
-            <Facebook className="w-4 h-4" />
-          </a>
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Instagram"
-          >
-            <Instagram className="w-4 h-4" />
-          </a>
-          <a
-            href="https://youtube.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="YouTube"
-          >
-            <Youtube className="w-4 h-4" />
-          </a>
           <a
             href="mailto:hello@thecrumbbasket.org"
             className="text-muted-foreground hover:text-primary transition-colors"
