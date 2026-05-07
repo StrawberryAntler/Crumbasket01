@@ -62,8 +62,8 @@ export default function Ministries() {
             {CATEGORIES.map((cat, i) => (
               <Reveal key={cat.label} delay={0.1 + i * 0.07}>
                 <div className="bg-white/60 rounded-[24px] border border-border p-7">
-                  <div className={`inline-flex items-center gap-2 ${cat.color} rounded-full px-3 py-1 mb-4`}>
-                    <span className={`text-[12px] font-bold uppercase tracking-wider ${cat.text}`}>{cat.label}</span>
+                  <div className="inline-flex items-center rounded-full border border-border px-3 py-1 mb-4">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-muted-foreground">{cat.label}</span>
                   </div>
                   <p className="text-[15px] text-muted-foreground leading-relaxed">{cat.description}</p>
                 </div>
