@@ -5,7 +5,6 @@ import { EventCard } from "@/components/EventCard";
 import { useListEvents } from "@workspace/api-client-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { Music, Coffee, Users, Globe, BookOpen } from "lucide-react";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 
@@ -89,38 +88,8 @@ export default function Events() {
             </div>
           )}
 
-          <Reveal>
-            <h2 className="text-[20px] font-bold text-primary tracking-tight mb-6">Browse by Category</h2>
-          </Reveal>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            {[
-              { name: "Worship", count: "12", icon: <Music className="w-5 h-5 text-[#F472B6]" />, bg: "bg-[#FFE8E8]" },
-              { name: "Community", count: "8", icon: <Users className="w-5 h-5 text-[#294152]" />, bg: "bg-[#E8EEF2]" },
-              { name: "Vision", count: "5", icon: <Globe className="w-5 h-5 text-[#60A5FA]" />, bg: "bg-[#E8F0FF]" },
-              { name: "Meals", count: "14", icon: <Coffee className="w-5 h-5 text-[#FBBF24]" />, bg: "bg-[#FEF3C7]" },
-              { name: "Study", count: "6", icon: <BookOpen className="w-5 h-5 text-[#34D399]" />, bg: "bg-[#D1FAE5]" },
-            ].map((c, i) => (
-              <Reveal key={c.name} delay={i * 0.06}>
-                <CategoryCard name={c.name} count={c.count} icon={c.icon} bg={c.bg} />
-              </Reveal>
-            ))}
-          </div>
         </Container>
       </Section>
     </PageLayout>
-  );
-}
-
-function CategoryCard({ name, count, icon, bg }: { name: string, count: string, icon: React.ReactNode, bg: string }) {
-  return (
-    <div className="bg-white rounded-[16px] p-4 flex items-center gap-4 border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition-shadow cursor-pointer">
-      <div className={cn("w-10 h-10 rounded-[12px] flex items-center justify-center shrink-0", bg)}>
-        {icon}
-      </div>
-      <div>
-        <div className="text-[15px] font-bold text-primary leading-tight">{name}</div>
-        <div className="text-[13px] text-muted-foreground mt-0.5">{count} Events</div>
-      </div>
-    </div>
   );
 }
