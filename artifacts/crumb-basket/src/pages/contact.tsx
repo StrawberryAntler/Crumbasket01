@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useSubmitContact } from "@workspace/api-client-react";
-import { Loader2, Mail, HeartHandshake } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { useState } from "react";
@@ -65,43 +65,6 @@ export default function Contact() {
               </p>
             </Reveal>
           </div>
-
-          {/* Two info cards */}
-          <Reveal delay={0.1}>
-            <div className="grid sm:grid-cols-2 gap-4 mb-12">
-              {/* General inquiries */}
-              <div className="bg-white/60 rounded-[20px] border border-border p-6 flex gap-4">
-                <div className="w-10 h-10 rounded-full bg-black/[0.05] flex items-center justify-center shrink-0 mt-0.5">
-                  <Mail className="w-4 h-4 text-primary" />
-                </div>
-                <div>
-                  <p className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground mb-1">General Inquiries</p>
-                  <p className="text-[14px] text-muted-foreground leading-relaxed mb-2">
-                    Questions about partnering, events, volunteering, or our mission.
-                  </p>
-                  <a
-                    href="mailto:hello@thecrumbbasket.org"
-                    className="text-[14px] font-bold text-primary hover:opacity-80 transition-opacity"
-                  >
-                    hello@thecrumbbasket.org
-                  </a>
-                </div>
-              </div>
-
-              {/* Ministry support */}
-              <div className="bg-[#E8EEF2]/60 rounded-[20px] border border-[#294152]/10 p-6 flex gap-4">
-                <div className="w-10 h-10 rounded-full bg-[#294152]/10 flex items-center justify-center shrink-0 mt-0.5">
-                  <HeartHandshake className="w-4 h-4 text-[#294152]" />
-                </div>
-                <div>
-                  <p className="text-[12px] font-bold uppercase tracking-widest text-[#294152]/60 mb-1">Ministries Seeking Support</p>
-                  <p className="text-[14px] text-muted-foreground leading-relaxed">
-                    Leading a Gospel-centered ministry and looking for grant support? Use the form below and select <em>"Ministry Support Request"</em> as your subject.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
 
           <div className="flex flex-col md:flex-row gap-12 items-start justify-center">
 
