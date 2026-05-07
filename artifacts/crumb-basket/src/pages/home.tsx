@@ -306,7 +306,7 @@ function ImpactSection() {
   const lineInView = useInView(lineRef, { once: true, amount: 0.6 });
 
   return (
-    <section ref={sectionRef} className="py-28 bg-white/40 relative">
+    <section ref={sectionRef} className="py-28 bg-white/40 relative overflow-hidden">
       <Container className="max-w-[1000px] relative">
         <Reveal>
           <h2 className="text-[32px] font-extrabold tracking-tight text-primary text-center mb-4">
@@ -375,6 +375,8 @@ function ImpactSection() {
           </div>
         </div>
       </Container>
+      {/* Fade into footer */}
+      <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-b from-transparent to-white/40 pointer-events-none" />
     </section>
   );
 }
