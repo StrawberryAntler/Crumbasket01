@@ -8,7 +8,7 @@ import { EventCard } from "@/components/EventCard";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
-import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
+import { Calendar, Globe, HeartHandshake, Users, Mail } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -60,21 +60,33 @@ export default function Home() {
               </h1>
 
               <p className="text-[17px] text-muted-foreground leading-relaxed">
-                We believe small gifts, faithfully gathered, can fund extraordinary Gospel ministry. Join us in pooling the pieces so nothing is lost.
+                We believe small gifts, faithfully gathered, can fund extraordinary Gospel ministry. Join us in pooling the crumbs so nothing is lost.
               </p>
 
-              <div className="pt-2 flex items-center gap-3">
-                <Button
-                  asChild
-                  className="rounded-[14px] px-6 h-[44px] text-[15px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none transition-all duration-200 active:scale-[0.97]"
-                >
-                  <Link href="/partner">Become a Partner</Link>
-                </Button>
+              <div className="pt-2 flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <Button
+                    asChild
+                    className="rounded-[14px] px-6 h-[44px] text-[15px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none transition-all duration-200 active:scale-[0.97]"
+                  >
+                    <Link href="/partner">Become a Partner</Link>
+                  </Button>
+                  <Link
+                    href="/events"
+                    className="text-[15px] font-medium text-muted-foreground hover:text-primary px-3 h-[44px] flex items-center transition-colors"
+                  >
+                    Explore Events →
+                  </Link>
+                </div>
+                {/* Newsletter tag */}
                 <Link
-                  href="/events"
-                  className="text-[15px] font-medium text-muted-foreground hover:text-primary px-3 h-[44px] flex items-center transition-colors"
+                  href="/contact"
+                  className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors group"
                 >
-                  Explore Events →
+                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-black/[0.06] group-hover:bg-black/10 transition-colors">
+                    <Mail className="w-3 h-3" />
+                  </span>
+                  Join our FREE Newsletter
                 </Link>
               </div>
             </motion.div>
@@ -87,7 +99,7 @@ export default function Home() {
             >
               <motion.div
                 {...(reduce ? {} : { animate: { y: [0, -6, 0] }, transition: { duration: 7, repeat: Infinity, ease: "easeInOut" } })}
-                className="relative w-full max-w-[500px] aspect-square rounded-full overflow-hidden shadow-[0_8px_40px_rgba(168,85,247,0.18)] border-[8px] border-white/50"
+                className="relative w-full max-w-[500px] aspect-square rounded-full overflow-hidden shadow-[0_8px_40px_rgba(41,65,82,0.18)] border-[8px] border-white/50"
               >
                 <img
                   src={gatherImg}
@@ -96,81 +108,42 @@ export default function Home() {
                 />
               </motion.div>
 
-              {/* Floating partners card — mirrors the $8 monthly gift card */}
+              {/* Floating crumbs gathered card */}
               <motion.div
                 {...float}
                 className="absolute top-10 right-0 lg:-right-6 bg-white rounded-2xl p-3 pr-4 shadow-[0_8px_24px_rgba(41,65,82,0.12)] border border-black/[0.04] -rotate-6 flex items-center gap-3"
               >
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E8F0FF] to-[#FFE8E8] flex items-center justify-center text-[#294152]">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E8F0FF] to-[#E8EEF2] flex items-center justify-center text-[#294152]">
                   <HeartHandshake className="w-5 h-5" strokeWidth={2.2} />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-primary leading-tight">Pooled Together</div>
-                  <div className="text-[10px] text-muted-foreground leading-tight">Growing Daily</div>
+                  <div className="text-xs font-bold text-primary leading-tight">Crumbs Gathered</div>
+                  <div className="text-[10px] text-muted-foreground leading-tight">Nothing Wasted</div>
                 </div>
               </motion.div>
 
-              {/* Floating monthly gift card */}
-              <motion.div
-                {...floatSlow}
-                className="absolute bottom-12 left-0 lg:-left-10 bg-white rounded-2xl p-3 pr-4 shadow-[0_8px_24px_rgba(244,114,182,0.12)] border border-black/[0.04] rotate-3 flex items-center gap-3"
-              >
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFE8E8] to-[#E8EEF2] flex items-center justify-center text-[#294152] font-bold text-sm">
-                  $8
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary leading-tight">Monthly Gift</div>
-                  <div className="text-[10px] text-muted-foreground leading-tight">Eternal Impact</div>
-                </div>
-              </motion.div>
+              {/* Floating monthly gift card — links to partner page */}
+              <Link href="/partner" className="block">
+                <motion.div
+                  {...floatSlow}
+                  className="absolute bottom-12 left-0 lg:-left-10 bg-white rounded-2xl p-3 pr-4 shadow-[0_8px_24px_rgba(244,114,182,0.12)] border border-black/[0.04] rotate-3 flex items-center gap-3 cursor-pointer hover:shadow-[0_12px_32px_rgba(41,65,82,0.18)] transition-shadow duration-300"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFE8E8] to-[#E8EEF2] flex items-center justify-center text-[#294152] font-bold text-sm">
+                    $8
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-primary leading-tight">Monthly Gift</div>
+                    <div className="text-[10px] text-muted-foreground leading-tight">Eternal Impact</div>
+                  </div>
+                </motion.div>
+              </Link>
             </motion.div>
           </div>
         </Container>
       </section>
 
-      {/* Impact Stats — hidden */}
-      {false && (
-        <Reveal>
-          <section className="py-12 border-y border-black/[0.05] bg-white/40 backdrop-blur-sm">
-            <Container className="max-w-[1000px]">
-              <div className="flex flex-wrap justify-center gap-12 sm:gap-24">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-3xl font-bold tracking-tight text-primary">
-                    <CountUp to={stats?.partners ?? 0} />
-                  </span>
-                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5" /> Partners
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-3xl font-bold tracking-tight text-primary">
-                    <CountUp to={stats?.crumbsGathered ?? 0} prefix="$" />
-                  </span>
-                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                    <HeartHandshake className="w-3.5 h-3.5" /> Gathered
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-3xl font-bold tracking-tight text-primary">
-                    <CountUp to={stats?.ministriesSupported ?? 0} />
-                  </span>
-                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5" /> Ministries
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-3xl font-bold tracking-tight text-primary">
-                    <CountUp to={stats?.eventsHosted ?? 0} />
-                  </span>
-                  <span className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5" /> Events
-                  </span>
-                </div>
-              </div>
-            </Container>
-          </section>
-        </Reveal>
-      )}
+      {/* Scripture quote — prominent, right after hero */}
+      <ScriptureQuote />
 
       {/* Featured Events */}
       <Section className="py-24">
@@ -206,8 +179,6 @@ export default function Home() {
       {/* How it works */}
       <ImpactSection />
 
-      {/* Scripture quote */}
-      <ScriptureQuote />
     </PageLayout>
   );
 }
@@ -221,10 +192,10 @@ function ScriptureQuote() {
   const words = quote.split(" ");
 
   return (
-    <Section className="py-32 px-6">
+    <Section className="py-20 px-6 bg-white/40">
       <div
         ref={ref}
-        className="relative max-w-2xl mx-auto min-h-[260px] flex flex-col items-center justify-center text-center"
+        className="relative max-w-2xl mx-auto min-h-[220px] flex flex-col items-center justify-center text-center"
       >
         {/* Decorative oversized quote mark */}
         <motion.span
@@ -238,13 +209,13 @@ function ScriptureQuote() {
                 : { opacity: 0, scale: 0.6, y: 12 }
           }
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none select-none absolute -top-4 left-1/2 -translate-x-1/2 text-[160px] leading-none font-serif text-[#294152]"
+          className="pointer-events-none select-none absolute -top-4 left-1/2 -translate-x-1/2 text-[140px] leading-none font-serif text-[#294152]"
         >
-          “
+          "
         </motion.span>
 
         {/* Word-by-word stagger reveal */}
-        <p className="relative text-[24px] font-medium tracking-tight text-primary leading-snug mb-6">
+        <p className="relative text-[26px] md:text-[30px] font-medium tracking-tight text-primary leading-snug mb-6">
           {words.map((word, i) => (
             <motion.span
               key={i}
@@ -262,7 +233,7 @@ function ScriptureQuote() {
               }
               transition={{
                 duration: 0.7,
-                delay: 0.25 + i * 0.06,
+                delay: 0.2 + i * 0.055,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="inline-block whitespace-pre"
@@ -284,7 +255,7 @@ function ScriptureQuote() {
           }
           transition={{
             duration: 0.9,
-            delay: 0.25 + words.length * 0.06 + 0.1,
+            delay: 0.2 + words.length * 0.055 + 0.1,
             ease: [0.22, 1, 0.36, 1],
           }}
           className="h-px w-12 bg-[#294152]/30 origin-center mb-4"
@@ -298,10 +269,10 @@ function ScriptureQuote() {
           }
           transition={{
             duration: 0.6,
-            delay: 0.25 + words.length * 0.06 + 0.3,
+            delay: 0.2 + words.length * 0.055 + 0.3,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="text-muted-foreground text-[15px] font-medium tracking-wide"
+          className="text-muted-foreground text-[15px] font-bold tracking-widest uppercase"
         >
           John 6:12
         </motion.p>
@@ -431,7 +402,6 @@ function ImpactStep({
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // Scroll-linked fade in AND fade out
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 95%", "end 5%"],

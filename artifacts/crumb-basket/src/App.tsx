@@ -9,6 +9,9 @@ import Events from "@/pages/events";
 import EventDetail from "@/pages/event-detail";
 import Partner from "@/pages/partner";
 import Contact from "@/pages/contact";
+import About from "@/pages/about";
+import Board from "@/pages/board";
+import Ministries from "@/pages/ministries";
 
 const queryClient = new QueryClient();
 
@@ -16,6 +19,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/about" component={About} />
+      <Route path="/board" component={Board} />
+      <Route path="/ministries" component={Ministries} />
       <Route path="/events" component={Events} />
       <Route path="/events/:id" component={EventDetail} />
       <Route path="/partner" component={Partner} />

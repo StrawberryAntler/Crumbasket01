@@ -46,25 +46,52 @@ export default function Partner() {
 
   return (
     <PageLayout>
-      <Seo 
+      <Seo
         path="/partner"
         title="Become a Partner | The Crumb Basket Foundation"
-        description="Partner with us for just $8 a month."
+        description="Partner with us for just $8 a month. Every crumb matters."
       />
 
-      <Section className="pt-20 pb-24 px-6">
+      <Section className="pt-16 pb-24 px-6">
         <Container className="max-w-[1000px]">
-          <div className="text-center mb-16">
-            <h1 className="text-[40px] md:text-[56px] font-black tracking-[-0.03em] text-primary leading-tight mb-4">
-              Partner with us.
-            </h1>
-            <p className="text-[17px] text-muted-foreground max-w-xl mx-auto">
-              Join a community committed to gathering the pieces so nothing is lost. 100% of the gathered funds go directly to Gospel-centered projects.
-            </p>
-          </div>
+
+          {/* QR landing — who we are */}
+          <Reveal>
+            <div className="text-center mb-14">
+              {/* Logo mark */}
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-[20px] bg-[#294152] mb-5">
+                <span className="text-white text-[28px] font-black leading-none tracking-tight">CB</span>
+              </div>
+              <h1 className="text-[13px] font-bold uppercase tracking-widest text-muted-foreground mb-2">
+                The Crumb Basket Foundation
+              </h1>
+              <p className="text-[36px] md:text-[48px] font-black tracking-[-0.03em] text-primary leading-tight mb-5">
+                Partner with us.
+              </p>
+              <p className="text-[17px] text-muted-foreground max-w-lg mx-auto leading-relaxed">
+                We gather small monthly gifts — just $8 — and pool them into meaningful grants for Gospel-centered ministries. Small crumbs. Real impact.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* What we do — 3 pillars */}
+          <Reveal delay={0.08}>
+            <div className="grid sm:grid-cols-3 gap-4 mb-14">
+              {[
+                { label: "Who We Are", body: "A Christian non-profit founded on John 6:12 — gathering the crumbs so nothing is wasted." },
+                { label: "What We Do", body: "We pool $8/month gifts from partners and deploy them as grants to Gospel-centered work." },
+                { label: "Why $8?", body: "A crumb by itself is small. Gathered together, it becomes a loaf. Your $8 multiplies." },
+              ].map((item) => (
+                <div key={item.label} className="bg-white/60 rounded-[20px] border border-border p-5">
+                  <p className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground mb-2">{item.label}</p>
+                  <p className="text-[14px] text-primary leading-relaxed">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
 
           <div className="flex flex-col md:flex-row gap-12 items-start justify-center">
-            
+
             {/* Form Card */}
             <Reveal className="w-full max-w-[440px] bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8">
               {stripeError ? (
@@ -86,6 +113,7 @@ export default function Partner() {
                     <div className="text-center mb-6">
                       <div className="text-[13px] font-bold text-muted-foreground uppercase tracking-wider mb-1">Monthly Gift</div>
                       <div className="text-[48px] font-black text-primary leading-none">$8</div>
+                      <div className="text-[13px] text-muted-foreground mt-1">per month · cancel anytime</div>
                     </div>
 
                     <FormField
@@ -101,7 +129,7 @@ export default function Partner() {
                         </FormItem>
                       )}
                     />
-                    
+
                     <FormField
                       control={form.control}
                       name="email"
@@ -123,8 +151,8 @@ export default function Partner() {
                     )}
 
                     <div className="pt-2">
-                      <Button 
-                        type="submit" 
+                      <Button
+                        type="submit"
                         className="w-full h-[48px] rounded-[14px] text-[16px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none transition-all duration-200 active:scale-[0.98]"
                         disabled={createSubscription.isPending}
                       >
@@ -177,6 +205,21 @@ export default function Partner() {
                   </Reveal>
                 ))}
               </div>
+
+              <Reveal delay={0.4}>
+                <div className="mt-8 pt-8 border-t border-border">
+                  <p className="text-[13px] text-muted-foreground leading-relaxed">
+                    Questions before giving?{" "}
+                    <Link href="/contact" className="font-semibold text-primary hover:opacity-80 transition-opacity">
+                      Contact us
+                    </Link>{" "}
+                    or learn more{" "}
+                    <Link href="/about" className="font-semibold text-primary hover:opacity-80 transition-opacity">
+                      about the foundation
+                    </Link>.
+                  </p>
+                </div>
+              </Reveal>
             </div>
 
           </div>
