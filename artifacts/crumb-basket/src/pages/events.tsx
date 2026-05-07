@@ -30,7 +30,7 @@ export default function Events() {
             Explore upcoming gatherings to worship, give, and serve together.
           </p>
 
-          <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4 mb-6">
             <h2 className="text-[20px] font-bold text-primary tracking-tight">
               {filter === "upcoming" ? "Upcoming Events" : "Past Events"}
               <span className="block text-[13px] font-normal text-muted-foreground mt-0.5">All locations • Any category</span>
