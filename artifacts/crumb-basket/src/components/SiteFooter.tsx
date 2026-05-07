@@ -19,6 +19,7 @@ export function SiteFooter() {
           <Link href="/events" className="text-sm text-muted-foreground hover:text-primary transition-colors">Events</Link>
           <Link href="/partner" className="text-sm text-muted-foreground hover:text-primary transition-colors">Partner</Link>
           <Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link>
+          <Link href="/contact" className="text-sm font-semibold text-primary hover:opacity-75 transition-opacity">Join our FREE Newsletter</Link>
         </nav>
 
         <div className="flex items-center gap-4 shrink-0">

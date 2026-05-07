@@ -8,7 +8,7 @@ import { EventCard } from "@/components/EventCard";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
-import { Calendar, Globe, HeartHandshake, Users, Mail } from "lucide-react";
+import { Calendar, Globe, HeartHandshake, Users } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -63,30 +63,18 @@ export default function Home() {
                 We believe small gifts, faithfully gathered, can fund extraordinary Gospel ministry. Join us in pooling the crumbs so nothing is lost.
               </p>
 
-              <div className="pt-2 flex flex-col gap-3">
-                <div className="flex items-center gap-3">
-                  <Button
-                    asChild
-                    className="rounded-[14px] px-6 h-[44px] text-[15px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none transition-all duration-200 active:scale-[0.97]"
-                  >
-                    <Link href="/partner">Become a Partner</Link>
-                  </Button>
-                  <Link
-                    href="/events"
-                    className="text-[15px] font-medium text-muted-foreground hover:text-primary px-3 h-[44px] flex items-center transition-colors"
-                  >
-                    Explore Events
-                  </Link>
-                </div>
-                {/* Newsletter tag */}
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 self-start text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors group"
+              <div className="pt-2 flex items-center gap-3">
+                <Button
+                  asChild
+                  className="rounded-[14px] px-6 h-[44px] text-[15px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none transition-all duration-200 active:scale-[0.97]"
                 >
-                  <span className="flex items-center justify-center w-5 h-5 rounded-full bg-black/[0.06] group-hover:bg-black/10 transition-colors">
-                    <Mail className="w-3 h-3" />
-                  </span>
-                  Join our FREE Newsletter
+                  <Link href="/partner">Become a Partner</Link>
+                </Button>
+                <Link
+                  href="/events"
+                  className="text-[15px] font-medium text-muted-foreground hover:text-primary px-3 h-[44px] flex items-center transition-colors"
+                >
+                  Explore Events
                 </Link>
               </div>
             </motion.div>
