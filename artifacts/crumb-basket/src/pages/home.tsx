@@ -75,7 +75,7 @@ export default function Home() {
                     href="/events"
                     className="text-[15px] font-medium text-muted-foreground hover:text-primary px-3 h-[44px] flex items-center transition-colors"
                   >
-                    Explore Events →
+                    Explore Events
                   </Link>
                 </div>
                 {/* Newsletter tag */}
