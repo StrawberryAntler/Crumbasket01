@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logoMark from "@assets/Profile_Picture_1_1778269845532.png";
+import logoMark from "@assets/crumbbasket_1778269982270.png";
 
 const NAV_LINKS = [
   { label: "About", href: "/about" },
@@ -41,7 +41,7 @@ export function SiteHeader() {
       >
         <div className="flex items-center gap-2">
           <Link href="/" className="group transition-opacity">
-            <div className="bg-[#294152] rounded-[22px] px-3 py-2 shadow-sm">
+            <div className="bg-[#294152] rounded-[28px] px-3 py-2 shadow-sm">
               <img src={logoMark} alt="Crumb Basket" className="h-8 w-auto" />
             </div>
           </Link>
