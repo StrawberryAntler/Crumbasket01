@@ -92,7 +92,7 @@ export default function Home() {
                 <img
                   src={gatherImg}
                   alt="Hands gathering bread together"
-                  className="object-cover w-full h-full"
+                  className="object-cover object-[center_22%] w-full h-full scale-[1.12]"
                 />
               </motion.div>
 
