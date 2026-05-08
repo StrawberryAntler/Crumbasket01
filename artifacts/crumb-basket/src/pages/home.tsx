@@ -87,13 +87,16 @@ export default function Home() {
             >
               <motion.div
                 {...(reduce ? {} : { animate: { y: [0, -6, 0] }, transition: { duration: 7, repeat: Infinity, ease: "easeInOut" } })}
-                className="relative w-full max-w-[500px] aspect-square rounded-full overflow-hidden shadow-[0_8px_40px_rgba(41,65,82,0.18)] border-[8px] border-white/50"
+                className="relative w-full max-w-[500px] aspect-square"
               >
-                <img
-                  src={gatherImg}
-                  alt="Hands gathering bread together"
-                  className="object-cover object-[center_22%] w-full h-full scale-[1.12]"
-                />
+                <div className="w-full h-full rounded-full overflow-hidden shadow-[0_8px_40px_rgba(41,65,82,0.18)] border-[8px] border-white/50">
+                  <img
+                    src={gatherImg}
+                    alt="Hands gathering bread together"
+                    className="object-cover object-[center_22%] w-full h-full scale-[1.12]"
+                  />
+                </div>
+                {!reduce && <FallingCrumbs />}
               </motion.div>
 
               {/* Floating crumbs gathered card */}
@@ -266,6 +269,55 @@ function ScriptureQuote() {
         </motion.p>
       </div>
     </Section>
+  );
+}
+
+// --- Falling crumbs animation ---
+
+const CRUMB_CONFIGS = [
+  { left: "43%", top: "60%", size: 3, delay: 0,   duration: 4.2, sway: 6,  color: "#D8A24A", opacity: 0.65 },
+  { left: "50%", top: "58%", size: 2, delay: 1.1, duration: 3.6, sway: -5, color: "#C8952A", opacity: 0.55 },
+  { left: "56%", top: "62%", size: 4, delay: 2.0, duration: 4.8, sway: 8,  color: "#D8A24A", opacity: 0.70 },
+  { left: "46%", top: "64%", size: 2, delay: 0.5, duration: 3.9, sway: -6, color: "#B8851A", opacity: 0.50 },
+  { left: "39%", top: "59%", size: 3, delay: 1.7, duration: 4.4, sway: 7,  color: "#E8B25A", opacity: 0.60 },
+  { left: "61%", top: "61%", size: 2, delay: 3.1, duration: 3.5, sway: -4, color: "#D8A24A", opacity: 0.45 },
+  { left: "48%", top: "66%", size: 3, delay: 2.6, duration: 4.0, sway: 5,  color: "#C8952A", opacity: 0.58 },
+  { left: "53%", top: "57%", size: 2, delay: 0.9, duration: 3.8, sway: -7, color: "#E8B25A", opacity: 0.52 },
+  { left: "41%", top: "63%", size: 3, delay: 3.5, duration: 4.6, sway: 6,  color: "#D8A24A", opacity: 0.62 },
+  { left: "58%", top: "65%", size: 2, delay: 1.4, duration: 3.7, sway: -5, color: "#B8851A", opacity: 0.48 },
+];
+
+function FallingCrumbs() {
+  return (
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-visible">
+      {CRUMB_CONFIGS.map((c, i) => (
+        <motion.div
+          key={i}
+          className="absolute rounded-full"
+          style={{
+            left: c.left,
+            top: c.top,
+            width: c.size,
+            height: c.size,
+            backgroundColor: c.color,
+          }}
+          animate={{
+            y: [0, 90, 130],
+            x: [0, c.sway, c.sway * 0.4],
+            opacity: [0, c.opacity, c.opacity * 0.6, 0],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: c.duration,
+            delay: c.delay,
+            repeat: Infinity,
+            repeatDelay: c.duration * 0.8 + c.delay * 0.3,
+            ease: "easeIn",
+            times: [0, 0.25, 0.75, 1],
+          }}
+        />
+      ))}
+    </div>
   );
 }
 
