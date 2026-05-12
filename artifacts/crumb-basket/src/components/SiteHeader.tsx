@@ -42,7 +42,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link href="/" className="group transition-opacity">
             <div className="rounded-[20px] overflow-hidden px-2.5 py-1.5 bg-[#29415200]">
-              <img src={logoMark} alt="Crumb Basket" className="h-9 w-auto block" />
+              <img src={logoMark} alt="Crumb Basket" className="h-11 w-auto block" />
             </div>
           </Link>
         </div>
