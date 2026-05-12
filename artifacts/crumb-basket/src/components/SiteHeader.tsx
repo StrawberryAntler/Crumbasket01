@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import logoMark from "@assets/crumbbasket_transparent_1778551600050.png";
+import logoMark from "@assets/crumbbasket_transparent_1778551691076.png";
 
 const NAV_LINKS = [
   { label: "About", href: "/about" },
