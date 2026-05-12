@@ -41,7 +41,7 @@ export function SiteHeader() {
       >
         <div className="flex items-center gap-2">
           <Link href="/" className="group transition-opacity">
-            <div className="bg-[#294152] rounded-[20px] overflow-hidden px-2.5 py-1.5">
+            <div className="rounded-[20px] overflow-hidden px-2.5 py-1.5 bg-[#29415200]">
               <img src={logoMark} alt="Crumb Basket" className="h-9 w-auto block" />
             </div>
           </Link>
@@ -87,7 +87,6 @@ export function SiteHeader() {
           </button>
         </div>
       </header>
-
       {/* Mobile menu drawer */}
       {menuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-[56px] z-40 bg-white/95 backdrop-blur-xl border-b border-black/[0.06] shadow-lg">
