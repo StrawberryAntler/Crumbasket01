@@ -38,8 +38,8 @@ export default function Ministries() {
     <PageLayout>
       <Seo
         path="/ministries"
-        title="Ministries | The Crumb Basket Foundation"
-        description="Explore the Gospel-centered ministries The Crumb Basket Foundation supports through pooled monthly giving."
+        title="Ministries We Support | The Crumb Basket Foundation"
+        description="Discover the Gospel-centered ministries funded by The Crumb Basket Foundation. Your $8/month gift is pooled with others to provide real, lasting support for Christian ministry work."
       />
 
       <Section className="pt-20 pb-24 px-6">

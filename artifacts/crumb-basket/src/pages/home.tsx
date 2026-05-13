@@ -38,8 +38,8 @@ export default function Home() {
     <PageLayout>
       <Seo
         path="/"
-        title="The Crumb Basket Foundation — Gather the crumbs. Feed the work."
-        description="A Christian non-profit gathering small monthly donations ($8/month) to support Gospel ministry projects. Let nothing be wasted."
+        title="The Crumb Basket Foundation — $8/Month. Real Gospel Impact."
+        description="A Christian non-profit inspired by John 6:12. We pool small $8/month gifts from partners across the country to fund Gospel-centered ministry projects. Let nothing be wasted."
       />
 
       {/* Hero Section */}

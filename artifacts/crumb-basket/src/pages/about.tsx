@@ -11,8 +11,8 @@ export default function About() {
     <PageLayout>
       <Seo
         path="/about"
-        title="About | The Crumb Basket Foundation"
-        description="Learn about The Crumb Basket Foundation — a Christian non-profit gathering small gifts to fund Gospel ministry."
+        title="About Us | The Crumb Basket Foundation"
+        description="The Crumb Basket Foundation is a Christian non-profit rooted in John 6:12. We gather small monthly gifts of $8 and pool them into meaningful grants for Gospel-centered ministries across the country."
       />
 
       <Section className="pt-20 pb-24 px-6">

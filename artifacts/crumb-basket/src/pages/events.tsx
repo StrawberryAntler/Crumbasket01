@@ -18,8 +18,8 @@ export default function Events() {
     <PageLayout>
       <Seo 
         path="/events"
-        title="Discover Events | The Crumb Basket Foundation"
-        description="Explore upcoming gatherings to worship, give, and serve together."
+        title="Events | The Crumb Basket Foundation"
+        description="Find upcoming worship nights, fundraising gatherings, and community events hosted by The Crumb Basket Foundation. Join us as we gather the crumbs together."
       />
 
       <Section className="pt-20 pb-12 px-6">

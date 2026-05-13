@@ -9,8 +9,8 @@ export default function Partner() {
     <PageLayout>
       <Seo
         path="/partner"
-        title="Donate | The Crumb Basket Foundation"
-        description="Partner with us for just $8 a month. Every crumb matters."
+        title="Give $8/Month | The Crumb Basket Foundation"
+        description="Become a monthly partner for just $8. Your gift joins others to fund Gospel-centered ministry projects. Small crumbs. Real impact. Cancel anytime."
       />
 
       <Section className="pt-16 pb-24 px-6">

@@ -32,8 +32,8 @@ export default function Board() {
     <PageLayout>
       <Seo
         path="/board"
-        title="Board | The Crumb Basket Foundation"
-        description="Meet the board of directors of The Crumb Basket Foundation."
+        title="Board of Directors | The Crumb Basket Foundation"
+        description="Meet the volunteer board of directors who steward The Crumb Basket Foundation — a Christian non-profit dedicated to funding Gospel ministry through pooled monthly giving."
       />
 
       <Section className="pt-20 pb-24 px-6">

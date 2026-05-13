@@ -47,8 +47,8 @@ export default function Contact() {
     <PageLayout>
       <Seo
         path="/contact"
-        title="Get Support | The Crumb Basket Foundation"
-        description="Reach out to The Crumb Basket Foundation — for general inquiries, partnership questions, or ministries seeking grant support."
+        title="Contact Us | The Crumb Basket Foundation"
+        description="Get in touch with The Crumb Basket Foundation. Whether you have a general question, want to learn about partnering, or represent a ministry seeking grant support — we'd love to hear from you."
       />
 
       <Section className="pt-20 pb-24 px-6">
