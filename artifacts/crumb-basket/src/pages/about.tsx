@@ -65,7 +65,7 @@ export default function About() {
               </p>
               <p className="text-[13px] font-bold text-muted-foreground uppercase tracking-widest mb-8">John 6:12</p>
               <Button asChild className="rounded-[14px] px-6 h-[44px] text-[15px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none">
-                <Link href="/partner">Become a Partner — $8/mo</Link>
+                <a href="https://donate.stripe.com/28EcN63ohbDL6gB6xQ24001" target="_blank" rel="noopener noreferrer">Become a Partner — $8/mo</a>
               </Button>
             </div>
           </Reveal>
