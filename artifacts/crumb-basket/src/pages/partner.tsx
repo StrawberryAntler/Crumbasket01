@@ -1,11 +1,8 @@
 import { PageLayout } from "@/components/PageLayout";
 import { Container } from "@/components/Container";
 import { Seo } from "@/components/Seo";
-import { Button } from "@/components/ui/button";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
-
-const DONATE_URL = "https://donate.stripe.com/28EcN63ohbDL6gB6xQ24001";
 
 export default function Partner() {
   return (
@@ -38,18 +35,12 @@ export default function Partner() {
               <div className="text-[56px] font-black text-primary leading-none mb-1">$8</div>
               <div className="text-[13px] text-muted-foreground mb-8">per month · cancel anytime</div>
 
-              <Button
-                asChild
-                className="w-full h-[52px] rounded-[14px] text-[17px] font-semibold bg-primary text-primary-foreground hover:opacity-90 hover:bg-primary shadow-none transition-all duration-200 active:scale-[0.98]"
-              >
-                <a href={DONATE_URL} target="_blank" rel="noopener noreferrer">
-                  Donate
-                </a>
-              </Button>
-
-              <p className="text-center text-[12px] text-muted-foreground mt-4 font-medium">
-                Secure payment via Stripe. Cancel anytime.
-              </p>
+              <div className="flex justify-center">
+                <stripe-buy-button
+                  buy-button-id="buy_btn_1TWkcZJqUG6SvSphulOgfLaf"
+                  publishable-key="pk_live_51TVtQjJqUG6SvSphe27D9zeWrNdB8sQZAjs9KJQ5ZfzsMdxSmS2VMhQcdkA3oTu9iC6wGpiH7xHWh1DAf6h3ftxP00WxSZKmSq"
+                />
+              </div>
             </div>
           </Reveal>
         </Container>
