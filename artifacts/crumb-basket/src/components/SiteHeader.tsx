@@ -7,8 +7,6 @@ import logoMark from "@assets/crumbbasket_transparent_1778551691076.png";
 
 const NAV_LINKS = [
   { label: "About", href: "/about" },
-  { label: "Board", href: "/board" },
-  { label: "Ministries", href: "/ministries" },
   { label: "Get Support", href: "/contact" },
   { label: "Events", href: "/events" },
 ];
