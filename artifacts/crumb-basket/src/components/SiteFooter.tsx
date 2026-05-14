@@ -22,15 +22,6 @@ export function SiteFooter() {
           <Link href="/contact" className="text-sm font-semibold text-primary hover:opacity-75 transition-opacity">Join our FREE Newsletter</Link>
         </nav>
 
-        <div className="flex items-center gap-4 shrink-0">
-          <a
-            href="mailto:hello@thecrumbbasket.org"
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Email"
-          >
-            <Mail className="w-4 h-4" />
-          </a>
-        </div>
 
       </div>
     </footer>
