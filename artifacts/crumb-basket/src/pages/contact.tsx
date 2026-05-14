@@ -29,14 +29,17 @@ export default function Contact() {
           </div>
 
           <Reveal delay={0.12}>
-            <iframe
-              src="https://tomorrowatetoday.com/form/contact-us-npbwd0/embed"
-              width="100%"
-              height="500"
-              frameBorder={0}
-              title="Contact form"
-              className="w-full"
-            />
+            <div className="overflow-hidden" style={{ height: 500 }}>
+              <iframe
+                src="https://tomorrowatetoday.com/form/contact-us-npbwd0/embed"
+                width="100%"
+                height={680}
+                frameBorder={0}
+                title="Contact form"
+                className="w-full"
+                style={{ marginTop: -200 }}
+              />
+            </div>
           </Reveal>
         </Container>
       </Section>
