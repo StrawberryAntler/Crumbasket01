@@ -36,6 +36,8 @@ export default function Contact() {
               frameBorder={0}
               title="Contact Form"
               className="w-full"
+              style={{ background: "transparent" }}
+              allowTransparency
             />
           </Reveal>
         </Container>
