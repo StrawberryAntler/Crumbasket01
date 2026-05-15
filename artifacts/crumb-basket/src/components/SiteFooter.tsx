@@ -24,7 +24,7 @@ export function SiteFooter() {
 
 
       </div>
-      <div className="max-w-6xl mx-auto pt-4 text-center">
+      <div className="max-w-6xl mx-auto pt-4 text-left">
         <p className="text-[11px] text-muted-foreground">
           Site by{" "}
           <a
