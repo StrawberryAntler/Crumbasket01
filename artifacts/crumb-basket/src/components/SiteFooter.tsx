@@ -24,6 +24,19 @@ export function SiteFooter() {
 
 
       </div>
+      <div className="max-w-6xl mx-auto pt-4 text-center">
+        <p className="text-[11px] text-muted-foreground">
+          Site by{" "}
+          <a
+            href="https://tomorrowatetoday.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-primary transition-colors"
+          >
+            Tomorrow ate Today
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
