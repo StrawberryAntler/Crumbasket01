@@ -24,3 +24,33 @@ id = "nJcTDaHCxV-EU6ZWFDbeQ"
 uri = "file://artifacts/crumb-basket/src/assets/generated/event-coffee.png"
 type = "image"
 title = "Coffee and connection"
+
+[[generated]]
+id = "Cwsvyftur-6J_9EDNQsmT"
+uri = "file://artifacts/crumb-basket/public/event-images/chad-jackson.png"
+type = "image"
+title = "chad jackson outdoor worship concert"
+
+[[generated]]
+id = "6H6l1Jov4EuWxp92RWtKP"
+uri = "file://artifacts/crumb-basket/public/event-images/jeff-allen.png"
+type = "image"
+title = "jeff allen comedy farewell tour"
+
+[[generated]]
+id = "Xhniw-D5SH8Tl-c0Swuj1"
+uri = "file://artifacts/crumb-basket/public/event-images/steven-mcwhirter.png"
+type = "image"
+title = "steven mcwhirter christian concert"
+
+[[generated]]
+id = "a6RS3_c6tnQ2y0dYCC2f4"
+uri = "file://artifacts/crumb-basket/public/event-images/victoria-jackson.png"
+type = "image"
+title = "victoria jackson theater comedy show"
+
+[[generated]]
+id = "G1aBQMHxEBVZNq4X6lT5q"
+uri = "file://artifacts/crumb-basket/public/event-images/olivia-lane.png"
+type = "image"
+title = "olivia lane christian concert pines theater"
