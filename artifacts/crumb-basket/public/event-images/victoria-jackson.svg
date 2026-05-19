@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="multiply"/>
+    </filter>
+    <radialGradient id="stage" cx="50%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="#D8A24A" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#1a1026" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Dark theatrical background -->
+  <rect width="400" height="400" fill="#1a1026"/>
+  <!-- Stage spotlight -->
+  <polygon points="200,0 80,400 320,400" fill="#D8A24A" opacity="0.06"/>
+  <circle cx="200" cy="0" r="250" fill="url(#stage)"/>
+  <!-- Comedy mask (laughing) -->
+  <ellipse cx="200" cy="195" rx="65" ry="60" fill="none" stroke="#D8A24A" stroke-width="2.5" opacity="0.85"/>
+  <!-- Eyes -->
+  <path d="M173,178 Q180,170 187,178" fill="none" stroke="#D8A24A" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M213,178 Q220,170 227,178" fill="none" stroke="#D8A24A" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <!-- Big smile -->
+  <path d="M165,205 Q200,245 235,205" fill="none" stroke="#D8A24A" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <!-- Tragedy mask behind (offset, partial) -->
+  <ellipse cx="148" cy="215" rx="45" ry="42" fill="none" stroke="#D8A24A" stroke-width="1.5" opacity="0.25"/>
+  <path d="M128,208 Q135,202 142,208" fill="none" stroke="#D8A24A" stroke-width="1.5" opacity="0.25"/>
+  <path d="M150,208 Q157,202 164,208" fill="none" stroke="#D8A24A" stroke-width="1.5" opacity="0.25"/>
+  <path d="M124,225 Q148,212 172,225" fill="none" stroke="#D8A24A" stroke-width="1.5" opacity="0.25"/>
+  <!-- Stars above -->
+  <circle cx="140" cy="80" r="2" fill="#D8A24A" opacity="0.6"/>
+  <circle cx="200" cy="60" r="1.5" fill="#D8A24A" opacity="0.5"/>
+  <circle cx="260" cy="85" r="2" fill="#D8A24A" opacity="0.55"/>
+  <circle cx="100" cy="130" r="1" fill="#D8A24A" opacity="0.35"/>
+  <circle cx="300" cy="120" r="1.5" fill="#D8A24A" opacity="0.4"/>
+  <!-- Bottom stage floor line -->
+  <line x1="0" y1="360" x2="400" y2="360" stroke="#D8A24A" stroke-width="1" opacity="0.15"/>
+  <!-- Grain texture -->
+  <rect width="400" height="400" filter="url(#grain)" opacity="0.12" fill="#888"/>
+</svg>

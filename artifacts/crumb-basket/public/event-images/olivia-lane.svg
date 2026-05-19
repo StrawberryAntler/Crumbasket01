@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feBlend in="SourceGraphic" in2="gray" mode="multiply"/>
+    </filter>
+    <radialGradient id="warm" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#E8C878" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#2D1F3A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Warm deep background -->
+  <rect width="400" height="400" fill="#2D1F3A"/>
+  <!-- Warm center glow -->
+  <circle cx="200" cy="180" r="220" fill="url(#warm)"/>
+  <!-- Musical note - quarter note -->
+  <!-- Note head -->
+  <ellipse cx="200" cy="255" rx="28" ry="22" fill="#D8A24A" opacity="0.9" transform="rotate(-15 200 255)"/>
+  <!-- Note stem -->
+  <rect x="224" y="130" width="5" height="128" rx="2.5" fill="#D8A24A" opacity="0.85"/>
+  <!-- Note flag -->
+  <path d="M229,130 Q270,148 265,185 Q260,202 229,195" fill="#D8A24A" opacity="0.7"/>
+  <!-- Second smaller note (eighth note) -->
+  <ellipse cx="148" cy="285" rx="20" ry="15" fill="#D8A24A" opacity="0.5" transform="rotate(-15 148 285)"/>
+  <rect x="164" y="195" width="4" height="92" rx="2" fill="#D8A24A" opacity="0.45"/>
+  <path d="M168,195 Q198,208 195,232 Q192,244 168,238" fill="#D8A24A" opacity="0.4"/>
+  <!-- Beam connecting -->
+  <line x1="229" y1="130" x2="168" y2="195" stroke="#D8A24A" stroke-width="5" opacity="0.55" stroke-linecap="round"/>
+  <!-- Delicate dots/sparkles -->
+  <circle cx="100" cy="100" r="2" fill="#D8A24A" opacity="0.5"/>
+  <circle cx="310" cy="80" r="1.5" fill="#D8A24A" opacity="0.4"/>
+  <circle cx="330" cy="200" r="2.5" fill="#D8A24A" opacity="0.35"/>
+  <circle cx="70" cy="260" r="1.5" fill="#D8A24A" opacity="0.45"/>
+  <circle cx="290" cy="320" r="1" fill="#D8A24A" opacity="0.3"/>
+  <circle cx="130" cy="340" r="2" fill="#D8A24A" opacity="0.35"/>
+  <!-- Soft arc lines -->
+  <path d="M60,200 Q100,160 140,200" fill="none" stroke="#D8A24A" stroke-width="1" opacity="0.15"/>
+  <path d="M260,200 Q300,160 340,200" fill="none" stroke="#D8A24A" stroke-width="1" opacity="0.15"/>
+  <!-- Grain texture -->
+  <rect width="400" height="400" filter="url(#grain)" opacity="0.1" fill="#aaa"/>
+</svg>
