@@ -44,6 +44,10 @@ export function Seo({
       element.setAttribute("href", href);
     };
 
+    // Indexing directives
+    setMetaTag('meta[name="robots"]', "content", "index, follow");
+    setMetaTag('meta[name="googlebot"]', "content", "index, follow");
+
     // Standard meta
     setMetaTag('meta[name="description"]', "content", description);
 
