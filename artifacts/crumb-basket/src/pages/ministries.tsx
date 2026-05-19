@@ -6,30 +6,18 @@ import { Reveal } from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
-const CATEGORIES = [
+const MINISTRIES = [
   {
-    label: "Church Planting",
-    description: "Funding new Gospel-centered congregations in underserved communities.",
-    color: "bg-[#FFE8E8]",
-    text: "text-[#F472B6]",
+    name: "Discover Jesus Initiative",
+    contact: { type: "url", value: "https://www.discoverjesus.org", label: "discoverjesus.org" },
   },
   {
-    label: "Community Outreach",
-    description: "Supporting ministries that serve their neighborhoods through practical and spiritual care.",
-    color: "bg-[#E8EEF2]",
-    text: "text-[#294152]",
+    name: "Jeepin' For Jesus",
+    contact: { type: "url", value: "https://www.jeepinforjesus.com", label: "jeepinforjesus.com" },
   },
   {
-    label: "Evangelism",
-    description: "Resourcing initiatives that carry the Gospel message to unreached people.",
-    color: "bg-[#E8F0FF]",
-    text: "text-[#60A5FA]",
-  },
-  {
-    label: "Discipleship",
-    description: "Funding programs that help believers grow in faith and equip the next generation.",
-    color: "bg-[#FFF8E8]",
-    text: "text-[#D8A24A]",
+    name: "Shipman Disaster Relief",
+    contact: { type: "phone", value: "tel:8128816330", label: "812-881-6330" },
   },
 ];
 
@@ -53,19 +41,24 @@ export default function Ministries() {
             </Reveal>
             <Reveal delay={0.08}>
               <p className="text-[17px] text-muted-foreground max-w-xl mx-auto">
-                Every dollar gathered is deployed into Gospel-centered work. Here are the kinds of ministries your $8/month helps fund.
+                Every dollar gathered is deployed into Gospel-centered work. Here are the ministries your $8/month helps fund.
               </p>
             </Reveal>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-6 mb-16">
-            {CATEGORIES.map((cat, i) => (
-              <Reveal key={cat.label} delay={0.1 + i * 0.07}>
-                <div className="bg-white/60 rounded-[24px] border border-border p-7">
-                  <div className="inline-flex items-center rounded-full border border-border px-3 py-1 mb-4">
-                    <span className="text-[12px] font-bold uppercase tracking-wider text-muted-foreground">{cat.label}</span>
-                  </div>
-                  <p className="text-[15px] text-muted-foreground leading-relaxed">{cat.description}</p>
+          <div className="flex flex-col gap-4 mb-16">
+            {MINISTRIES.map((ministry, i) => (
+              <Reveal key={ministry.name} delay={0.1 + i * 0.07}>
+                <div className="bg-white/70 rounded-[20px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] px-7 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <h3 className="text-[17px] font-bold text-primary">{ministry.name}</h3>
+                  <a
+                    href={ministry.contact.value}
+                    target={ministry.contact.type === "url" ? "_blank" : undefined}
+                    rel={ministry.contact.type === "url" ? "noopener noreferrer" : undefined}
+                    className="text-[14px] font-medium text-muted-foreground hover:text-primary transition-colors shrink-0"
+                  >
+                    {ministry.contact.label}
+                  </a>
                 </div>
               </Reveal>
             ))}
@@ -81,12 +74,6 @@ export default function Ministries() {
                 <Link href="/contact">Request Support</Link>
               </Button>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.35}>
-            <p className="text-center text-[14px] text-muted-foreground mt-10">
-              Specific grant recipients will be published here as partnerships are established.
-            </p>
           </Reveal>
         </Container>
       </Section>
