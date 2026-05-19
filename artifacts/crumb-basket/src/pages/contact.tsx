@@ -32,7 +32,7 @@ export default function Contact() {
             <iframe
               src="https://tomorrowatetoday.com/form/contact-us-wdwm6d/embed"
               width="100%"
-              height="900"
+              height="720"
               frameBorder={0}
               title="Contact Form"
               className="w-full"
