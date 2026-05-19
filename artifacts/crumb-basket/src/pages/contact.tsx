@@ -28,15 +28,33 @@ export default function Contact() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.12}>
-            <iframe
-              src="https://tomorrowatetoday.com/form/contact-us-wdwm6d/embed"
-              width="100%"
-              height="720"
-              frameBorder={0}
-              title="Contact Form"
-              className="w-full"
-            />
+          <Reveal delay={0.1}>
+            <div className="bg-white/70 rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] p-8 mb-8">
+              <h2 className="text-[22px] font-bold text-primary mb-3">Get Support</h2>
+              <p className="text-[16px] text-muted-foreground leading-relaxed mb-5">
+                Do you or a group you know need resources and support to do what God has called and is directing you to do? We want to hear from you.{" "}
+                <a
+                  href="#contact-form"
+                  className="font-semibold text-primary underline underline-offset-2 hover:opacity-75 transition-opacity"
+                >
+                  Click here
+                </a>{" "}
+                and tell us about your ministry.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <div id="contact-form">
+              <iframe
+                src="https://tomorrowatetoday.com/form/contact-us-wdwm6d/embed"
+                width="100%"
+                height="720"
+                frameBorder={0}
+                title="Contact Form"
+                className="w-full"
+              />
+            </div>
           </Reveal>
         </Container>
       </Section>
