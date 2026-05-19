@@ -23,7 +23,11 @@ export default function Contact() {
             </Reveal>
             <Reveal delay={0.07}>
               <p className="text-[17px] text-muted-foreground max-w-xl mx-auto">
-                Whether you're a partner with questions, a ministry seeking support, or someone interested in volunteering — we'd love to hear from you.
+                Do you or a group you know need resources and support to do what God has called and is directing you to do? We want to hear from you.{" "}
+                <a href="#contact-form" className="font-semibold text-primary underline underline-offset-2 hover:opacity-75 transition-opacity">
+                  Click here
+                </a>{" "}
+                and tell us about your ministry.
               </p>
             </Reveal>
           </div>
