@@ -1,0 +1,1 @@
+- [Vite build PORT requirement](vite-build-port.md) — vite.config.ts must not throw on missing PORT during `vite build`; only enforce in dev server mode.
