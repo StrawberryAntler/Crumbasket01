@@ -13,6 +13,17 @@ export interface ErrorResponse {
   error: string;
 }
 
+export interface TicketType {
+  id: number;
+  name: string;
+  priceCents: number;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  maxQuantity?: number | null;
+  sortOrder: number;
+}
+
 export interface Event {
   id: number;
   title: string;
@@ -29,6 +40,7 @@ export interface Event {
   category: string;
   /** upcoming | past */
   status: string;
+  ticketTypes: TicketType[];
 }
 
 export interface ContactRequest {
@@ -49,6 +61,25 @@ export interface SubscriptionRequest {
 }
 
 export interface SubscriptionResponse {
+  /** @nullable */
+  checkoutUrl?: string | null;
+  /** @nullable */
+  sessionId?: string | null;
+  message: string;
+}
+
+export interface TicketCheckoutRequest {
+  ticketTypeId: number;
+  /**
+   * @minimum 1
+   * @maximum 20
+   */
+  quantity: number;
+  email: string;
+  name: string;
+}
+
+export interface TicketCheckoutResponse {
   /** @nullable */
   checkoutUrl?: string | null;
   /** @nullable */

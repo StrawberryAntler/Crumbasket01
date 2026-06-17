@@ -25,6 +25,8 @@ import type {
   ImpactStats,
   SubscriptionRequest,
   SubscriptionResponse,
+  TicketCheckoutRequest,
+  TicketCheckoutResponse,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -442,6 +444,93 @@ export const useCreateSubscription = <
   TContext
 > => {
   return useMutation(getCreateSubscriptionMutationOptions(options));
+};
+
+/**
+ * Creates a Stripe Checkout session for event ticket purchase
+ * @summary Start a ticket purchase checkout
+ */
+export const getCreateTicketCheckoutUrl = () => {
+  return `/api/tickets/checkout`;
+};
+
+export const createTicketCheckout = async (
+  ticketCheckoutRequest: TicketCheckoutRequest,
+  options?: RequestInit,
+): Promise<TicketCheckoutResponse> => {
+  return customFetch<TicketCheckoutResponse>(getCreateTicketCheckoutUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(ticketCheckoutRequest),
+  });
+};
+
+export const getCreateTicketCheckoutMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createTicketCheckout>>,
+    TError,
+    { data: BodyType<TicketCheckoutRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createTicketCheckout>>,
+  TError,
+  { data: BodyType<TicketCheckoutRequest> },
+  TContext
+> => {
+  const mutationKey = ["createTicketCheckout"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createTicketCheckout>>,
+    { data: BodyType<TicketCheckoutRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return createTicketCheckout(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateTicketCheckoutMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createTicketCheckout>>
+>;
+export type CreateTicketCheckoutMutationBody = BodyType<TicketCheckoutRequest>;
+export type CreateTicketCheckoutMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Start a ticket purchase checkout
+ */
+export const useCreateTicketCheckout = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createTicketCheckout>>,
+    TError,
+    { data: BodyType<TicketCheckoutRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createTicketCheckout>>,
+  TError,
+  { data: BodyType<TicketCheckoutRequest> },
+  TContext
+> => {
+  return useMutation(getCreateTicketCheckoutMutationOptions(options));
 };
 
 /**

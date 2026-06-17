@@ -4,6 +4,7 @@ import eventsRouter from "./events";
 import contactRouter from "./contact";
 import subscribeRouter from "./subscribe";
 import statsRouter from "./stats";
+import ticketsRouter from "./tickets";
 
 const router: IRouter = Router();
 
@@ -12,5 +13,6 @@ router.use(eventsRouter);
 router.use(contactRouter);
 router.use(subscribeRouter);
 router.use(statsRouter);
+router.use(ticketsRouter);
 
 export default router;

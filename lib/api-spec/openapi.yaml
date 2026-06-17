@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: events
     description: Events listings
+  - name: tickets
+    description: Event ticket checkout
   - name: contact
     description: Contact form
   - name: subscriptions
@@ -131,6 +133,44 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /tickets/checkout:
+    post:
+      operationId: createTicketCheckout
+      tags: [tickets]
+      summary: Start a ticket purchase checkout
+      description: Creates a Stripe Checkout session for event ticket purchase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketCheckoutRequest"
+      responses:
+        "200":
+          description: Checkout session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketCheckoutResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Ticket type or event not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Stripe not yet configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /stats:
     get:
       operationId: getImpactStats
@@ -162,6 +202,27 @@ components:
           type: string
       required:
         - error
+
+    TicketType:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        priceCents:
+          type: integer
+        description:
+          type: ["string", "null"]
+        maxQuantity:
+          type: ["integer", "null"]
+        sortOrder:
+          type: integer
+      required:
+        - id
+        - name
+        - priceCents
+        - sortOrder
 
     Event:
       type: object
@@ -195,6 +256,10 @@ components:
         status:
           type: string
           description: upcoming | past
+        ticketTypes:
+          type: array
+          items:
+            $ref: "#/components/schemas/TicketType"
       required:
         - id
         - title
@@ -208,6 +273,7 @@ components:
         - artist
         - category
         - status
+        - ticketTypes
 
     ContactRequest:
       type: object
@@ -249,6 +315,37 @@ components:
         - name
 
     SubscriptionResponse:
+      type: object
+      properties:
+        checkoutUrl:
+          type: ["string", "null"]
+        sessionId:
+          type: ["string", "null"]
+        message:
+          type: string
+      required:
+        - message
+
+    TicketCheckoutRequest:
+      type: object
+      properties:
+        ticketTypeId:
+          type: integer
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 20
+        email:
+          type: string
+        name:
+          type: string
+      required:
+        - ticketTypeId
+        - quantity
+        - email
+        - name
+
+    TicketCheckoutResponse:
       type: object
       properties:
         checkoutUrl:

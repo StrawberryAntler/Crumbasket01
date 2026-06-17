@@ -14,3 +14,6 @@ export * from "./healthStatus";
 export * from "./impactStats";
 export * from "./subscriptionRequest";
 export * from "./subscriptionResponse";
+export * from "./ticketCheckoutRequest";
+export * from "./ticketCheckoutResponse";
+export * from "./ticketType";

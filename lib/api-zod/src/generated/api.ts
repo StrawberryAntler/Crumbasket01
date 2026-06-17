@@ -33,6 +33,16 @@ export const ListEventsResponseItem = zod.object({
   artist: zod.string(),
   category: zod.string(),
   status: zod.string().describe("upcoming | past"),
+  ticketTypes: zod.array(
+    zod.object({
+      id: zod.number(),
+      name: zod.string(),
+      priceCents: zod.number(),
+      description: zod.string().nullish(),
+      maxQuantity: zod.number().nullish(),
+      sortOrder: zod.number(),
+    }),
+  ),
 });
 export const ListEventsResponse = zod.array(ListEventsResponseItem);
 
@@ -57,6 +67,16 @@ export const GetEventResponse = zod.object({
   artist: zod.string(),
   category: zod.string(),
   status: zod.string().describe("upcoming | past"),
+  ticketTypes: zod.array(
+    zod.object({
+      id: zod.number(),
+      name: zod.string(),
+      priceCents: zod.number(),
+      description: zod.string().nullish(),
+      maxQuantity: zod.number().nullish(),
+      sortOrder: zod.number(),
+    }),
+  ),
 });
 
 /**
@@ -79,6 +99,25 @@ export const CreateSubscriptionBody = zod.object({
 });
 
 export const CreateSubscriptionResponse = zod.object({
+  checkoutUrl: zod.string().nullish(),
+  sessionId: zod.string().nullish(),
+  message: zod.string(),
+});
+
+/**
+ * Creates a Stripe Checkout session for event ticket purchase
+ * @summary Start a ticket purchase checkout
+ */
+export const createTicketCheckoutBodyQuantityMax = 20;
+
+export const CreateTicketCheckoutBody = zod.object({
+  ticketTypeId: zod.number(),
+  quantity: zod.number().min(1).max(createTicketCheckoutBodyQuantityMax),
+  email: zod.string(),
+  name: zod.string(),
+});
+
+export const CreateTicketCheckoutResponse = zod.object({
   checkoutUrl: zod.string().nullish(),
   sessionId: zod.string().nullish(),
   message: zod.string(),

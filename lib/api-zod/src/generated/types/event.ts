@@ -5,6 +5,7 @@
  * The Crumb Basket Foundation API
  * OpenAPI spec version: 0.1.0
  */
+import type { TicketType } from "./ticketType";
 
 export interface Event {
   id: number;
@@ -22,4 +23,5 @@ export interface Event {
   category: string;
   /** upcoming | past */
   status: string;
+  ticketTypes: TicketType[];
 }
