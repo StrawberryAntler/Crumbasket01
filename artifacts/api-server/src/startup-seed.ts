@@ -1,0 +1,150 @@
+import { db, eventsTable, ticketTypesTable } from "@workspace/db";
+import { inArray } from "drizzle-orm";
+import { logger } from "./lib/logger";
+
+const REAL_SLUGS = [
+  "jeff-allen-my-first-final-farewell-tour",
+  "band-reeves-live-in-concert",
+  "victoria-jackson-live-at-the-pines",
+  "olivia-lane-live-in-concert",
+];
+
+const EVENTS = [
+  {
+    title: "Chad Jackson – Outdoor Worship Concert",
+    slug: "chad-jackson-outdoor-worship-concert",
+    artist: "Chad Jackson",
+    category: "Worship",
+    venue: "Cotton Square Park",
+    location: "Lufkin, TX",
+    startsAt: new Date("2026-05-17T19:00:00Z"),
+    endsAt: new Date("2026-05-17T21:30:00Z"),
+    imageUrl: "/event-images/chad-jackson.png",
+    ticketUrl: null,
+    description:
+      "An outdoor evening of worship with Chad Jackson at Cotton Square Park. Bring the family and enjoy a night of praise under the open sky.",
+  },
+  {
+    title: "Jeff Allen: My First Final Farewell Tour",
+    slug: "jeff-allen-my-first-final-farewell-tour",
+    artist: "Jeff Allen",
+    category: "Comedy",
+    venue: "Carpenter's Way Church",
+    location: "Lufkin, TX",
+    startsAt: new Date("2026-09-19T19:00:00Z"),
+    endsAt: new Date("2026-09-19T21:30:00Z"),
+    imageUrl: "/event-images/jeff-allen.png",
+    ticketUrl: null,
+    description:
+      "Jeff Allen may (or may not) want to admit it, but he's getting old. At 69, Jeff is staring down his 70th year and decided it might be time to think about slowing down. The result? My First Final Farewell Tour. Yes — \"First\" and \"Final\" in the same sentence — because Jeff's not totally sure he's done. (After all, Cher had 20 farewell tours, and Elton John is still out there.)\n\nWhat he is sure of: he's bringing a mix of fan favorites and fresh new material to the stage. From the classic Happy Wife Happy Life routine you've been quoting for years, to fresh takes on marriage, family, and everyday life, Jeff is pulling it all together for a night that's hilarious, unforgettable, and uplifting.\n\nJeff Allen is one of America's most beloved comedians, with nearly 1 billion online views and a record-setting seven Dry Bar Comedy specials. He's been featured on America's Got Talent, The Today Show, Comedy Central, Showtime, and starred in the films Apostles of Comedy and My 7 Grandmas.\n\nVIP ($59.95) – Meet & Greet at 6:00 PM | General Admission ($39.95 or 4 for $150) – Doors at 6:45 PM | Show at 7:00 PM\n\nVisit jeffallencomedy.com for more about Jeff.",
+  },
+  {
+    title: "Band Reeves – Live in Concert",
+    slug: "band-reeves-live-in-concert",
+    artist: "Band Reeves",
+    category: "Country",
+    venue: "Pines Theater",
+    location: "Lufkin, TX",
+    startsAt: new Date("2027-01-09T19:00:00Z"),
+    endsAt: new Date("2027-01-09T21:30:00Z"),
+    imageUrl: "/event-images/band-reeves.png",
+    ticketUrl: null,
+    description:
+      "An unforgettable evening of country music with Band Reeves, live at the historic Pines Theater in Lufkin, TX. Enjoy an intimate night of heartfelt storytelling and soulful sounds.\n\nDoors open at 6:30 PM. Show begins at 7:00 PM.\n\nVisit bandreeves.com for more about Band.",
+  },
+  {
+    title: "Victoria Jackson – Live at the Pines",
+    slug: "victoria-jackson-live-at-the-pines",
+    artist: "Victoria Jackson",
+    category: "Comedy",
+    venue: "Pines Theater",
+    location: "Lufkin, TX",
+    startsAt: new Date("2027-02-27T19:00:00Z"),
+    endsAt: new Date("2027-02-27T21:30:00Z"),
+    imageUrl: "/event-images/victoria-jackson.png",
+    ticketUrl: null,
+    description:
+      "Victoria Jackson — beloved comedian, actress, and author — brings her one-of-a-kind humor and faith-filled message to the Pines Theater stage.\n\nBest known for her years on Saturday Night Live, Victoria blends laugh-out-loud comedy with genuine heart. Don't miss this special evening!\n\nVIP Early Entry & Meet & Greet available. Visit victoriajackson.com for more.",
+  },
+  {
+    title: "Olivia Lane – Live in Concert",
+    slug: "olivia-lane-live-in-concert",
+    artist: "Olivia Lane",
+    category: "Country",
+    venue: "Pines Theater",
+    location: "Lufkin, TX",
+    startsAt: new Date("2027-03-20T19:00:00Z"),
+    endsAt: new Date("2027-03-20T21:30:00Z"),
+    imageUrl: "/event-images/olivia-lane.png",
+    ticketUrl: null,
+    description:
+      "Country recording artist Olivia Lane performs live at the Pines Theater in Lufkin, TX for an intimate evening of music and faith.\n\nDoors open at 6:30 PM. Show begins at 7:00 PM.\n\nVIP Early Entry & Meet & Greet available. Visit olivialane.com for more.",
+  },
+];
+
+const TICKET_TYPES: Record<
+  string,
+  { name: string; priceCents: number; description: string | null; maxQuantity: number | null; sortOrder: number }[]
+> = {
+  "jeff-allen-my-first-final-farewell-tour": [
+    { name: "General Admission", priceCents: 3995, description: null, maxQuantity: null, sortOrder: 0 },
+    { name: "VIP", priceCents: 5995, description: null, maxQuantity: null, sortOrder: 1 },
+    { name: "4-Pack", priceCents: 15000, description: "Save with a group of 4 tickets", maxQuantity: 25, sortOrder: 2 },
+  ],
+  "band-reeves-live-in-concert": [
+    { name: "General Admission", priceCents: 2500, description: null, maxQuantity: null, sortOrder: 0 },
+    { name: "Early Entry", priceCents: 3500, description: "Early entry access before doors open", maxQuantity: null, sortOrder: 1 },
+  ],
+  "victoria-jackson-live-at-the-pines": [
+    { name: "General Admission", priceCents: 2000, description: null, maxQuantity: null, sortOrder: 0 },
+    { name: "VIP — Early Entry & Meet & Greet", priceCents: 3000, description: "Early entry plus a meet & greet with Victoria Jackson", maxQuantity: null, sortOrder: 1 },
+  ],
+  "olivia-lane-live-in-concert": [
+    { name: "General Admission", priceCents: 2500, description: null, maxQuantity: null, sortOrder: 0 },
+    { name: "VIP — Early Entry & Meet & Greet", priceCents: 3500, description: "Early entry plus a meet & greet with Olivia Lane", maxQuantity: null, sortOrder: 1 },
+  ],
+};
+
+export async function runStartupSeed(): Promise<void> {
+  try {
+    // Check if the real events already exist
+    const existing = await db
+      .select({ slug: eventsTable.slug })
+      .from(eventsTable);
+
+    const existingSlugs = new Set(existing.map((r) => r.slug));
+    const hasRealEvents = REAL_SLUGS.every((s) => existingSlugs.has(s));
+
+    if (hasRealEvents) {
+      logger.info("Startup seed: real events already present, skipping");
+      return;
+    }
+
+    logger.info("Startup seed: seeding events and ticket types");
+
+    // Clear old data
+    await db.delete(ticketTypesTable);
+    await db.delete(eventsTable);
+
+    // Insert events in order
+    for (const event of EVENTS) {
+      const [row] = await db
+        .insert(eventsTable)
+        .values(event)
+        .returning({ id: eventsTable.id, slug: eventsTable.slug });
+
+      if (!row) continue;
+
+      const tickets = TICKET_TYPES[row.slug];
+      if (tickets && tickets.length > 0) {
+        await db.insert(ticketTypesTable).values(
+          tickets.map((t) => ({ ...t, eventId: row.id })),
+        );
+      }
+    }
+
+    logger.info("Startup seed: completed successfully");
+  } catch (err) {
+    logger.error({ err }, "Startup seed: failed");
+  }
+}

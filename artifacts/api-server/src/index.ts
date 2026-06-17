@@ -1,5 +1,6 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { runStartupSeed } from "./startup-seed";
 
 const rawPort = process.env["PORT"];
 
@@ -22,4 +23,9 @@ app.listen(port, (err) => {
   }
 
   logger.info({ port }, "Server listening");
+
+  // Seed real event data if production DB has placeholder events
+  runStartupSeed().catch((e) =>
+    logger.error({ err: e }, "Startup seed error"),
+  );
 });
