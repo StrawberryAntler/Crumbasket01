@@ -247,7 +247,6 @@ export default function EventDetail() {
   }
 
   const isPast = event.status === "past";
-  const hasTickets = event.ticketTypes.length > 0;
 
   return (
     <PageLayout>
@@ -345,8 +344,6 @@ export default function EventDetail() {
                   <div className="w-full rounded-[14px] h-[52px] flex items-center justify-center text-[16px] font-semibold bg-black/5 text-muted-foreground">
                     This event has passed
                   </div>
-                ) : hasTickets ? (
-                  <TicketSelector tickets={event.ticketTypes} />
                 ) : event.ticketUrl ? (
                   <Button
                     asChild
