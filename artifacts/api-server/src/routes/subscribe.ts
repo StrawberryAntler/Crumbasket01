@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, subscribersTable } from "@workspace/db";
 import { CreateSubscriptionBody } from "@workspace/api-zod";
+import { sendFormNotification } from "../lib/notify";
 
 const router: IRouter = Router();
 
@@ -24,6 +25,14 @@ router.post("/subscribe", async (req, res) => {
       .returning();
     if (!row) throw new Error("Insert returned no row");
     req.log.info({ subscriberId: row.id }, "Subscriber recorded");
+
+    void sendFormNotification({
+      subject: `New $8/month partner signup: ${parsed.data.name}`,
+      fields: {
+        Name: parsed.data.name,
+        Email: parsed.data.email,
+      },
+    });
   } catch (err) {
     req.log.error({ err }, "Failed to record subscriber");
   }

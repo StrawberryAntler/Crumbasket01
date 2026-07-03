@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { db, eventsTable, ticketTypesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { CreateTicketCheckoutBody } from "@workspace/api-zod";
+import { sendFormNotification } from "../lib/notify";
 
 const router: IRouter = Router();
 
@@ -37,6 +38,18 @@ router.post("/tickets/checkout", async (req, res) => {
     res.status(404).json({ error: "Event not found" });
     return;
   }
+
+  void sendFormNotification({
+    subject: `New ticket checkout attempt: ${event.title}`,
+    fields: {
+      Event: event.title,
+      "Ticket Type": ticketType.name,
+      Quantity: quantity,
+      Name: name,
+      Email: email,
+      Total: `$${((ticketType.priceCents * quantity) / 100).toFixed(2)}`,
+    },
+  });
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
   if (!stripeKey) {

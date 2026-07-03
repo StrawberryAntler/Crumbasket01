@@ -1,1 +1,2 @@
 - [Vite build PORT requirement](vite-build-port.md) — vite.config.ts must not throw on missing PORT during `vite build`; only enforce in dev server mode.
+- [Dev server stale build](dev-server-stale-build.md) — "build && start" dev scripts don't hot-reload; restart the workflow after editing server source before testing.

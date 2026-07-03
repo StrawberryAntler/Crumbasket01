@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, contactMessagesTable } from "@workspace/db";
 import { SubmitContactBody } from "@workspace/api-zod";
+import { sendFormNotification } from "../lib/notify";
 
 const router: IRouter = Router();
 
@@ -20,6 +21,16 @@ router.post("/contact", async (req, res) => {
     if (!row) throw new Error("Insert returned no row");
     req.log.info({ contactId: row.id }, "Contact message saved");
     res.status(201).json({ id: row.id, success: true });
+
+    void sendFormNotification({
+      subject: `New contact form message: ${parsed.data.subject}`,
+      fields: {
+        Name: parsed.data.name,
+        Email: parsed.data.email,
+        Subject: parsed.data.subject,
+        Message: parsed.data.message,
+      },
+    });
   } catch (err) {
     req.log.error({ err }, "Failed to save contact message");
     res
