@@ -369,7 +369,7 @@ export default function EventDetail() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Support This Ministry
+                      Get Tickets
                     </a>
                   </Button>
                 </div>
