@@ -359,20 +359,6 @@ export default function EventDetail() {
                   </Button>
                 ) : null}
 
-                <div className="mt-4">
-                  <Button
-                    asChild
-                    className="w-full rounded-[14px] h-[52px] text-[16px] font-semibold bg-primary/10 text-primary hover:bg-primary/15 shadow-none"
-                  >
-                    <a
-                      href="https://donate.stripe.com/28EcN63ohbDL6gB6xQ24001"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Get Tickets
-                    </a>
-                  </Button>
-                </div>
               </div>
             </div>
           </Reveal>
