@@ -268,12 +268,14 @@ export default function EventDetail() {
 
           <Reveal>
             <div className="bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
-              <div className="aspect-[2/1] overflow-hidden bg-black/5">
+              <div className="aspect-[2/1] overflow-hidden bg-black/5 relative">
                 <img
                   src={event.imageUrl || "/opengraph.jpg"}
                   alt={event.title}
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black/30 to-transparent pointer-events-none" />
+                <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black/30 to-transparent pointer-events-none" />
               </div>
 
               <div className="p-8 md:p-10">
