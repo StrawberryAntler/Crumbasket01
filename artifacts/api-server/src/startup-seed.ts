@@ -38,7 +38,7 @@ const EVENTS = [
     location: "Lufkin, TX",
     startsAt: new Date("2026-09-19T19:00:00Z"),
     endsAt: new Date("2026-09-19T21:30:00Z"),
-    imageUrl: "/event-images/jeff-allen.png",
+    imageUrl: "/event-images/jeff-allen.jpg",
     ticketUrl: "https://www.itickets.com/events/486518",
     description:
       "Jeff Allen may (or may not) want to admit it, but he's getting old. At 69, Jeff is staring down his 70th year and decided it might be time to think about slowing down. The result? My First Final Farewell Tour. Yes — \"First\" and \"Final\" in the same sentence — because Jeff's not totally sure he's done. (After all, Cher had 20 farewell tours, and Elton John is still out there.)\n\nWhat he is sure of: he's bringing a mix of fan favorites and fresh new material to the stage. From the classic Happy Wife Happy Life routine you've been quoting for years, to fresh takes on marriage, family, and everyday life, Jeff is pulling it all together for a night that's hilarious, unforgettable, and uplifting.\n\nJeff Allen is one of America's most beloved comedians, with nearly 1 billion online views and a record-setting seven Dry Bar Comedy specials. He's been featured on America's Got Talent, The Today Show, Comedy Central, Showtime, and starred in the films Apostles of Comedy and My 7 Grandmas.\n\nVIP ($59.95) – Meet & Greet at 6:00 PM | General Admission ($39.95 or 4 for $150) – Doors at 6:45 PM | Show at 7:00 PM\n\nVisit jeffallencomedy.com for more about Jeff.",
@@ -112,13 +112,17 @@ const TICKET_TYPES: Record<
 
 export async function runStartupSeed(): Promise<void> {
   try {
-    // Always apply ticket URL patches so production data stays current
+    // Always apply patches so production data stays current
     for (const [slug, ticketUrl] of Object.entries(TICKET_URL_PATCHES)) {
       await db
         .update(eventsTable)
         .set({ ticketUrl })
         .where(eq(eventsTable.slug, slug));
     }
+    await db
+      .update(eventsTable)
+      .set({ imageUrl: "/event-images/jeff-allen.jpg" })
+      .where(eq(eventsTable.slug, "jeff-allen-my-first-final-farewell-tour"));
 
     // Check if the real events already exist
     const existing = await db
