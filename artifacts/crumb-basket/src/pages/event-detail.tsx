@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageLayout } from "@/components/PageLayout";
 import { Container } from "@/components/Container";
 import { Seo } from "@/components/Seo";
@@ -212,6 +212,12 @@ export default function EventDetail() {
   const { data: event, isLoading, error } = useGetEvent(id, {
     query: { enabled: !!id, queryKey: getGetEventQueryKey(id) },
   });
+
+  useEffect(() => {
+    if (event?.ticketUrl) {
+      window.location.replace(event.ticketUrl);
+    }
+  }, [event?.ticketUrl]);
 
   const ticketStatus =
     typeof window !== "undefined"
