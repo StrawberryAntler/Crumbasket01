@@ -22,8 +22,8 @@ const EVENTS = [
     category: "Worship",
     venue: "Cotton Square Park",
     location: "Lufkin, TX",
-    startsAt: new Date("2026-05-17T19:00:00Z"),
-    endsAt: new Date("2026-05-17T21:30:00Z"),
+    startsAt: new Date("2026-05-18T00:00:00Z"),
+    endsAt: new Date("2026-05-18T02:30:00Z"),
     imageUrl: "/event-images/chad-jackson.png",
     ticketUrl: null,
     description:
@@ -36,8 +36,8 @@ const EVENTS = [
     category: "Comedy",
     venue: "Carpenter's Way Church",
     location: "Lufkin, TX",
-    startsAt: new Date("2026-09-19T19:00:00Z"),
-    endsAt: new Date("2026-09-19T21:30:00Z"),
+    startsAt: new Date("2026-09-20T00:00:00Z"),
+    endsAt: new Date("2026-09-20T02:30:00Z"),
     imageUrl: "/event-images/jeff-allen.jpg",
     ticketUrl: "https://www.itickets.com/events/486518",
     description:
@@ -50,8 +50,8 @@ const EVENTS = [
     category: "Country",
     venue: "Pines Theater",
     location: "Lufkin, TX",
-    startsAt: new Date("2027-01-09T19:00:00Z"),
-    endsAt: new Date("2027-01-09T21:30:00Z"),
+    startsAt: new Date("2027-01-10T01:00:00Z"),
+    endsAt: new Date("2027-01-10T03:30:00Z"),
     imageUrl: "/event-images/band-reeves.png",
     ticketUrl: null,
     description:
@@ -64,8 +64,8 @@ const EVENTS = [
     category: "Comedy",
     venue: "Pines Theater",
     location: "Lufkin, TX",
-    startsAt: new Date("2027-02-27T19:00:00Z"),
-    endsAt: new Date("2027-02-27T21:30:00Z"),
+    startsAt: new Date("2027-02-28T01:00:00Z"),
+    endsAt: new Date("2027-02-28T03:30:00Z"),
     imageUrl: "/event-images/victoria-jackson.png",
     ticketUrl: null,
     description:
@@ -78,8 +78,8 @@ const EVENTS = [
     category: "Country",
     venue: "Pines Theater",
     location: "Lufkin, TX",
-    startsAt: new Date("2027-03-20T19:00:00Z"),
-    endsAt: new Date("2027-03-20T21:30:00Z"),
+    startsAt: new Date("2027-03-21T00:00:00Z"),
+    endsAt: new Date("2027-03-21T02:30:00Z"),
     imageUrl: "/event-images/olivia-lane.png",
     ticketUrl: null,
     description:
@@ -123,6 +123,18 @@ export async function runStartupSeed(): Promise<void> {
       .update(eventsTable)
       .set({ imageUrl: "/event-images/jeff-allen.jpg" })
       .where(eq(eventsTable.slug, "jeff-allen-my-first-final-farewell-tour"));
+
+    // Fix event times (all 7 PM Central, correct UTC)
+    const timeFixes: { slug: string; startsAt: Date; endsAt: Date }[] = [
+      { slug: "chad-jackson-outdoor-worship-concert",      startsAt: new Date("2026-05-18T00:00:00Z"), endsAt: new Date("2026-05-18T02:30:00Z") },
+      { slug: "jeff-allen-my-first-final-farewell-tour",   startsAt: new Date("2026-09-20T00:00:00Z"), endsAt: new Date("2026-09-20T02:30:00Z") },
+      { slug: "band-reeves-live-in-concert",               startsAt: new Date("2027-01-10T01:00:00Z"), endsAt: new Date("2027-01-10T03:30:00Z") },
+      { slug: "victoria-jackson-live-at-the-pines",        startsAt: new Date("2027-02-28T01:00:00Z"), endsAt: new Date("2027-02-28T03:30:00Z") },
+      { slug: "olivia-lane-live-in-concert",               startsAt: new Date("2027-03-21T00:00:00Z"), endsAt: new Date("2027-03-21T02:30:00Z") },
+    ];
+    for (const { slug, startsAt, endsAt } of timeFixes) {
+      await db.update(eventsTable).set({ startsAt, endsAt }).where(eq(eventsTable.slug, slug));
+    }
 
     // Check if the real events already exist
     const existing = await db

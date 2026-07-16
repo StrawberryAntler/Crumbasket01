@@ -12,11 +12,13 @@ import {
 } from "@workspace/api-client-react";
 import type { TicketType } from "@workspace/api-client-react";
 import { Link, useParams } from "wouter";
-import { format, parseISO } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import { ArrowLeft, MapPin, CalendarClock, User, Ticket, Minus, Plus, AlertCircle } from "lucide-react";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+
+const fmtCT = (iso: string, fmt: string) => formatInTimeZone(new Date(iso), "America/Chicago", fmt);
 
 function formatPrice(cents: number) {
   const dollars = cents / 100;
@@ -287,7 +289,7 @@ export default function EventDetail() {
               <div className="p-8 md:p-10">
                 <div className="mb-6">
                   <div className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                    {format(parseISO(event.startsAt), "EEEE, MMMM d, yyyy")}
+                    {fmtCT(event.startsAt, "EEEE, MMMM d, yyyy")}
                   </div>
                   <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-primary leading-tight">
                     {event.title}
@@ -307,10 +309,10 @@ export default function EventDetail() {
                     </div>
                     <div>
                       <div className="text-[15px] font-bold text-primary">
-                        {format(parseISO(event.startsAt), "h:mm a")}
+                        {fmtCT(event.startsAt, "h:mm a")}
                       </div>
                       <div className="text-[13px] text-muted-foreground">
-                        {format(parseISO(event.startsAt), "MMMM d, yyyy")}
+                        {fmtCT(event.startsAt, "MMMM d, yyyy")}
                       </div>
                     </div>
                   </div>

@@ -1,8 +1,10 @@
 import { Event } from "@workspace/api-client-react";
-import { format, parseISO } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import { Link } from "wouter";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+
+const fmtCT = (iso: string, fmt: string) => formatInTimeZone(new Date(iso), "America/Chicago", fmt);
 
 interface EventCardProps {
   event: Event;
@@ -33,7 +35,7 @@ export function EventCard({ event }: EventCardProps) {
           </div>
           <div className="flex flex-col min-w-0 flex-1">
             <span className="text-xs font-semibold text-muted-foreground mb-0.5">
-              {format(parseISO(event.startsAt), "EEE, MMM d • h:mm a")}
+              {fmtCT(event.startsAt, "EEE, MMM d • h:mm a")}
             </span>
             <h3 className="font-bold text-[15px] text-primary truncate leading-snug group-hover:text-[#294152] transition-colors duration-200">
               {event.title}
@@ -71,7 +73,7 @@ export function EventCard({ event }: EventCardProps) {
         </div>
         <div className="flex flex-col min-w-0 flex-1">
           <span className="text-xs font-semibold text-muted-foreground mb-0.5">
-            {format(parseISO(event.startsAt), "EEE, MMM d • h:mm a")}
+            {fmtCT(event.startsAt, "EEE, MMM d • h:mm a")}
           </span>
           <h3 className="font-bold text-[15px] text-primary truncate leading-snug group-hover:text-[#294152] transition-colors duration-200">
             {event.title}
