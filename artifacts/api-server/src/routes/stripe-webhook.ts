@@ -1,4 +1,5 @@
 import express, { Router, type IRouter } from "express";
+import { db, ticketOrdersTable } from "@workspace/db";
 import { sendFormNotification } from "../lib/notify";
 import { logger } from "../lib/logger";
 
@@ -55,6 +56,59 @@ router.post(
         );
 
         if (isTicket) {
+          const parsedQuantity = Number.parseInt(meta.quantity ?? "", 10);
+          const parsedEventId = Number.parseInt(meta.eventId ?? "", 10);
+          const parsedTicketTypeId = Number.parseInt(
+            meta.ticketTypeId ?? "",
+            10,
+          );
+
+          try {
+            const inserted = await db
+              .insert(ticketOrdersTable)
+              .values({
+                stripeSessionId: session.id,
+                eventId: Number.isNaN(parsedEventId) ? null : parsedEventId,
+                ticketTypeId: Number.isNaN(parsedTicketTypeId)
+                  ? null
+                  : parsedTicketTypeId,
+                eventTitle: meta.eventTitle ?? null,
+                ticketName: meta.ticketName ?? null,
+                buyerName: meta.buyerName ?? null,
+                buyerEmail:
+                  session.customer_details?.email ??
+                  session.customer_email ??
+                  null,
+                quantity: Number.isNaN(parsedQuantity) ? null : parsedQuantity,
+                amountTotalCents: session.amount_total,
+              })
+              .onConflictDoNothing({
+                target: ticketOrdersTable.stripeSessionId,
+              })
+              .returning({ id: ticketOrdersTable.id });
+
+            if (inserted.length === 0) {
+              logger.info(
+                { sessionId: session.id },
+                "Stripe webhook: ticket order already recorded, skipping",
+              );
+              res.status(200).json({ received: true });
+              return;
+            }
+
+            logger.info(
+              { sessionId: session.id, orderId: inserted[0]?.id },
+              "Stripe webhook: ticket order recorded",
+            );
+          } catch (dbErr) {
+            logger.error(
+              { err: dbErr, sessionId: session.id },
+              "Stripe webhook: failed to record ticket order",
+            );
+            res.status(500).json({ error: "Failed to record ticket order" });
+            return;
+          }
+
           void sendFormNotification({
             subject: `🎟️ Ticket purchase completed${meta.eventTitle ? `: ${meta.eventTitle}` : ""}`,
             fields: {
