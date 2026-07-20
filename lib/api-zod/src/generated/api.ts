@@ -105,6 +105,28 @@ export const CreateSubscriptionResponse = zod.object({
 });
 
 /**
+ * Creates a Stripe Checkout session for a one-time donation of any amount
+ * @summary Start a one-time donation
+ */
+export const createDonationBodyAmountCentsMin = 100;
+export const createDonationBodyAmountCentsMax = 1000000;
+
+export const CreateDonationBody = zod.object({
+  email: zod.string(),
+  name: zod.string(),
+  amountCents: zod
+    .number()
+    .min(createDonationBodyAmountCentsMin)
+    .max(createDonationBodyAmountCentsMax),
+});
+
+export const CreateDonationResponse = zod.object({
+  checkoutUrl: zod.string().nullish(),
+  sessionId: zod.string().nullish(),
+  message: zod.string(),
+});
+
+/**
  * Creates a Stripe Checkout session for event ticket purchase
  * @summary Start a ticket purchase checkout
  */

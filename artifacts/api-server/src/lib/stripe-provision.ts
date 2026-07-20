@@ -1,6 +1,7 @@
 import { db, eventsTable, ticketTypesTable } from "@workspace/db";
 import { eq, isNull, and } from "drizzle-orm";
 import { logger } from "./logger";
+import { getMonthlyDonationPriceId } from "./stripe-donation";
 
 /**
  * Auto-provisions Stripe Products + Prices for every ticket type that
@@ -23,6 +24,9 @@ export async function provisionStripePrices(): Promise<void> {
   try {
     const { default: Stripe } = await import("stripe");
     const stripe = new Stripe(stripeKey);
+
+    // Ensure the $8/month partner donation price exists up front.
+    await getMonthlyDonationPriceId(stripe);
 
     const rows = await db
       .select({

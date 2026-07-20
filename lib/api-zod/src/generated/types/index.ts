@@ -8,6 +8,7 @@
 
 export * from "./contactRequest";
 export * from "./contactResponse";
+export * from "./donationRequest";
 export * from "./errorResponse";
 export * from "./event";
 export * from "./healthStatus";

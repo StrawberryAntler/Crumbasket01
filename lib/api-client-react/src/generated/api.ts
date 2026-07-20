@@ -19,6 +19,7 @@ import type {
 import type {
   ContactRequest,
   ContactResponse,
+  DonationRequest,
   ErrorResponse,
   Event,
   HealthStatus,
@@ -444,6 +445,93 @@ export const useCreateSubscription = <
   TContext
 > => {
   return useMutation(getCreateSubscriptionMutationOptions(options));
+};
+
+/**
+ * Creates a Stripe Checkout session for a one-time donation of any amount
+ * @summary Start a one-time donation
+ */
+export const getCreateDonationUrl = () => {
+  return `/api/donate`;
+};
+
+export const createDonation = async (
+  donationRequest: DonationRequest,
+  options?: RequestInit,
+): Promise<SubscriptionResponse> => {
+  return customFetch<SubscriptionResponse>(getCreateDonationUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(donationRequest),
+  });
+};
+
+export const getCreateDonationMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createDonation>>,
+    TError,
+    { data: BodyType<DonationRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createDonation>>,
+  TError,
+  { data: BodyType<DonationRequest> },
+  TContext
+> => {
+  const mutationKey = ["createDonation"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createDonation>>,
+    { data: BodyType<DonationRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return createDonation(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateDonationMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createDonation>>
+>;
+export type CreateDonationMutationBody = BodyType<DonationRequest>;
+export type CreateDonationMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Start a one-time donation
+ */
+export const useCreateDonation = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createDonation>>,
+    TError,
+    { data: BodyType<DonationRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createDonation>>,
+  TError,
+  { data: BodyType<DonationRequest> },
+  TContext
+> => {
+  return useMutation(getCreateDonationMutationOptions(options));
 };
 
 /**

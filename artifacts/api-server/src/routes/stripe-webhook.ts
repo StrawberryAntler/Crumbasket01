@@ -36,6 +36,13 @@ router.post(
       if (event.type === "checkout.session.completed") {
         const session = event.data.object;
         const meta = session.metadata ?? {};
+        const isTicket = Boolean(meta.ticketTypeId);
+        const buyerEmail =
+          session.customer_details?.email ?? session.customer_email ?? "—";
+        const total =
+          session.amount_total != null
+            ? `$${(session.amount_total / 100).toFixed(2)}`
+            : "—";
 
         logger.info(
           {
@@ -47,21 +54,34 @@ router.post(
           "Stripe webhook: checkout completed",
         );
 
-        void sendFormNotification({
-          subject: `🎟️ Ticket purchase completed${meta.eventTitle ? `: ${meta.eventTitle}` : ""}`,
-          fields: {
-            Buyer: meta.buyerName ?? "—",
-            Email: session.customer_details?.email ?? session.customer_email ?? "—",
-            Event: meta.eventTitle ?? meta.eventId ?? "—",
-            "Ticket Type": meta.ticketName ?? meta.ticketTypeId ?? "—",
-            Quantity: meta.quantity ?? "—",
-            Total:
-              session.amount_total != null
-                ? `$${(session.amount_total / 100).toFixed(2)}`
-                : "—",
-            "Stripe Session": session.id,
-          },
-        });
+        if (isTicket) {
+          void sendFormNotification({
+            subject: `🎟️ Ticket purchase completed${meta.eventTitle ? `: ${meta.eventTitle}` : ""}`,
+            fields: {
+              Buyer: meta.buyerName ?? "—",
+              Email: buyerEmail,
+              Event: meta.eventTitle ?? meta.eventId ?? "—",
+              "Ticket Type": meta.ticketName ?? meta.ticketTypeId ?? "—",
+              Quantity: meta.quantity ?? "—",
+              Total: total,
+              "Stripe Session": session.id,
+            },
+          });
+        } else {
+          const isRecurring = session.mode === "subscription";
+          void sendFormNotification({
+            subject: isRecurring
+              ? "💛 New $8/month partner completed checkout"
+              : "💛 One-time donation completed",
+            fields: {
+              Donor: meta.donorName ?? meta.buyerName ?? "—",
+              Email: buyerEmail,
+              Type: isRecurring ? "Monthly $8 partnership" : "One-time gift",
+              Total: total,
+              "Stripe Session": session.id,
+            },
+          });
+        }
       }
 
       res.status(200).json({ received: true });

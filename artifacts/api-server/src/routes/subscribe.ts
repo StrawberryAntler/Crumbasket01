@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { db, subscribersTable } from "@workspace/db";
 import { CreateSubscriptionBody } from "@workspace/api-zod";
 import { sendFormNotification } from "../lib/notify";
+import { getMonthlyDonationPriceId } from "../lib/stripe-donation";
 
 const router: IRouter = Router();
 
@@ -38,9 +39,8 @@ router.post("/subscribe", async (req, res) => {
   }
 
   const stripeKey = process.env.STRIPE_SECRET_KEY;
-  const stripePriceId = process.env.STRIPE_PRICE_ID;
 
-  if (!stripeKey || !stripePriceId) {
+  if (!stripeKey) {
     res.status(503).json({
       error:
         "Our giving page isn't quite ready yet — we've saved your interest and will reach out soon. In the meantime, please contact us directly.",
@@ -62,6 +62,7 @@ router.post("/subscribe", async (req, res) => {
       });
       return;
     }
+    const stripePriceId = await getMonthlyDonationPriceId(stripe);
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       payment_method_types: ["card"],

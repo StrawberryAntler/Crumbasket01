@@ -18,7 +18,7 @@ A Christian non-profit website built around John 6:12 — gathering small monthl
 - `/` — Home: hero, impact stats, "How it works", featured upcoming events, partner CTA.
 - `/events` — Events list with Upcoming / Past filter.
 - `/events/:id` — Event detail.
-- `/partner` — $8/month partnership form. Calls `/api/subscribe`. Returns Stripe Checkout URL when configured; returns a friendly 503 message when Stripe keys are missing (current state).
+- `/partner` — giving page with Monthly / One-Time toggle. Monthly: $8/month via `/api/subscribe`. One-time: preset ($25/$50/$100/$250) or custom amount via `/api/donate`. Shows success/cancelled banner from `?status=` after Stripe redirect.
 - `/contact` — Contact form. Persists to `contact_messages` table.
 
 ## Animation conventions
@@ -65,12 +65,12 @@ Push schema changes with: `pnpm --filter @workspace/db run push`.
 - Event detail page renders `TicketSelector` when the event has ticket types and no external `ticketUrl`.
 - Production DB gets the `stripe_price_id` column automatically at Publish time (Replit diffs dev vs prod schema).
 
-The `/api/subscribe` route:
-1. Always persists the prospective subscriber row first.
-2. If `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` are missing, returns 503 with a friendly message.
-3. If both are present, creates a Stripe Checkout session in `subscription` mode and returns its URL. Success/cancel URLs are derived from `PUBLIC_APP_URL` or the first entry of `REPLIT_DOMAINS` — never from request headers.
+### Donations
 
-To finish Stripe setup later: add `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` (a $8/month recurring price) as secrets, then restart the API workflow.
+- The $8/month recurring price is auto-provisioned: `getMonthlyDonationPriceId()` (api-server `lib/stripe-donation.ts`) finds the "Crumb Basket Monthly Partner" product via `metadata.crumbBasketDonation = monthly-partner` (creating product + recurring price if missing), caches in memory. `STRIPE_PRICE_ID` env var, if set, overrides. Provisioned eagerly at startup via `provisionStripePrices()`.
+- `/api/subscribe` persists the subscriber row first, then creates a `subscription`-mode Checkout session with that price.
+- `/api/donate` creates a `payment`-mode Checkout session with inline `price_data` for any amount ($1–$10,000; API validates 100–1,000,000 cents).
+- Success/cancel URLs are derived from `PUBLIC_APP_URL` or the first entry of `REPLIT_DOMAINS` — never from request headers.
 
 ## SEO
 

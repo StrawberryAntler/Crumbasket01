@@ -68,6 +68,16 @@ export interface SubscriptionResponse {
   message: string;
 }
 
+export interface DonationRequest {
+  email: string;
+  name: string;
+  /**
+   * @minimum 100
+   * @maximum 1000000
+   */
+  amountCents: number;
+}
+
 export interface TicketCheckoutRequest {
   ticketTypeId: number;
   /**

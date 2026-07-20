@@ -133,6 +133,38 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /donate:
+    post:
+      operationId: createDonation
+      tags: [subscriptions]
+      summary: Start a one-time donation
+      description: Creates a Stripe Checkout session for a one-time donation of any amount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonationRequest"
+      responses:
+        "200":
+          description: Checkout session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Stripe not yet configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /tickets/checkout:
     post:
       operationId: createTicketCheckout
@@ -325,6 +357,22 @@ components:
           type: string
       required:
         - message
+
+    DonationRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        name:
+          type: string
+        amountCents:
+          type: integer
+          minimum: 100
+          maximum: 1000000
+      required:
+        - email
+        - name
+        - amountCents
 
     TicketCheckoutRequest:
       type: object
