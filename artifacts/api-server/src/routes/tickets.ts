@@ -80,17 +80,19 @@ router.post("/tickets/checkout", async (req, res) => {
       payment_method_types: ["card"],
       customer_email: email,
       line_items: [
-        {
-          quantity,
-          price_data: {
-            currency: "usd",
-            unit_amount: ticketType.priceCents,
-            product_data: {
-              name: `${event.title} — ${ticketType.name}`,
-              description: ticketType.description ?? undefined,
+        ticketType.stripePriceId
+          ? { quantity, price: ticketType.stripePriceId }
+          : {
+              quantity,
+              price_data: {
+                currency: "usd",
+                unit_amount: ticketType.priceCents,
+                product_data: {
+                  name: `${event.title} — ${ticketType.name}`,
+                  description: ticketType.description ?? undefined,
+                },
+              },
             },
-          },
-        },
       ],
       success_url: `${publicAppUrl}/events/${event.id}?ticket=success`,
       cancel_url: `${publicAppUrl}/events/${event.id}?ticket=cancelled`,

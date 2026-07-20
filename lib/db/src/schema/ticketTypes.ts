@@ -11,6 +11,7 @@ export const ticketTypesTable = pgTable("ticket_types", {
   description: text("description"),
   maxQuantity: integer("max_quantity"),
   sortOrder: integer("sort_order").notNull().default(0),
+  stripePriceId: text("stripe_price_id"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

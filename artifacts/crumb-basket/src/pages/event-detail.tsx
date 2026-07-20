@@ -367,20 +367,9 @@ export default function EventDetail() {
                       Get Tickets
                     </a>
                   </Button>
-                ) : (
-                  <Button
-                    asChild
-                    className="w-full rounded-[14px] h-[52px] text-[16px] font-semibold bg-primary text-primary-foreground hover:opacity-90 shadow-none"
-                  >
-                    <a
-                      href="https://donate.stripe.com/28EcN63ohbDL6gB6xQ24001"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Get Tickets
-                    </a>
-                  </Button>
-                )}
+                ) : event.ticketTypes && event.ticketTypes.length > 0 ? (
+                  <TicketSelector tickets={event.ticketTypes} />
+                ) : null}
 
               </div>
             </div>

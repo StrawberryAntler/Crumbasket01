@@ -1,6 +1,7 @@
 import { db, eventsTable, ticketTypesTable } from "@workspace/db";
 import { eq, inArray } from "drizzle-orm";
 import { logger } from "./lib/logger";
+import { provisionStripePrices } from "./lib/stripe-provision";
 
 const TICKET_URL_PATCHES: Record<string, string> = {
   "jeff-allen-my-first-final-farewell-tour":
@@ -146,6 +147,7 @@ export async function runStartupSeed(): Promise<void> {
 
     if (hasRealEvents) {
       logger.info("Startup seed: real events already present, skipping");
+      await provisionStripePrices();
       return;
     }
 
@@ -173,6 +175,7 @@ export async function runStartupSeed(): Promise<void> {
     }
 
     logger.info("Startup seed: completed successfully");
+    await provisionStripePrices();
   } catch (err) {
     logger.error({ err }, "Startup seed: failed");
   }
