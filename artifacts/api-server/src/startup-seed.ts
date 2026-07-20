@@ -137,39 +137,62 @@ export async function runStartupSeed(): Promise<void> {
       await db.update(eventsTable).set({ startsAt, endsAt }).where(eq(eventsTable.slug, slug));
     }
 
-    // Check if the real events already exist
+    // Check which real events already exist
     const existing = await db
       .select({ slug: eventsTable.slug })
       .from(eventsTable);
-
     const existingSlugs = new Set(existing.map((r) => r.slug));
-    const hasRealEvents = REAL_SLUGS.every((s) => existingSlugs.has(s));
 
-    if (hasRealEvents) {
-      logger.info("Startup seed: real events already present, skipping");
-      await provisionStripePrices();
-      return;
+    // If none of the real events exist yet (fresh/demo DB), clear old data first
+    const hasAnyRealEvent = REAL_SLUGS.some((s) => existingSlugs.has(s));
+    if (!hasAnyRealEvent && existing.length > 0) {
+      logger.info("Startup seed: clearing placeholder data");
+      await db.delete(ticketTypesTable);
+      await db.delete(eventsTable);
+      existingSlugs.clear();
     }
 
-    logger.info("Startup seed: seeding events and ticket types");
-
-    // Clear old data
-    await db.delete(ticketTypesTable);
-    await db.delete(eventsTable);
-
-    // Insert events in order
+    // Reconcile: insert any events defined here that are missing from the DB.
+    // Never deletes or overwrites existing rows, so adding a new event to
+    // EVENTS (+ TICKET_TYPES) and restarting is all that's needed.
     for (const event of EVENTS) {
+      if (existingSlugs.has(event.slug)) continue;
       const [row] = await db
         .insert(eventsTable)
         .values(event)
         .returning({ id: eventsTable.id, slug: eventsTable.slug });
-
       if (!row) continue;
+      logger.info({ slug: row.slug }, "Startup seed: inserted missing event");
 
       const tickets = TICKET_TYPES[row.slug];
       if (tickets && tickets.length > 0) {
-        await db.insert(ticketTypesTable).values(
-          tickets.map((t) => ({ ...t, eventId: row.id })),
+        await db
+          .insert(ticketTypesTable)
+          .values(tickets.map((t) => ({ ...t, eventId: row.id })));
+      }
+    }
+
+    // Reconcile ticket types for existing events: insert any tier defined
+    // here (by name) that the event doesn't have yet.
+    const allEvents = await db
+      .select({ id: eventsTable.id, slug: eventsTable.slug })
+      .from(eventsTable);
+    for (const ev of allEvents) {
+      const tiers = TICKET_TYPES[ev.slug];
+      if (!tiers || tiers.length === 0) continue;
+      const existingTiers = await db
+        .select({ name: ticketTypesTable.name })
+        .from(ticketTypesTable)
+        .where(eq(ticketTypesTable.eventId, ev.id));
+      const existingNames = new Set(existingTiers.map((t) => t.name));
+      const missing = tiers.filter((t) => !existingNames.has(t.name));
+      if (missing.length > 0) {
+        await db
+          .insert(ticketTypesTable)
+          .values(missing.map((t) => ({ ...t, eventId: ev.id })));
+        logger.info(
+          { slug: ev.slug, tiers: missing.map((t) => t.name) },
+          "Startup seed: inserted missing ticket tiers",
         );
       }
     }
