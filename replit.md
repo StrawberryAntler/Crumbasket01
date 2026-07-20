@@ -54,7 +54,16 @@ Push schema changes with: `pnpm --filter @workspace/db run push`.
 
 ## Stripe
 
-Stripe is **not yet configured** — the user has not provided keys.
+`STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are configured as secrets (live keys).
+
+### Ticket sales
+
+- `ticket_types.stripe_price_id` stores the Stripe Price for each tier.
+- On server startup, `provisionStripePrices()` (called from `runStartupSeed()`) auto-creates Stripe Products/Prices for any ticket type missing a price ID — but only for events WITHOUT an external `ticketUrl` (Jeff Allen stays on iTickets). It searches Stripe by `metadata.eventSlug` + `metadata.ticketName` first and reuses existing products/prices, so dev and production share one Stripe catalog with no duplicates.
+- `POST /api/tickets/checkout` uses the stored `stripePriceId` (falls back to inline `price_data` if null) and returns a Stripe Checkout URL.
+- `POST /api/webhooks/stripe` (mounted with `express.raw` BEFORE `express.json()` in app.ts) verifies signatures with `STRIPE_WEBHOOK_SECRET` and emails kevin@crumbbasket.org via the Gmail connector on `checkout.session.completed`.
+- Event detail page renders `TicketSelector` when the event has ticket types and no external `ticketUrl`.
+- Production DB gets the `stripe_price_id` column automatically at Publish time (Replit diffs dev vs prod schema).
 
 The `/api/subscribe` route:
 1. Always persists the prospective subscriber row first.

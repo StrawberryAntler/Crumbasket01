@@ -39,6 +39,14 @@ router.post("/tickets/checkout", async (req, res) => {
     return;
   }
 
+  if (event.ticketUrl) {
+    res.status(409).json({
+      error: "Tickets for this event are sold through an external provider",
+      ticketUrl: event.ticketUrl,
+    });
+    return;
+  }
+
   void sendFormNotification({
     subject: `New ticket checkout attempt: ${event.title}`,
     fields: {

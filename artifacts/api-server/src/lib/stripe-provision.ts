@@ -45,20 +45,42 @@ export async function provisionStripePrices(): Promise<void> {
 
     for (const row of rows) {
       const productName = `${row.eventTitle} — ${row.ticketName}`;
-      const product = await stripe.products.create({
-        name: productName,
-        description: row.description ?? undefined,
-        metadata: {
-          eventSlug: row.eventSlug,
-          ticketTypeId: String(row.ticketTypeId),
-        },
+
+      // Reuse an existing product if one was already created for this
+      // event+tier (e.g. provisioned from another environment) so dev and
+      // production share the same Stripe catalog.
+      const existingProducts = await stripe.products.search({
+        query: `metadata['eventSlug']:'${row.eventSlug.replace(/'/g, "\\'")}' AND metadata['ticketName']:'${row.ticketName.replace(/'/g, "\\'")}' AND active:'true'`,
       });
 
-      const price = await stripe.prices.create({
+      let product = existingProducts.data[0];
+      if (!product) {
+        product = await stripe.products.create({
+          name: productName,
+          description: row.description ?? undefined,
+          metadata: {
+            eventSlug: row.eventSlug,
+            ticketName: row.ticketName,
+          },
+        });
+      }
+
+      // Reuse an existing active price with the right amount, else create one.
+      const existingPrices = await stripe.prices.list({
         product: product.id,
-        unit_amount: row.priceCents,
-        currency: "usd",
+        active: true,
+        limit: 100,
       });
+      let price = existingPrices.data.find(
+        (p) => p.unit_amount === row.priceCents && p.currency === "usd" && !p.recurring,
+      );
+      if (!price) {
+        price = await stripe.prices.create({
+          product: product.id,
+          unit_amount: row.priceCents,
+          currency: "usd",
+        });
+      }
 
       await db
         .update(ticketTypesTable)
