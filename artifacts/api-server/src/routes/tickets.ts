@@ -108,6 +108,9 @@ router.post("/tickets/checkout", async (req, res) => {
         eventId: String(event.id),
         ticketTypeId: String(ticketType.id),
         buyerName: name,
+        eventTitle: event.title,
+        ticketName: ticketType.name,
+        quantity: String(quantity),
       },
     });
 

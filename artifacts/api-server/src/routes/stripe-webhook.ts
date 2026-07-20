@@ -48,12 +48,13 @@ router.post(
         );
 
         void sendFormNotification({
-          subject: "🎟️ Ticket purchase completed",
+          subject: `🎟️ Ticket purchase completed${meta.eventTitle ? `: ${meta.eventTitle}` : ""}`,
           fields: {
             Buyer: meta.buyerName ?? "—",
             Email: session.customer_details?.email ?? session.customer_email ?? "—",
-            "Event ID": meta.eventId ?? "—",
-            "Ticket Type ID": meta.ticketTypeId ?? "—",
+            Event: meta.eventTitle ?? meta.eventId ?? "—",
+            "Ticket Type": meta.ticketName ?? meta.ticketTypeId ?? "—",
+            Quantity: meta.quantity ?? "—",
             Total:
               session.amount_total != null
                 ? `$${(session.amount_total / 100).toFixed(2)}`
