@@ -13,7 +13,7 @@ import {
 import type { TicketType } from "@workspace/api-client-react";
 import { Link, useParams } from "wouter";
 import { formatInTimeZone } from "date-fns-tz";
-import { ArrowLeft, MapPin, CalendarClock, User, Ticket, Minus, Plus, AlertCircle } from "lucide-react";
+import { ArrowLeft, MapPin, CalendarClock, User, Ticket, Minus, Plus, AlertCircle, CheckCircle2 } from "lucide-react";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
@@ -221,10 +221,22 @@ export default function EventDetail() {
     }
   }, [event?.ticketUrl]);
 
-  const ticketStatus =
-    typeof window !== "undefined"
-      ? new URLSearchParams(window.location.search).get("ticket")
-      : null;
+  const [ticketStatus, setTicketStatus] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get("ticket");
+    if (status) {
+      setTicketStatus(status);
+      params.delete("ticket");
+      const query = params.toString();
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`,
+      );
+    }
+  }, []);
 
   if (isLoading) {
     return (
@@ -297,8 +309,25 @@ export default function EventDetail() {
                 </div>
 
                 {ticketStatus === "success" && (
-                  <div className="mb-6 bg-green-50 border border-green-200 rounded-[14px] px-5 py-4 text-[15px] text-green-700 font-medium">
-                    🎉 Your tickets are confirmed! Check your email for details.
+                  <div className="mb-6 flex gap-3 items-start bg-green-50 border border-green-200 rounded-[14px] px-5 py-4 text-[15px] text-green-700">
+                    <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-bold">You're in! Your tickets are confirmed.</div>
+                      <div className="text-[14px] mt-0.5">
+                        Check your email for your receipt and ticket details.
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {ticketStatus === "cancelled" && (
+                  <div className="mb-6 flex gap-3 items-start bg-amber-50 border border-amber-200 rounded-[14px] px-5 py-4 text-[15px] text-amber-800">
+                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-bold">Checkout cancelled</div>
+                      <div className="text-[14px] mt-0.5">
+                        No worries — you haven't been charged. You can try again below whenever you're ready.
+                      </div>
+                    </div>
                   </div>
                 )}
 
