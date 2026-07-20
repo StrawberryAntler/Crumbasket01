@@ -88,10 +88,28 @@ const EVENTS = [
   },
 ];
 
+const TEST_EVENT = {
+  title: "Verification Test Event (temporary)",
+  slug: "verification-test-event-temp",
+  artist: "Test Artist",
+  category: "Worship",
+  venue: "Test Venue",
+  location: "Lufkin, TX",
+  startsAt: new Date("2027-06-01T00:00:00Z"),
+  endsAt: new Date("2027-06-01T02:00:00Z"),
+  imageUrl: "/event-images/chad-jackson.png",
+  ticketUrl: null,
+  description: "Temporary event to verify automatic Stripe provisioning.",
+};
+EVENTS.push(TEST_EVENT);
+
 const TICKET_TYPES: Record<
   string,
   { name: string; priceCents: number; description: string | null; maxQuantity: number | null; sortOrder: number }[]
 > = {
+  "verification-test-event-temp": [
+    { name: "Test Admission", priceCents: 1000, description: null, maxQuantity: null, sortOrder: 0 },
+  ],
   "jeff-allen-my-first-final-farewell-tour": [
     { name: "General Admission", priceCents: 3995, description: null, maxQuantity: null, sortOrder: 0 },
     { name: "VIP", priceCents: 5995, description: null, maxQuantity: null, sortOrder: 1 },
