@@ -54,7 +54,7 @@ Push schema changes with: `pnpm --filter @workspace/db run push`.
 
 ## Stripe
 
-`STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are configured as secrets (live keys).
+The server prefers `STRIPE_SECRET_KEY_CB` (the Crumb Basket Foundation account, kevin@crumbbasket.org, acct_1TVtQjJqUG6SvSph) and falls back to `STRIPE_SECRET_KEY` (legacy, wrong account). `STRIPE_WEBHOOK_SECRET` must match a webhook endpoint created in the same Stripe account.
 
 ### Ticket sales
 

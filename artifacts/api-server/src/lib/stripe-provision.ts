@@ -27,7 +27,7 @@ export async function provisionStripePrices(): Promise<void> {
 
     // Log which Stripe account this key belongs to (diagnostics).
     try {
-      const account = await stripe.accounts.retrieve();
+      const account = await stripe.accounts.retrieve(null);
       logger.info(
         {
           accountId: account.id,
