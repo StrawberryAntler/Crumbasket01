@@ -38,7 +38,7 @@ router.post("/subscribe", async (req, res) => {
     req.log.error({ err }, "Failed to record subscriber");
   }
 
-  const stripeKey = process.env.STRIPE_SECRET_KEY;
+  const stripeKey = process.env.STRIPE_SECRET_KEY_CB ?? process.env.STRIPE_SECRET_KEY;
 
   if (!stripeKey) {
     res.status(503).json({

@@ -10,7 +10,7 @@ router.post(
   "/webhooks/stripe",
   express.raw({ type: "application/json" }),
   async (req, res) => {
-    const stripeKey = process.env.STRIPE_SECRET_KEY;
+    const stripeKey = process.env.STRIPE_SECRET_KEY_CB ?? process.env.STRIPE_SECRET_KEY;
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
     if (!stripeKey || !webhookSecret) {

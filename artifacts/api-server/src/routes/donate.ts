@@ -15,7 +15,7 @@ router.post("/donate", async (req, res) => {
 
   const { name, email, amountCents } = parsed.data;
 
-  const stripeKey = process.env.STRIPE_SECRET_KEY;
+  const stripeKey = process.env.STRIPE_SECRET_KEY_CB ?? process.env.STRIPE_SECRET_KEY;
   if (!stripeKey) {
     res.status(503).json({
       error:

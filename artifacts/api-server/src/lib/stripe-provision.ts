@@ -13,7 +13,7 @@ import { getMonthlyDonationPriceId } from "./stripe-donation";
  * ticket tiers automatically gets Stripe prices on the next restart.
  */
 export async function provisionStripePrices(): Promise<void> {
-  const stripeKey = process.env.STRIPE_SECRET_KEY;
+  const stripeKey = process.env.STRIPE_SECRET_KEY_CB ?? process.env.STRIPE_SECRET_KEY;
   if (!stripeKey) {
     logger.info(
       "Stripe provisioning: STRIPE_SECRET_KEY not set, skipping (ticket sales inactive)",

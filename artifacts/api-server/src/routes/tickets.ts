@@ -59,7 +59,7 @@ router.post("/tickets/checkout", async (req, res) => {
     },
   });
 
-  const stripeKey = process.env.STRIPE_SECRET_KEY;
+  const stripeKey = process.env.STRIPE_SECRET_KEY_CB ?? process.env.STRIPE_SECRET_KEY;
   if (!stripeKey) {
     res.status(503).json({
       error:
