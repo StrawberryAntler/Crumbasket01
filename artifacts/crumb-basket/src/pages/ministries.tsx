@@ -66,7 +66,7 @@ export default function Ministries() {
 
           <Reveal delay={0.3}>
             <div className="bg-white/60 rounded-[24px] border border-border p-8">
-              <h2 className="text-[22px] font-bold text-primary mb-3">Are you a ministry?</h2>
+              <h2 className="text-[22px] font-extrabold text-primary mb-3">Are you a ministry?</h2>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-6">
                 If you lead a Gospel-centered ministry and are seeking grant support, we'd love to hear from you. Use our contact form and select "Ministry Support Request" as your subject.
               </p>

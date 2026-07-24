@@ -16,7 +16,7 @@ export function SectionHeading({
       className={cn("flex flex-col gap-2", className)}
       {...props}
     >
-      <h2 className="text-[32px] md:text-[40px] font-[800] tracking-tight text-primary leading-tight">
+      <h2 className="text-[32px] md:text-[40px] font-black tracking-tight text-primary leading-tight">
         {title}
       </h2>
       {subtitle && (

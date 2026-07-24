@@ -141,7 +141,7 @@ export default function Home() {
         <Container className="max-w-[800px]">
           <Reveal>
             <div className="flex items-end justify-between mb-8">
-              <h2 className="text-[32px] font-extrabold tracking-tight text-primary">Featured Events</h2>
+              <h2 className="text-[32px] font-black tracking-tight text-primary">Featured Events</h2>
               <Link
                 href="/events"
                 className="text-[15px] font-medium text-muted-foreground hover:text-primary transition-colors"
@@ -361,7 +361,7 @@ function ImpactSection() {
     <section ref={sectionRef} className="py-28 relative">
       <Container className="max-w-[1000px] relative">
         <Reveal>
-          <h2 className="text-[32px] font-extrabold tracking-tight text-primary text-center mb-4">
+          <h2 className="text-[32px] font-black tracking-tight text-primary text-center mb-4">
             How $8 makes an impact
           </h2>
         </Reveal>

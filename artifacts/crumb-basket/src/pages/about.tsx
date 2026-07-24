@@ -51,7 +51,7 @@ export default function About() {
             ].map((section, i) => (
               <Reveal key={section.heading} delay={0.1 + i * 0.07}>
                 <div className="border-l-2 border-[#294152]/20 pl-6">
-                  <h2 className="text-[19px] font-bold text-primary mb-2">{section.heading}</h2>
+                  <h2 className="text-[19px] font-extrabold text-primary mb-2">{section.heading}</h2>
                   <p className="text-[15px] text-muted-foreground leading-relaxed">{section.body}</p>
                 </div>
               </Reveal>

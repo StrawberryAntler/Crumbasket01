@@ -25,6 +25,24 @@ export async function provisionStripePrices(): Promise<void> {
     const { default: Stripe } = await import("stripe");
     const stripe = new Stripe(stripeKey);
 
+    // Log which Stripe account this key belongs to (diagnostics).
+    try {
+      const account = await stripe.accounts.retrieve();
+      logger.info(
+        {
+          accountId: account.id,
+          accountName:
+            account.settings?.dashboard?.display_name ??
+            account.business_profile?.name ??
+            null,
+          accountEmail: account.email ?? null,
+        },
+        "Stripe provisioning: connected account",
+      );
+    } catch {
+      // non-fatal
+    }
+
     // Ensure the $8/month partner donation price exists up front.
     await getMonthlyDonationPriceId(stripe);
 
