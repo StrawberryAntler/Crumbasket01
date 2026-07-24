@@ -128,7 +128,7 @@ export default function Partner() {
         <Container className="max-w-[520px]">
           <Reveal>
             <div className="text-center mb-10">
-              <h1 className="text-[13px] font-extrabold uppercase tracking-widest text-muted-foreground mb-3">
+              <h1 className="text-[13px] font-bold uppercase tracking-widest text-muted-foreground mb-3">
                 The Crumb Basket Foundation
               </h1>
               <p className="text-[38px] md:text-[48px] font-black tracking-[-0.03em] text-primary leading-tight mb-4">

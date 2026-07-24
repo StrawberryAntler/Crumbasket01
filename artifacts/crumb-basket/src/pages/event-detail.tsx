@@ -63,7 +63,7 @@ function TicketSelector({ tickets }: { tickets: TicketType[] }) {
 
   return (
     <div className="border-t border-border pt-8 mt-8">
-      <h2 className="text-[22px] font-extrabold text-primary mb-5 flex items-center gap-2">
+      <h2 className="text-[22px] font-bold text-primary mb-5 flex items-center gap-2">
         <Ticket className="w-5 h-5 text-secondary" />
         Get Tickets
       </h2>
@@ -257,7 +257,7 @@ export default function EventDetail() {
     return (
       <PageLayout>
         <Container className="max-w-[700px] py-32 text-center">
-          <h2 className="text-[24px] font-extrabold mb-2">Event not found</h2>
+          <h2 className="text-[24px] font-bold mb-2">Event not found</h2>
           <p className="text-muted-foreground">
             The event you are looking for does not exist.
           </p>
@@ -303,7 +303,7 @@ export default function EventDetail() {
                   <div className="text-[13px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
                     {fmtCT(event.startsAt, "EEEE, MMMM d, yyyy")}
                   </div>
-                  <h1 className="text-[32px] md:text-[40px] font-black tracking-tight text-primary leading-tight">
+                  <h1 className="text-[32px] md:text-[40px] font-extrabold tracking-tight text-primary leading-tight">
                     {event.title}
                   </h1>
                 </div>

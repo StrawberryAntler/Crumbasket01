@@ -24,13 +24,13 @@ export default function Events() {
 
       <Section className="pt-20 pb-12 px-6">
         <Container className="max-w-[800px]">
-          <h1 className="text-[32px] sm:text-[40px] font-black tracking-tight text-primary mb-3">Discover Events</h1>
+          <h1 className="text-[32px] sm:text-[40px] font-extrabold tracking-tight text-primary mb-3">Discover Events</h1>
           <p className="text-[17px] text-muted-foreground max-w-2xl mb-12">
             Explore upcoming gatherings to worship, give, and serve together.
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4 mb-6">
-            <h2 className="text-[20px] font-extrabold text-primary tracking-tight">
+            <h2 className="text-[20px] font-bold text-primary tracking-tight">
               {filter === "upcoming" ? "Upcoming Events" : "Past Events"}
               <span className="block text-[13px] font-normal text-muted-foreground mt-0.5">All locations • Any category</span>
             </h2>

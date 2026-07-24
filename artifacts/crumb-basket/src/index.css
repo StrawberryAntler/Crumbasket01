@@ -5,7 +5,7 @@
 @font-face {
   font-family: 'Recoleta';
   src: url('./assets/fonts/recoleta-regular.woff2') format('woff2');
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -97,6 +97,5 @@
   
   h1, h2, h3, h4, h5, h6 {
     @apply tracking-[-0.02em] font-extrabold text-foreground;
-    -webkit-text-stroke: 0.022em currentColor;
   }
 }
