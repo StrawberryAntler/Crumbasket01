@@ -13,6 +13,7 @@ const REAL_SLUGS = [
   "band-reeves-live-in-concert",
   "victoria-jackson-live-at-the-pines",
   "olivia-lane-live-in-concert",
+  "he-calls-me-daughter",
 ];
 
 const EVENTS = [
@@ -86,6 +87,20 @@ const EVENTS = [
     description:
       "Country recording artist Olivia Lane performs live at the Pines Theater in Lufkin, TX for an intimate evening of music and faith.\n\nDoors open at 6:30 PM. Show begins at 7:00 PM.\n\nVIP Early Entry & Meet & Greet available. Visit olivialane.com for more.",
   },
+  {
+    title: "He Calls Me Daughter",
+    slug: "he-calls-me-daughter",
+    artist: "",
+    category: "Film",
+    venue: "The Pines Theater",
+    location: "Lufkin, TX",
+    startsAt: new Date("2026-08-23T18:30:00Z"),
+    endsAt: new Date("2026-08-23T23:00:00Z"),
+    imageUrl: "/event-images/he-calls-me-daughter.webp",
+    ticketUrl: "mailto:Info@crumbbasket.org",
+    description:
+      "Join us for a special screening of He Calls Me Daughter at the Pines Theater in Lufkin, TX.\n\nAdmission is FREE, but seating is limited — you must have a ticket or pre-register to attend.\n\nTwo showtimes available:\n• 1:30 PM\n• 4:00 PM\n\nTo reserve your seat, email Info@crumbbasket.org.\n\nWatch the trailer: https://youtu.be/fWjRp8YmpMo?si=aaYgfhYDIAdEVpzFAt",
+  },
 ];
 
 const TICKET_TYPES: Record<
@@ -132,6 +147,7 @@ export async function runStartupSeed(): Promise<void> {
       { slug: "band-reeves-live-in-concert",               startsAt: new Date("2027-01-10T01:00:00Z"), endsAt: new Date("2027-01-10T03:30:00Z") },
       { slug: "victoria-jackson-live-at-the-pines",        startsAt: new Date("2027-02-28T01:00:00Z"), endsAt: new Date("2027-02-28T03:30:00Z") },
       { slug: "olivia-lane-live-in-concert",               startsAt: new Date("2027-03-21T00:00:00Z"), endsAt: new Date("2027-03-21T02:30:00Z") },
+      { slug: "he-calls-me-daughter",                      startsAt: new Date("2026-08-23T18:30:00Z"), endsAt: new Date("2026-08-23T23:00:00Z") },
     ];
     for (const { slug, startsAt, endsAt } of timeFixes) {
       await db.update(eventsTable).set({ startsAt, endsAt }).where(eq(eventsTable.slug, slug));
