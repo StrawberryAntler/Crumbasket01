@@ -216,7 +216,7 @@ export default function EventDetail() {
   });
 
   useEffect(() => {
-    if (event?.ticketUrl) {
+    if (event?.ticketUrl && event.ticketUrl.startsWith("http")) {
       window.location.replace(event.ticketUrl);
     }
   }, [event?.ticketUrl]);
