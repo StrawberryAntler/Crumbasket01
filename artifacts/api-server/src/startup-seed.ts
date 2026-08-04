@@ -66,8 +66,8 @@ const EVENTS = [
     category: "Comedy",
     venue: "Pines Theater",
     location: "Lufkin, TX",
-    startsAt: new Date("2027-02-28T01:00:00Z"),
-    endsAt: new Date("2027-02-28T03:30:00Z"),
+    startsAt: new Date("2027-02-27T01:00:00Z"),
+    endsAt: new Date("2027-02-27T03:30:00Z"),
     imageUrl: "/event-images/victoria-jackson.png",
     ticketUrl: null,
     description:
@@ -145,7 +145,7 @@ export async function runStartupSeed(): Promise<void> {
       { slug: "chad-jackson-outdoor-worship-concert",      startsAt: new Date("2026-05-18T00:00:00Z"), endsAt: new Date("2026-05-18T02:30:00Z") },
       { slug: "jeff-allen-my-first-final-farewell-tour",   startsAt: new Date("2026-09-20T00:00:00Z"), endsAt: new Date("2026-09-20T02:30:00Z") },
       { slug: "band-reeves-live-in-concert",               startsAt: new Date("2027-01-10T01:00:00Z"), endsAt: new Date("2027-01-10T03:30:00Z") },
-      { slug: "victoria-jackson-live-at-the-pines",        startsAt: new Date("2027-02-28T01:00:00Z"), endsAt: new Date("2027-02-28T03:30:00Z") },
+      { slug: "victoria-jackson-live-at-the-pines",        startsAt: new Date("2027-02-27T01:00:00Z"), endsAt: new Date("2027-02-27T03:30:00Z") },
       { slug: "olivia-lane-live-in-concert",               startsAt: new Date("2027-03-21T00:00:00Z"), endsAt: new Date("2027-03-21T02:30:00Z") },
       { slug: "he-calls-me-daughter",                      startsAt: new Date("2026-08-23T18:30:00Z"), endsAt: new Date("2026-08-23T23:00:00Z") },
     ];
