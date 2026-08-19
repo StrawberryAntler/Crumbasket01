@@ -9,16 +9,21 @@ import { Link } from "wouter";
 const MINISTRIES = [
   {
     name: "Discover Jesus Initiative",
-    contact: { type: "url", value: "https://www.discoverjesus.org", label: "discoverjesus.org" },
+    contact: { type: "url", value: "https://www.discoverjesus.org", label: "Discover Jesus Initiative" },
   },
   {
     name: "Jeepin' For Jesus",
-    contact: { type: "url", value: "https://www.jeepinforjesus.com", label: "jeepinforjesus.com" },
+    contact: { type: "url", value: "https://www.jeepinforjesus.com", label: "JEEPIN FOR JESUS - Home" },
   },
   {
-    name: "Shipman Disaster Relief",
-    contact: { type: "phone", value: "tel:8128816330", label: "812-881-6330" },
+    name: "Seasons of Hope",
+    contact: { type: "text", value: "", label: "SOHC - Seasons of Hope" },
   },
+];
+
+const GRANTS = [
+  "Meredith B. Lindsey Memorial grant for Homeless Ministry",
+  "Robyn Ann Hight Memorial grant for Senior Citizen Ministry",
 ];
 
 export default function Ministries() {
@@ -46,25 +51,47 @@ export default function Ministries() {
             </Reveal>
           </div>
 
-          <div className="flex flex-col gap-4 mb-16">
+          <div className="flex flex-col gap-4 mb-10">
             {MINISTRIES.map((ministry, i) => (
               <Reveal key={ministry.name} delay={0.1 + i * 0.07}>
                 <div className="bg-white/70 rounded-[20px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] px-7 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <h3 className="text-[17px] font-bold text-primary">{ministry.name}</h3>
-                  <a
-                    href={ministry.contact.value}
-                    target={ministry.contact.type === "url" ? "_blank" : undefined}
-                    rel={ministry.contact.type === "url" ? "noopener noreferrer" : undefined}
-                    className="text-[14px] font-medium text-muted-foreground hover:text-primary transition-colors shrink-0"
-                  >
-                    {ministry.contact.label}
-                  </a>
+                  {ministry.contact.type === "url" ? (
+                    <a
+                      href={ministry.contact.value}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[14px] font-medium text-muted-foreground hover:text-primary transition-colors shrink-0"
+                    >
+                      {ministry.contact.label}
+                    </a>
+                  ) : (
+                    <span className="text-[14px] font-medium text-muted-foreground shrink-0">
+                      {ministry.contact.label}
+                    </span>
+                  )}
                 </div>
               </Reveal>
             ))}
           </div>
 
-          <Reveal delay={0.3}>
+          <Reveal delay={0.28}>
+            <div className="mb-16">
+              <h2 className="text-[13px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Named Grants</h2>
+              <div className="flex flex-col gap-3">
+                {GRANTS.map((grant, i) => (
+                  <div
+                    key={i}
+                    className="bg-white/70 rounded-[20px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] px-7 py-5"
+                  >
+                    <p className="text-[16px] font-semibold text-primary">{grant}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.38}>
             <div className="bg-white/60 rounded-[24px] border border-border p-8">
               <h2 className="text-[22px] font-bold text-primary mb-3">Are you a ministry?</h2>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-6">
