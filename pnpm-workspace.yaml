@@ -65,7 +65,7 @@ overrides:
   '@tailwindcss/oxide>@tailwindcss/oxide-win32-arm64-msvc': '-'
   '@tailwindcss/oxide>@tailwindcss/oxide-win32-x64-msvc': '-'
   brace-expansion@>=2.0.0 <2.0.3: '>=2.0.3'
-  esbuild: 0.27.3
+  esbuild: 0.28.2
   esbuild>@esbuild/aix-ppc64: '-'
   esbuild>@esbuild/android-arm: '-'
   esbuild>@esbuild/android-arm64: '-'
@@ -106,7 +106,9 @@ overrides:
   path-to-regexp@>=8.0.0 <8.4.0: '>=8.4.0'
   picomatch@<2.3.2: '>=2.3.2'
   picomatch@>=4.0.0 <4.0.4: '>=4.0.4'
-  postcss@<8.5.10: '>=8.5.10'
+  postcss@<8.5.23: ^8.5.23
+  # Typography's latest release still pins the vulnerable 6.x parser.
+  '@tailwindcss/typography>postcss-selector-parser': ^7.1.6
   rollup>@rollup/rollup-android-arm-eabi: '-'
   rollup>@rollup/rollup-android-arm64: '-'
   rollup>@rollup/rollup-darwin-arm64: '-'
@@ -131,5 +133,5 @@ overrides:
   rollup>@rollup/rollup-win32-ia32-msvc: '-'
   rollup>@rollup/rollup-win32-x64-gnu: '-'
   rollup>@rollup/rollup-win32-x64-msvc: '-'
-  fast-uri@>=3.0.0 <3.1.2: '>=3.1.2'
+  fast-uri@>=3.0.0 <3.1.8: ^3.1.8
   yaml@>=2.0.0 <2.8.3: '>=2.8.3'

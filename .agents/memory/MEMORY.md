@@ -1,2 +1,3 @@
 - [Vite build PORT requirement](vite-build-port.md) — vite.config.ts must not throw on missing PORT during `vite build`; only enforce in dev server mode.
 - [Dev server stale build](dev-server-stale-build.md) — "build && start" dev scripts don't hot-reload; restart the workflow after editing server source before testing.
+- [Isolated Orval checks](isolated-orval-checks.md) — relocated codegen needs the real consumer package.json to detect React Query and Zod versions.
