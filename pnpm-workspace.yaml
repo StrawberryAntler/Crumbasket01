@@ -28,7 +28,7 @@ catalog:
   tsx: ^4.21.0
   vite: ^7.3.7
   wouter: ^3.3.5
-  zod: ^3.25.76
+  zod: ^4.6.7
 
 minimumReleaseAge: 1440
 
@@ -64,6 +64,10 @@ overrides:
   '@tailwindcss/oxide>@tailwindcss/oxide-linux-x64-musl': '-'
   '@tailwindcss/oxide>@tailwindcss/oxide-win32-arm64-msvc': '-'
   '@tailwindcss/oxide>@tailwindcss/oxide-win32-x64-msvc': '-'
+  # Typography's latest release still pins the vulnerable 6.x parser.
+  '@tailwindcss/typography>postcss-selector-parser': ^7.1.6
+  # Express's latest release still allows the vulnerable 2.x parser.
+  body-parser@>=2.0.0 <2.4.0: ^2.4.0
   brace-expansion@>=2.0.0 <2.0.3: '>=2.0.3'
   esbuild: 0.28.2
   esbuild>@esbuild/aix-ppc64: '-'
@@ -91,6 +95,7 @@ overrides:
   esbuild>@esbuild/win32-arm64: '-'
   esbuild>@esbuild/win32-ia32: '-'
   esbuild>@esbuild/win32-x64: '-'
+  fast-uri@>=3.0.0 <3.1.9: ^3.1.9
   lightningcss>lightningcss-android-arm64: '-'
   lightningcss>lightningcss-darwin-arm64: '-'
   lightningcss>lightningcss-darwin-x64: '-'
@@ -107,8 +112,6 @@ overrides:
   picomatch@<2.3.2: '>=2.3.2'
   picomatch@>=4.0.0 <4.0.4: '>=4.0.4'
   postcss@<8.5.23: ^8.5.23
-  # Typography's latest release still pins the vulnerable 6.x parser.
-  '@tailwindcss/typography>postcss-selector-parser': ^7.1.6
   rollup>@rollup/rollup-android-arm-eabi: '-'
   rollup>@rollup/rollup-android-arm64: '-'
   rollup>@rollup/rollup-darwin-arm64: '-'
@@ -133,5 +136,4 @@ overrides:
   rollup>@rollup/rollup-win32-ia32-msvc: '-'
   rollup>@rollup/rollup-win32-x64-gnu: '-'
   rollup>@rollup/rollup-win32-x64-msvc: '-'
-  fast-uri@>=3.0.0 <3.1.8: ^3.1.8
   yaml@>=2.0.0 <2.8.3: '>=2.8.3'
