@@ -69,6 +69,7 @@ overrides:
   # Express's latest release still allows the vulnerable 2.x parser.
   body-parser@>=2.0.0 <2.4.0: ^2.4.0
   brace-expansion@>=2.0.0 <2.0.3: '>=2.0.3'
+  cross-spawn@<7.1.0: '^7.1.0'
   esbuild: 0.28.2
   esbuild>@esbuild/aix-ppc64: '-'
   esbuild>@esbuild/android-arm: '-'
