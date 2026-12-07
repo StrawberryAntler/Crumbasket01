@@ -35,6 +35,37 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+export async function sendHtmlEmail(opts: {
+  to?: string;
+  subject: string;
+  html: string;
+}): Promise<void> {
+  const to = opts.to ?? NOTIFY_TO;
+  const connectors = new ReplitConnectors();
+  const raw = buildRawMessage({
+    to,
+    subject: opts.subject,
+    html: opts.html,
+  });
+
+  const response = await connectors.proxy(
+    "google-mail",
+    "/gmail/v1/users/me/messages/send",
+    {
+      method: "POST",
+      body: JSON.stringify({ raw }),
+      headers: { "Content-Type": "application/json" },
+    },
+  );
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(
+      `Gmail send failed with status ${response.status}: ${text}`,
+    );
+  }
+}
+
 export async function sendFormNotification(opts: {
   subject: string;
   fields: Record<string, string | number | null | undefined>;
@@ -45,7 +76,7 @@ export async function sendFormNotification(opts: {
         `<tr><td style="padding:4px 12px 4px 0;color:#555;font-weight:600;vertical-align:top;">${escapeHtml(
           key,
         )}</td><td style="padding:4px 0;white-space:pre-wrap;">${escapeHtml(
-          String(value ?? "—"),
+          String(value ?? "-"),
         )}</td></tr>`,
     )
     .join("");
@@ -56,29 +87,11 @@ export async function sendFormNotification(opts: {
   </div>`;
 
   try {
-    const connectors = new ReplitConnectors();
-    const raw = buildRawMessage({
+    await sendHtmlEmail({
       to: NOTIFY_TO,
       subject: opts.subject,
       html,
     });
-
-    const response = await connectors.proxy(
-      "google-mail",
-      "/gmail/v1/users/me/messages/send",
-      {
-        method: "POST",
-        body: JSON.stringify({ raw }),
-        headers: { "Content-Type": "application/json" },
-      },
-    );
-
-    if (!response.ok) {
-      const text = await response.text();
-      throw new Error(
-        `Gmail send failed with status ${response.status}: ${text}`,
-      );
-    }
 
     logger.info({ subject: opts.subject }, "Form notification email sent");
   } catch (err) {

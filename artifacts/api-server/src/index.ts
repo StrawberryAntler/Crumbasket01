@@ -1,6 +1,7 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 import { runStartupSeed } from "./startup-seed";
+import { startWeeklyReportScheduler } from "./lib/weekly-report";
 
 const rawPort = process.env["PORT"];
 
@@ -28,4 +29,7 @@ app.listen(port, (err) => {
   runStartupSeed().catch((e) =>
     logger.error({ err: e }, "Startup seed error"),
   );
+
+  // Start automatic Monday weekly ticket & donor report check
+  startWeeklyReportScheduler();
 });

@@ -4,6 +4,7 @@ import pinoHttp from "pino-http";
 import router from "./routes";
 import stripeWebhookRouter from "./routes/stripe-webhook";
 import { logger } from "./lib/logger";
+import { triggerMondayReportCheckNonBlocking } from "./lib/weekly-report";
 
 const app: Express = express();
 
@@ -32,6 +33,10 @@ app.use("/api", stripeWebhookRouter);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use("/api", (_req, _res, next) => {
+  triggerMondayReportCheckNonBlocking();
+  next();
+});
 app.use("/api", router);
 
 export default app;
