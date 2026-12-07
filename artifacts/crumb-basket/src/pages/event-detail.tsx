@@ -25,6 +25,26 @@ function formatPrice(cents: number) {
   return dollars % 1 === 0 ? `$${dollars}` : `$${dollars.toFixed(2)}`;
 }
 
+function renderDescriptionWithLinks(text: string) {
+  const urlRegex = /(https?:\/\/[^\s]+)/g;
+  const parts = text.split(urlRegex);
+  return parts.map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-primary underline underline-offset-4 hover:opacity-80 transition-opacity break-all"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 function TicketSelector({ tickets }: { tickets: TicketType[] }) {
   const [selected, setSelected] = useState<TicketType>(tickets[0]!);
   const [quantity, setQuantity] = useState(1);
@@ -292,7 +312,7 @@ export default function EventDetail() {
                 <img
                   src={event.imageUrl || "/opengraph.jpg"}
                   alt={event.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[center_20%]"
                 />
                 <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black/30 to-transparent pointer-events-none" />
                 <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black/30 to-transparent pointer-events-none" />
@@ -376,7 +396,7 @@ export default function EventDetail() {
                 )}
 
                 <div className="prose prose-p:text-[17px] prose-p:leading-relaxed prose-p:text-muted-foreground max-w-none mb-8">
-                  <p className="whitespace-pre-wrap">{event.description}</p>
+                  <p className="whitespace-pre-wrap">{renderDescriptionWithLinks(event.description)}</p>
                 </div>
 
                 {isPast ? (

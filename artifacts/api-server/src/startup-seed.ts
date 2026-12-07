@@ -54,10 +54,10 @@ const EVENTS = [
     location: "Lufkin, TX",
     startsAt: new Date("2027-01-10T01:00:00Z"),
     endsAt: new Date("2027-01-10T03:30:00Z"),
-    imageUrl: "/event-images/band-reeves.png",
+    imageUrl: "/event-images/band-reeves.jpg",
     ticketUrl: null,
     description:
-      "An unforgettable evening of country music with Band Reeves, live at the historic Pines Theater in Lufkin, TX. Enjoy an intimate night of heartfelt storytelling and soulful sounds.\n\nDoors open at 6:30 PM. Show begins at 7:00 PM.\n\nVisit bandreeves.com for more about Band.",
+      "An unforgettable evening of country music with Band Reeves, live at the historic Pines Theater in Lufkin, TX. Enjoy an intimate night of heartfelt storytelling and soulful sounds.\n\nOpening set by Chad Jackson: https://chadjacksonmusic.org\n\nDoors open at 6:30 PM. Show begins at 7:00 PM.\n\nVisit bandreeves.com for more about Band.",
   },
   {
     title: "Victoria Jackson – Live at the Pines",
@@ -139,6 +139,17 @@ export async function runStartupSeed(): Promise<void> {
       .update(eventsTable)
       .set({ imageUrl: "/event-images/jeff-allen.jpg" })
       .where(eq(eventsTable.slug, "jeff-allen-my-first-final-farewell-tour"));
+
+    const bandReeves = EVENTS.find((e) => e.slug === "band-reeves-live-in-concert");
+    if (bandReeves) {
+      await db
+        .update(eventsTable)
+        .set({
+          imageUrl: bandReeves.imageUrl,
+          description: bandReeves.description,
+        })
+        .where(eq(eventsTable.slug, "band-reeves-live-in-concert"));
+    }
 
     // Fix event times (all 7 PM Central, correct UTC)
     const timeFixes: { slug: string; startsAt: Date; endsAt: Date }[] = [
