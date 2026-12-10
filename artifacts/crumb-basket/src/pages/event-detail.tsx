@@ -242,6 +242,11 @@ export default function EventDetail() {
   }, [event?.ticketUrl]);
 
   const [ticketStatus, setTicketStatus] = useState<string | null>(null);
+  const [isPortraitImage, setIsPortraitImage] = useState(false);
+
+  useEffect(() => {
+    setIsPortraitImage(false);
+  }, [event?.imageUrl]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -308,14 +313,34 @@ export default function EventDetail() {
 
           <Reveal>
             <div className="bg-white rounded-[24px] border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
-              <div className="aspect-[2/1] overflow-hidden bg-black/5 relative">
+              <div className={isPortraitImage ? "aspect-[16/10] overflow-hidden bg-black/10 relative" : "aspect-[2/1] overflow-hidden bg-black/5 relative"}>
+                {isPortraitImage && (
+                  <img
+                    src={event.imageUrl || "/opengraph.jpg"}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-55"
+                  />
+                )}
                 <img
                   src={event.imageUrl || "/opengraph.jpg"}
                   alt={event.title}
-                  className="w-full h-full object-cover object-[center_20%]"
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    setIsPortraitImage(img.naturalHeight > img.naturalWidth);
+                  }}
+                  className={
+                    isPortraitImage
+                      ? "relative z-10 w-full h-full object-contain"
+                      : "w-full h-full object-cover object-[center_20%]"
+                  }
                 />
-                <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black/30 to-transparent pointer-events-none" />
-                <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black/30 to-transparent pointer-events-none" />
+                {!isPortraitImage && (
+                  <>
+                    <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black/30 to-transparent pointer-events-none" />
+                    <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black/30 to-transparent pointer-events-none" />
+                  </>
+                )}
               </div>
 
               <div className="p-8 md:p-10">

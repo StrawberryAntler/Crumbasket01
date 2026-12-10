@@ -68,7 +68,7 @@ const EVENTS = [
     location: "Lufkin, TX",
     startsAt: new Date("2027-02-27T01:00:00Z"),
     endsAt: new Date("2027-02-27T03:30:00Z"),
-    imageUrl: "/event-images/victoria-jackson.png",
+    imageUrl: "/event-images/victoria-jackson.jpg",
     ticketUrl: null,
     description:
       "Victoria Jackson — beloved comedian, actress, and author — brings her one-of-a-kind humor and faith-filled message to the Pines Theater stage.\n\nBest known for her years on Saturday Night Live, Victoria blends laugh-out-loud comedy with genuine heart. Don't miss this special evening!\n\nVIP Early Entry & Meet & Greet available. Visit victoriajackson.com for more.",
@@ -82,7 +82,7 @@ const EVENTS = [
     location: "Lufkin, TX",
     startsAt: new Date("2027-03-21T00:00:00Z"),
     endsAt: new Date("2027-03-21T02:30:00Z"),
-    imageUrl: "/event-images/olivia-lane.png",
+    imageUrl: "/event-images/olivia-lane.jpg",
     ticketUrl: null,
     description:
       "Country recording artist Olivia Lane performs live at the Pines Theater in Lufkin, TX for an intimate evening of music and faith.\n\nDoors open at 6:30 PM. Show begins at 7:00 PM.\n\nVIP Early Entry & Meet & Greet available. Visit olivialane.com for more.",
@@ -150,6 +150,16 @@ export async function runStartupSeed(): Promise<void> {
         })
         .where(eq(eventsTable.slug, "band-reeves-live-in-concert"));
     }
+
+    await db
+      .update(eventsTable)
+      .set({ imageUrl: "/event-images/victoria-jackson.jpg" })
+      .where(eq(eventsTable.slug, "victoria-jackson-live-at-the-pines"));
+
+    await db
+      .update(eventsTable)
+      .set({ imageUrl: "/event-images/olivia-lane.jpg" })
+      .where(eq(eventsTable.slug, "olivia-lane-live-in-concert"));
 
     // Fix event times (all 7 PM Central, correct UTC)
     const timeFixes: { slug: string; startsAt: Date; endsAt: Date }[] = [
